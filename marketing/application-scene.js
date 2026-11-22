@@ -15,27 +15,21 @@ export function sceneFrame(mode, step, delayed=false) {
   tab:phase===1?'Checkout':'Northstar',
   nodes:{customer:paid?'ok':'active',payment:paid?'ok':'idle',webhook:callback?(delayed?'fail':'ok'):paid?'active':'idle',access},
   states:{
-   customer:paid?'Clicked Upgrade to Pro':'Opening checkout',
-   payment:paid?'Payment succeeded':'Ready to charge',
-   webhook:callback?(delayed?'Delivery delayed':'Delivered to the app'):paid?'Waiting for delivery':'Waiting for payment',
-   access:complete?(delayed?'Still on Free':'Upgraded to Pro'):callback?(delayed?'Waiting for the update':'Checking the plan'):'Not checked yet'
+   customer:paid?'Clicked Upgrade to Pro':'Opens checkout',
+   payment:paid?'Paid $24':'Ready to pay',
+   webhook:callback?(delayed?'Came too late':'Your app was told'):paid?'Waiting to be told':'Waiting for payment',
+   access:complete?(delayed?'Still on Free':'Upgraded to Pro'):callback?'Checking the plan':'Not checked yet'
   },
-  events:{
-   customer:'00.0s  click “Upgrade to Pro”',
-   payment:'02.1s  charge.succeeded  $24.00',
-   webhook:callback?(delayed?'02.4s  no delivery after 30s':'02.4s  POST /api/billing/webhook  200'):'02.4s  POST /api/billing/webhook',
-   access:'05.2s  GET /billing  plan='+(complete?(delayed?'free':'pro'):'?')
-  },
-  first:paid?'Payment succeeded':'Ready to charge',
-  second:callback?(delayed?'Delivery delayed':'Delivered to the app'):'Waiting for payment',
-  result:failed?'Payment received. Upgrade missing.':complete?'The payment works. So does the upgrade.':callback?'The app received the payment update.':paid?'The payment passed. There’s more to check.':'Molar starts where your customer does.',
-  description:failed?'Molar catches the gap between a successful charge and the access your customer gets.':complete?'Payment, webhook and account access checked together.':callback?'Now check that the customer can use the plan they paid for.':paid?'A successful charge does not prove the account was upgraded.':'Follow the customer from checkout to their new plan.',
-  agent:failed?'Gap found':complete?'Check complete':callback?'Check access':paid?'Follow payment':'Open checkout',
-  action:complete?'Run it again':callback?'Open billing':paid?'Continue to Northstar':'Upgrade to Pro',
+  first:paid?'Paid $24':'Ready to pay',
+  second:callback?(delayed?'Came too late':'Your app was told'):'Waiting for payment',
+  result:failed?'Paid, but still on Free.':complete?'Paid and upgraded.':callback?(delayed?'The webhook is late.':'Your app was told.'):paid?'Paid.':'Molar acts as your customer.',
+  description:failed?'Broken step: the webhook came late.':complete?'Every step worked.':callback?(delayed?'Your app hasn’t heard about the payment yet.':'Now Molar checks the customer’s plan.'):paid?'Now Molar waits for your app to hear about it.':'It upgrades a test account and checks the result.',
+  agent:'',
+  action:complete?'Start over':callback?'Open billing':paid?'Back to Northstar':'Upgrade to Pro',
   outcome:failed?'failed':complete?'passed':'working',
   plan:callback&&!delayed?'Pro':'Free',
   access:callback&&!delayed?'Full access':'Basic access',
-  evidence:[paid?'Succeeded':'Not checked yet',callback?(delayed?'Delayed — app not updated':'Delivered'):'Not checked yet',callback?(delayed?'Still on Free':'Upgraded to Pro'):'Not checked yet']
+  evidence:[paid?'Paid':'Not checked yet',callback?(delayed?'Late: app not updated':'Your app was told'):'Not checked yet',callback?(delayed?'Still on Free':'Upgraded to Pro'):'Not checked yet']
  };
 }
 
@@ -59,7 +53,6 @@ if(typeof document!=='undefined') document.querySelectorAll('[data-app-scene]').
    for(const [key,state] of Object.entries(frame.nodes)){
     root.querySelector(`[data-chain-node="${key}"]`).dataset.state=state;
     $(`[data-chain-state="${key}"]`).textContent=frame.states[key];
-    $(`[data-chain-event="${key}"]`).textContent=frame.events[key];
    }
    // Restart the cursor's approach to this screen's button.
    const cursor=$('.chain-cursor');cursor.classList.remove('is-moving');void cursor.offsetWidth;cursor.classList.add('is-moving');
@@ -76,13 +69,13 @@ if(typeof document!=='undefined') document.querySelectorAll('[data-app-scene]').
  const stop=()=>{clearTimeout(timer);playing=false;player()};
  // Autoplay shows both outcomes: after a run ends, the QA example flips the webhook condition and plays again,
  // so a visitor who never clicks still sees the gap being caught and the passing run.
- const flip=()=>{delayed=!delayed;const c=$('[data-scene-condition]');if(!c)return;c.setAttribute('aria-pressed',String(delayed));if(c.classList.contains('chain-switch'))c.setAttribute('aria-label',delayed?'Webhook delayed. Switch to on time':'Webhook on time. Switch to delayed')};
+ const flip=()=>{delayed=!delayed;const c=$('[data-scene-condition]');if(!c)return;c.setAttribute('aria-pressed',String(delayed));if(c.classList.contains('chain-switch'))c.setAttribute('aria-label',delayed?'Webhook late. Switch to on time':'Webhook on time. Switch to late')};
  const schedule=()=>{clearTimeout(timer);if(!canPlay())return;playing=true;player();timer=setTimeout(()=>{if(step===3&&mode==='qa')flip();step=(step+1)%4;render();schedule()},step===3?6200:3000)};
  $('[data-scene-play]').addEventListener('click',()=>{userPaused=playing;if(userPaused)stop();else schedule()});
  $('[data-scene-replay]').addEventListener('click',()=>{step=0;render(true);userPaused=motion.matches;if(userPaused)stop();else schedule()});
  $('[data-scene-condition]')?.addEventListener('click',event=>{
   delayed=!delayed;event.currentTarget.setAttribute('aria-pressed',String(delayed));
-  if(event.currentTarget.classList.contains('chain-switch'))event.currentTarget.setAttribute('aria-label',delayed?'Webhook delayed. Switch to on time':'Webhook on time. Switch to delayed');
+  if(event.currentTarget.classList.contains('chain-switch'))event.currentTarget.setAttribute('aria-label',delayed?'Webhook late. Switch to on time':'Webhook on time. Switch to late');
   step=3;userPaused=true;stop();render(true);
  });
  $('[data-scene-advance]').addEventListener('click',()=>{step=(step+1)%4;userPaused=true;stop();render(true)});

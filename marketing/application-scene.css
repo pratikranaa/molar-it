@@ -129,3 +129,14 @@
 /* Without the old progress bar the workbench ends with the chain's verdict. */
 .checkout-chain .chain-stage{padding-bottom:36px}
 .checkout-chain .scene-result{border-top:1px solid #c4ceb9;margin-top:4px}
+
+/* Plain-label pass: each step is a short name and one bold state, sized to read from across the room. */
+.checkout-chain .chain-copy>span{font-size:14px;color:#4f5f44}
+.checkout-chain .chain-copy>span small{font-size:13px;color:#68775c;margin-left:4px}
+.checkout-chain .chain-copy>span small::before{content:'· '}
+.checkout-chain .chain-copy strong{font-size:19px;font-weight:580}
+.checkout-chain .chain-node{padding-bottom:20px}
+.checkout-chain .chain-node+.chain-node::before{top:-20px;height:20px}
+.checkout-chain .scene-result strong{font-size:23px}
+.checkout-chain .scene-result p{font-size:15px;color:#4d5d41}
+@media(max-width:640px){.checkout-chain .chain-copy>span{font-size:13px}.checkout-chain .chain-copy strong{font-size:17px}.checkout-chain .chain-node{padding-bottom:14px}.checkout-chain .chain-node+.chain-node::before{top:-14px;height:14px}.checkout-chain .scene-result strong{font-size:19px}.checkout-chain .scene-result p{font-size:14px}.checkout-chain .chain-copy>span small{display:block;margin-left:0}.checkout-chain .chain-copy>span small::before{content:''}}

@@ -30,9 +30,9 @@ function workbenchScene(mode) {
 // the customer's screens; the chain on the right is what Molar observed at each hop. With the webhook delayed,
 // the chain breaks before "Account access" and the browser shows the plan that never changed.
 function checkoutChain() {
- const node=(key,iconName,label,line)=>`<li class="chain-node" data-chain-node="${key}"><span class="chain-dot" aria-hidden="true">${icon(iconName)}</span><div class="chain-copy"><span>${label}</span><strong data-chain-state="${key}">Not checked yet</strong><code data-chain-event="${key}">${line}</code></div></li>`;
+ const node=(key,iconName,label,hint)=>`<li class="chain-node" data-chain-node="${key}"><span class="chain-dot" aria-hidden="true">${icon(iconName)}</span><div class="chain-copy"><span>${label}${hint?` <small>${hint}</small>`:''}</span><strong data-chain-state="${key}">Not checked yet</strong></div></li>`;
  return `<div class="app-scene checkout-chain" id="interactive-demo" data-app-scene="qa" data-frame="0" data-outcome="working">
-  <div class="scene-heading"><div class="scene-goal">${icon('cursor')}<strong>Buy a plan. Make sure the customer gets access.</strong></div><div class="chain-condition"><span>Webhook</span><button class="chain-switch" type="button" data-scene-condition aria-pressed="true" aria-label="Webhook delayed. Switch to on time"><span class="chain-switch-thumb" aria-hidden="true"></span><span class="chain-switch-option">On time</span><span class="chain-switch-option">Delayed</span></button></div><div class="scene-playback"><span>Interactive example</span><button class="scene-play" data-scene-play aria-label="Pause example">${icon('pause')}<span>Pause</span></button><button class="scene-replay" data-scene-replay aria-label="Replay example">${icon('replay')}</button></div></div>
+  <div class="scene-heading"><div class="scene-goal">${icon('cursor')}<strong>A customer pays for Pro. Do they get Pro?</strong></div><div class="chain-condition"><span>Webhook</span><button class="chain-switch" type="button" data-scene-condition aria-pressed="true" aria-label="Webhook late. Switch to on time"><span class="chain-switch-thumb" aria-hidden="true"></span><span class="chain-switch-option">On time</span><span class="chain-switch-option">Late</span></button></div><div class="scene-playback"><button class="scene-play" data-scene-play aria-label="Pause example">${icon('pause')}<span>Pause</span></button><button class="scene-replay" data-scene-replay aria-label="Replay example">${icon('replay')}</button></div></div>
   <div class="chain-stage">
    <div class="chain-browser" aria-label="The customer’s browser">
     <div class="chain-browser-bar"><span class="scene-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="chain-address">${icon('lock')}<span data-scene-url>northstar.test/billing</span></span><span class="chain-tab" data-scene-tab>Northstar</span></div>
@@ -40,7 +40,7 @@ function checkoutChain() {
      <section class="chain-screen" data-screen="billing" aria-hidden="false">
       <div class="nb-head"><span class="northstar-symbol">${icon('layers')}</span><strong>Northstar</strong><span class="nb-user">Sam’s workspace</span></div>
       <div class="nb-plan"><div><span>Current plan</span><strong data-scene-plan>Free</strong></div><span class="nb-badge" data-scene-access>Basic access</span></div>
-      <div class="nb-offer"><div class="nb-offer-head"><strong>Pro</strong><span><b>$24</b> / month</span></div><ul><li class="nb-feature" data-feature>${icon('lock')}<span>Unlimited projects</span><em class="nb-locked">Pro required</em><em class="nb-open">${icon('check')} Available</em></li><li>${icon('users')}<span>Up to 25 members</span></li></ul></div>
+      <div class="nb-offer"><div class="nb-offer-head"><strong>Pro</strong><span><b>$24</b> / month</span></div><ul><li class="nb-feature" data-feature>${icon('lock')}<span>Unlimited projects</span><em class="nb-locked">Pro only</em><em class="nb-open">${icon('check')} Available</em></li></ul></div>
       <div class="nb-flag" aria-hidden="true">${icon('x')}<span>Charged $24. Still on Free.</span></div>
      </section>
      <section class="chain-screen" data-screen="checkout" aria-hidden="true">
@@ -60,14 +60,14 @@ function checkoutChain() {
     </div>
    </div>
    <div class="chain-observed">
-    <div class="scene-observer"><span class="scene-agent">${icon('cursor')}</span><strong>What Molar observed</strong><span data-scene-agent>Open checkout</span></div>
+    <div class="scene-observer"><span class="scene-agent">${icon('cursor')}</span><strong>What Molar saw</strong></div>
     <ol class="chain-track">
-     ${node('customer','cursor','Customer','click “Upgrade to Pro”')}
-     ${node('payment','card','Payment','charge.succeeded  $24.00')}
-     ${node('webhook','bolt','Webhook','POST /api/billing/webhook')}
-     ${node('access','lock','Account access','GET /billing  plan=?')}
+     ${node('customer','cursor','Customer')}
+     ${node('payment','card','Payment')}
+     ${node('webhook','bolt','Webhook','Stripe tells your app')}
+     ${node('access','lock','Account')}
     </ol>
-    <div class="scene-result"><span class="scene-result-symbol" data-result-icon>${icon('cursor')}</span><div><strong data-scene-result>Molar starts where your customer does.</strong></div></div>
+    <div class="scene-result"><span class="scene-result-symbol" data-result-icon>${icon('cursor')}</span><div><strong data-scene-result>Molar acts as your customer.</strong><p data-scene-description>It upgrades a test account and checks the result.</p></div></div>
    </div>
   </div>
   <span class="sr-only" role="status" data-scene-announcement></span>
