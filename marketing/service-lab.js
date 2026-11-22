@@ -21,38 +21,38 @@ const svg = (name) => {
 export const SERVICE_LAB_SCENARIOS = Object.freeze({
   payments: {
     label: 'Payments', clone: 'Stripe clone', icon: 'card', logo: 'stripe.svg', key: 1,
-    narrative: 'Check that a payment ends in the right order and access.',
-    options: ['Charge succeeds', 'Card declined'],
-    good: {lines: ['POST /v1/payment_intents', 'status  succeeded', 'event   payment_intent.succeeded'], checks: ['Receipt shown to the customer', 'Order NS-2041 created', 'Workspace upgraded to Pro'], resultTitle: 'Payment, order and access agree.'},
-    edge: {lines: ['POST /v1/payment_intents', 'status  card_declined', 'event   payment_intent.payment_failed'], checks: ['Decline message shown', 'No order created', 'Plan stays on Free'], resultTitle: 'The decline is handled. Nothing is charged or unlocked.'}
+    narrative: 'Check the customer gets access after they pay.',
+    options: ['Card works', 'Card declined'],
+    good: {lines: ['Charge $24 to the test card', 'Stripe says: paid'], checks: ['Customer sees a receipt', 'Order created', 'Account upgraded to Pro'], resultTitle: 'Paid. Order created. Account upgraded.'},
+    edge: {lines: ['Charge $24 to the test card', 'Stripe says: card declined'], checks: ['Customer sees “card declined”', 'No order created', 'Account stays on Free'], resultTitle: 'Declined. No order. No upgrade.'}
   },
   email: {
-    label: 'Email', clone: 'Email clone', icon: 'mail', logo: 'sendgrid.svg', key: 2,
-    narrative: 'Check that a verification link opens the right account state.',
-    options: ['Fresh link', 'Expired link'],
-    good: {lines: ['to       maya@example.test', 'subject  Confirm your email', 'link     sent 2 min ago'], checks: ['Link opens the workspace', 'Account marked verified'], resultTitle: 'The link verifies the account.'},
-    edge: {lines: ['to       maya@example.test', 'subject  Confirm your email', 'link     sent 26 h ago'], checks: ['Expiry message shown', 'New link offered', 'Account stays unverified'], resultTitle: 'An old link can’t sign anyone in.'}
+    label: 'Email', clone: 'Email clone', icon: 'mail', logo: 'sendgrid.svg', key: 1,
+    narrative: 'Check the email link verifies the account.',
+    options: ['New link', 'Expired link'],
+    good: {lines: ['Email to maya@example.test', 'Link sent 2 minutes ago'], checks: ['Link opens the workspace', 'Account marked verified'], resultTitle: 'The link verifies the account.'},
+    edge: {lines: ['Email to maya@example.test', 'Link sent 26 hours ago'], checks: ['Customer sees “link expired”', 'New link offered', 'Account stays unverified'], resultTitle: 'An old link can’t verify anyone.'}
   },
   sms: {
-    label: 'SMS', clone: 'Twilio clone', icon: 'bolt', logo: 'twilio.svg', key: 2,
-    narrative: 'Check that sign-in accepts only the code that was sent.',
+    label: 'SMS', clone: 'Twilio clone', icon: 'bolt', logo: 'twilio.svg', key: 1,
+    narrative: 'Check sign-in accepts only the code that was sent.',
     options: ['Right code', 'Wrong code'],
-    good: {lines: ['to       +1 555 0142', 'body     code 482 190', 'entered  482 190'], checks: ['Code accepted', 'Signed in to Northstar'], resultTitle: 'The right code signs the user in.'},
-    edge: {lines: ['to       +1 555 0142', 'body     code 482 190', 'entered  481 190'], checks: ['Error shown', 'Still signed out', 'Retry allowed'], resultTitle: 'A wrong code keeps the account locked.'}
+    good: {lines: ['Code sent: 482 190', 'Customer types: 482 190'], checks: ['Code accepted', 'Signed in to Northstar'], resultTitle: 'The right code signs the customer in.'},
+    edge: {lines: ['Code sent: 482 190', 'Customer types: 481 190'], checks: ['Error shown', 'Still signed out', 'Retry allowed'], resultTitle: 'A wrong code keeps the account locked.'}
   },
   signin: {
     label: 'Sign-in', clone: 'Auth clone', icon: 'lock', key: 1, neutral: true,
-    narrative: 'Check that each role sees only what it should.',
+    narrative: 'Check each role sees only what it should.',
     options: ['Member', 'Admin'],
-    good: {lines: ['user  maya@northstar.test', 'role  member'], checks: ['Projects open', 'Billing settings locked'], resultTitle: 'Members can work, but not manage billing.'},
-    edge: {lines: ['user  priya@northstar.test', 'role  admin'], checks: ['Projects open', 'Billing settings manageable'], resultTitle: 'Admins reach the workspace controls.'}
+    good: {lines: ['maya@northstar.test', 'Role: member'], checks: ['Projects open', 'Billing settings locked'], resultTitle: 'Members can work, but not manage billing.'},
+    edge: {lines: ['priya@northstar.test', 'Role: admin'], checks: ['Projects open', 'Billing settings open'], resultTitle: 'Admins can manage billing.'}
   },
   storage: {
-    label: 'Storage', clone: 'S3 clone', icon: 'file', logo: 's3.svg', key: 2,
-    narrative: 'Check that an upload ends as a usable file.',
-    options: ['Upload completes', 'Connection drops'],
-    good: {lines: ['PUT       launch-notes.pdf', 'received  4.8 MB of 4.8 MB', 'status    complete'], checks: ['File listed and openable', 'Size matches 4.8 MB'], resultTitle: 'The file is ready to use.'},
-    edge: {lines: ['PUT       launch-notes.pdf', 'received  3.1 MB of 4.8 MB', 'status    connection closed'], checks: ['Retry offered', 'No broken file listed', 'Partial upload kept'], resultTitle: 'An interrupted upload can be retried.'}
+    label: 'Storage', clone: 'S3 clone', icon: 'file', logo: 's3.svg', key: 1,
+    narrative: 'Check an upload ends as a usable file.',
+    options: ['Upload finishes', 'Connection drops'],
+    good: {lines: ['Upload launch-notes.pdf (4.8 MB)', 'Received 4.8 MB: done'], checks: ['File listed and openable', 'Size matches 4.8 MB'], resultTitle: 'The file is ready to use.'},
+    edge: {lines: ['Upload launch-notes.pdf (4.8 MB)', 'Received 3.1 MB: connection lost'], checks: ['Retry offered', 'No broken file listed', 'Partial upload kept'], resultTitle: 'A dropped upload can be retried.'}
   }
 });
 
@@ -73,7 +73,7 @@ export function appScreen({service, edge}) {
   if (service === 'sms') return `${bar('northstar.test / sign-in')}<div class="sl-app-body"><div class="sl-sms"><span class="sl-sms-from">Messages · Northstar</span><p>Your Northstar sign-in code is <b>482 190</b>.</p></div><span class="sl-label">Enter the 6-digit code</span><div class="sl-otp">${[...(edge ? '481190' : '482190')].map((d, i) => `<span class="${edge && i === 2 ? 'is-wrong' : ''}">${d}</span>`).join('')}</div>${edge ? note(true, 'x', 'That code is incorrect.', '2 tries left.') : note(false, 'check', 'Signed in', 'Redirecting to your workspace.')}</div>`;
   if (service === 'signin') return `${bar('northstar.test / workspace')}<div class="sl-app-body"><div class="sl-person"><span class="sl-avatar">${edge ? 'P' : 'M'}</span><span><strong>${edge ? 'Priya' : 'Maya'}</strong><small>${edge ? 'Admin' : 'Member'} · Northstar</small></span></div><ul class="sl-rows"><li>${svg('layers')}<span>Projects</span><em class="is-open">${svg('check')} Open</em></li><li>${svg('users')}<span>Members</span><em class="is-open">${svg('check')} Open</em></li><li class="${edge ? '' : 'is-locked'}">${svg('card')}<span>Billing settings</span>${edge ? `<em class="is-open">${svg('check')} Manage</em>` : `<em class="is-closed">${svg('lock')} Admins only</em>`}</li></ul></div>`;
   if (service === 'storage') return `${bar('northstar.test / files')}<div class="sl-app-body"><div class="sl-file"><span class="sl-file-icon">${svg('file')}</span><span><strong>launch-notes.pdf</strong><small>${edge ? '3.1 MB of 4.8 MB' : '4.8 MB · PDF'}</small></span></div><div class="sl-progress ${edge ? 'is-stopped' : ''}"><span style="width:${edge ? 64 : 100}%"></span></div>${edge ? note(true, 'warning', 'Upload interrupted', 'Your partial upload is saved.', 'Retry upload') : note(false, 'check', 'Uploaded', 'Ready to open and share.', 'Open')}</div>`;
-  return `${bar('northstar.test / checkout')}<div class="sl-app-body"><div class="sl-product"><span class="sl-avatar">N</span><span><strong>Northstar Pro</strong><small>Monthly workspace plan</small></span><b>$24</b></div><div class="sl-field">${svg('card')}<span>•••• 4242</span><small>maya@example.test</small></div>${edge ? note(true, 'x', 'Your card was declined.', 'No charge was made.', 'Try another card') : note(false, 'check', 'Payment succeeded', 'Order NS-2041 · Pro is active.')}</div>`;
+  return `${bar('northstar.test / checkout')}<div class="sl-app-body"><div class="sl-product"><span class="sl-avatar">N</span><span><strong>Northstar Pro</strong><small>Monthly workspace plan</small></span><b>$24</b></div><div class="sl-field">${svg('card')}<span>•••• 4242</span><small>maya@example.test</small></div>${edge ? note(true, 'x', 'Your card was declined.', 'No charge was made.', 'Try another card') : note(false, 'check', 'Payment succeeded', 'Pro is active.')}</div>`;
 }
 
 export const cloneLines = (state) => state.lines.map((line, i) => `<code${i === state.key ? ' class="is-key"' : ''}>${line}</code>`).join('');

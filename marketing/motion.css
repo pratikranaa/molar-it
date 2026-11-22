@@ -150,3 +150,24 @@
 @media (prefers-reduced-motion: reduce) {
   .process-visual,.process-nav a { transition: none; }
 }
+
+/* Plain-label pass: larger, plainer text inside the homepage product illustrations. */
+.product-process .process-node strong{font-size:16px}
+.product-process .process-node span{font-size:14px}
+.product-process .process-clone-clock>span,.product-process .process-clone-clock strong{font-size:15px}
+.product-process .process-ticks li{font-size:13px}
+.product-process .process-service-records span{font-size:14px}
+.product-process .process-service-records strong{font-size:17px}
+.product-process .process-commit strong{font-size:18px}
+.product-process .process-commit span{font-size:14px}
+.product-process .process-checks>div{font-size:15px}
+.product-process .process-checks strong{font-size:14px;font-weight:600}
+.product-process .process-check-failed strong{color:#a33827}
+.product-process .process-review strong{font-size:17px}
+.product-process .process-review span{font-size:14px}
+.product-process .process-trace li{font-size:15px}
+.product-process .process-trace small{font-size:13px}
+.product-process .process-request>div{font-size:14px}
+.product-process .process-request code{font-size:15px}
+.product-process .process-request p{font-size:14px}
+.product-process .process-output{font-size:16px}

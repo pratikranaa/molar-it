@@ -36,7 +36,7 @@ export function sceneFrame(mode, step, delayed=false) {
 if(typeof document!=='undefined') document.querySelectorAll('[data-app-scene]').forEach(root=>{
  const $=s=>root.querySelector(s), mode=root.dataset.appScene;
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
- let step=0, delayed=mode==='qa', userPaused=motion.matches, visible=false, playing=false, timer;
+ let step=mode==='qa'&&motion.matches?3:0, delayed=mode==='qa', userPaused=motion.matches, visible=false, playing=false, timer;
  const canPlay=()=>visible&&!document.hidden&&!userPaused;
  const render=(announce=false)=>{
   const frame=sceneFrame(mode,step,delayed);

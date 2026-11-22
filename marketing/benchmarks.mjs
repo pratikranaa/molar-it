@@ -15,18 +15,18 @@ const ext=(href,label)=>`<a class="text-link" href="${href}" rel="noopener">${la
 // WebTestBench: the two best oracle-setting results in the benchmark's paper (arXiv 2603.25226).
 const OM2W_PUBLISHED=[97.0,93.0,90.53,90.0,89.4,88.2,83.6,78.7,71.0,69.0,66.7,65.0,61.3,61.0,57.3,56.3,55.0,55.0,51.0,45.7,30.7,30.0,30.0,29.0,28.0];
 export const stats=[
- {id:'online-mind2web',name:'Online-Mind2Web',value:'73.7%',sub:'221 of 300 tasks · automatically graded by WebJudge',rank:false,ours:73.7,published:OM2W_PUBLISHED,domain:[20,100],board:'Steel leaderboard, 25 published agents'},
- {id:'webtestbench',name:'WebTestBench',value:'53.7',sub:'Defect F1, 100 apps',ours:53.7,published:[49.2,46.8],domain:[40,60],board:'Best results in the benchmark’s paper'},
+ {id:'online-mind2web',name:'Online-Mind2Web',value:'73.7%',sub:'221 of 300 tasks · automatically graded by WebJudge',plain:'221 of 300 website tasks done · graded automatically',rank:false,ours:73.7,published:OM2W_PUBLISHED,domain:[20,100],board:'Steel leaderboard, 25 published agents'},
+ {id:'webtestbench',name:'WebTestBench',value:'53.7',sub:'Defect F1, 100 apps',plain:'Bug-finding score on 100 apps',ours:53.7,published:[49.2,46.8],domain:[40,60],board:'Best results in the benchmark’s paper'},
 ];
 const rankOf=s=>s.published.filter(v=>v>s.ours).length+1;
 // A number line of the published scores with ours marked: rank first, the dots show how far ahead or behind.
 const rankStrip=s=>{const [lo,hi]=s.domain,at=v=>((v-lo)/(hi-lo)*100).toFixed(2),rank=rankOf(s),of=s.published.length+1;
  return `<span class="bm-rank"><span class="bm-rank-label"><b>#${rank}</b> of ${of}</span><span class="bm-rank-line" aria-hidden="true">${s.published.map(v=>`<i style="left:${at(v)}%"></i>`).join('')}<em style="left:${at(s.ours)}%"></em></span><span class="bm-rank-board">${s.board}</span></span>`};
 
-const statTiles=(tag='div')=>stats.map(s=>`<a class="bm-stat" href="/benchmarks#${s.id}"><span class="bm-stat-name">${s.name}</span><span class="bm-stat-value">${s.value}</span><span class="bm-stat-sub">${s.sub}</span>${s.rank===false?'':rankStrip(s)}</a>`).join('');
+const statTiles=(plain=false)=>stats.map(s=>`<a class="bm-stat" href="/benchmarks#${s.id}"><span class="bm-stat-name">${s.name}</span><span class="bm-stat-value">${s.value}</span><span class="bm-stat-sub">${plain?s.plain:s.sub}</span>${s.rank===false?'':rankStrip(s)}</a>`).join('');
 
 // Compact band for the homepage, between the real-run example and the developer section.
-export const benchmarkStrip=()=>`<section class="bm-strip" aria-labelledby="bm-strip-title"><div class="wrap"><div class="bm-strip-head"><div><h2 id="bm-strip-title">Benchmark results.</h2><p>Molar’s browser agent on public browser-agent benchmarks.</p></div><a class="text-link" href="/benchmarks">See all benchmarks ${icon('arrow')}</a></div><div class="bm-stats bm-stats-strip">${statTiles()}</div></div></section>`;
+export const benchmarkStrip=()=>`<section class="bm-strip" aria-labelledby="bm-strip-title"><div class="wrap"><div class="bm-strip-head"><div><h2 id="bm-strip-title">How Molar scores on public benchmarks.</h2><p>Our browser agent, tested on public tasks and apps.</p></div><a class="text-link" href="/benchmarks">See all benchmarks ${icon('arrow')}</a></div><div class="bm-stats bm-stats-strip">${statTiles(true)}</div></div></section>`;
 
 const rows=[
  {id:'online-mind2web',name:'Online-Mind2Web',score:'73.7%',tasks:'300',judge:'Automatically graded by WebJudge (GPT-6 Luna)',date:'16 Nov 2026',agent:'0038454cb',cmp:'Not submitted to the leaderboard. Auto-graded, no human review.'},

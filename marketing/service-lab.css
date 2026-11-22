@@ -110,3 +110,8 @@
 /* A clone shows its service's real logo on a light tile. */
 .sl-clone-icon:has(img){background:#f4f6ee}
 .sl-clone-icon img{width:22px;height:22px;object-fit:contain}
+
+/* Plain-label pass: the service's two lines read as sentences, not code. */
+.sl-clone-lines code{font:500 14.5px/1.4 Hanken,ui-sans-serif,sans-serif;white-space:normal;padding:10px 12px}
+.sl-checks li{font-size:15.5px}
+.sl-result{font-size:17px}

@@ -16,7 +16,7 @@ Generated from rendered, indexable canonical HTML. 78 pages are included.
 ## Molar — AI QA for Web Apps & Third-Party Integrations
 URL: https://molar.it/
 Description: AI agents that test your web app like a customer. Verify signup, payments, email and the services behind every click with Molar.
-Headings: Your users shouldn’t be your QA team. · Make the hard cases easy to test. · Your app calls more than one service. · Explore it. Test it. Know where it broke. · See a real run, step by step. · Benchmark results. · Check a public page. Inspect the result. · Write the change. Check it in a browser. · Put the next test into practice. · Frequently asked questions · Start with the flow your customers rely on.
+Headings: Your users shouldn’t be your QA team. · Test what happens when the card is declined. · Your app uses other services. Test it without the real ones. · Find what’s broken before your customers do. · See a real run, step by step. · How Molar scores on public benchmarks. · Try it on a public page. · Your coding agent writes the change. Then checks it in a real browser. · Guides for payments, sign-in and release checks. · Frequently asked questions · Start with the flow your customers rely on.
 
 ## Ask Molar — Practical Answers About Browser Testing
 URL: https://molar.it/ask
@@ -219,7 +219,7 @@ Headings: Molar in GitHub Actions · Run a configured browser scenario in CI. ·
 ## Molar Platform — Browser Execution for Humans & AI Agents
 URL: https://molar.it/platform
 Description: Give your team and AI agents a browser that gets work done. Automate tasks, explore apps, extract data and inspect the result with Molar.
-Headings: Give your agents a working browser. · Automate the tasks you repeat in browser tabs. · Get the file, the data, and the run status. · Give your coding agent a browser it can use. · One platform for browser tasks and testing. · Put the next test into practice. · Check a public page. Inspect the result. · Frequently asked questions · What’s the first task you’d hand over?
+Headings: Give your agents a working browser. · Automate the tasks you repeat in browser tabs. · Get the file, the data, and the run status. · Give your coding agent a browser it can use. · One platform for browser tasks and testing. · Guides for payments, sign-in and release checks. · Try it on a public page. · Frequently asked questions · What’s the first task you’d hand over?
 
 ## Browser Agent: Run Web Tasks in a Real Browser | Molar
 URL: https://molar.it/platform/browser-agents

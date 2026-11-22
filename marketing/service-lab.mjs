@@ -7,8 +7,8 @@ export function serviceLab() {
   return `<section class="service-lab section" data-service-lab data-edge="false" data-tone="fault" aria-labelledby="service-lab-title">
   <div class="wrap">
     <div class="service-lab-heading">
-      <h2 id="service-lab-title">Make the hard cases easy to test.</h2>
-      <p>A declined card. A wrong code. An interrupted upload. See what your app should do when a service behaves differently.</p>
+      <h2 id="service-lab-title">Test what happens when the card is declined.</h2>
+      <p>Test copies of Stripe, email and SMS let you make things fail on purpose.</p>
     </div>
     <div class="sl-bench">
       <div class="sl-top">
@@ -24,8 +24,8 @@ export function serviceLab() {
         </button>
       </div>
       <div class="sl-flow">
-        <section class="sl-clone" aria-label="What the clone did">
-          <header><span class="sl-clone-icon" data-clone-icon>${cloneMark(state.service)}</span><span><strong data-clone-name>${state.clone}</strong><small>Set by Molar</small></span></header>
+        <section class="sl-clone" aria-label="What the test service did">
+          <header><span class="sl-clone-icon" data-clone-icon>${cloneMark(state.service)}</span><span><strong data-clone-name>${state.clone}</strong><small>Test copy</small></span></header>
           <div class="sl-clone-lines" data-clone-lines>${cloneLines(state)}</div>
         </section>
         <span class="sl-wire" aria-hidden="true"><i></i></span>
@@ -38,7 +38,7 @@ export function serviceLab() {
         </section>
       </div>
     </div>
-    <p class="service-lab-disclaimer">Illustrative examples. Explore them, then <a href="/products/clones">set up Clones for your own app</a>.</p>
+    <p class="service-lab-disclaimer">Examples with test data. <a href="/products/clones">Use Clones with your own app</a>.</p>
     <span class="service-lab-announcement" role="status" aria-live="polite" data-service-announcement></span>
   </div>
 </section>`;
