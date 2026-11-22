@@ -16,7 +16,7 @@ Generated from rendered, indexable canonical HTML. 78 pages are included.
 ## Molar — AI QA for Web Apps & Third-Party Integrations
 URL: https://molar.it/
 Description: AI agents that test your web app like a customer. Verify signup, payments, email and the services behind every click with Molar.
-Headings: Your users shouldn’t be your QA team. · Test what happens when the card is declined. · Your app uses other services. Test it without the real ones. · Find what’s broken before your customers do. · See a real run, step by step. · How Molar scores on public benchmarks. · Try it on a public page. · Your coding agent writes the change. Then checks it in a real browser. · Guides for payments, sign-in and release checks. · Frequently asked questions · Start with the flow your customers rely on.
+Headings: Your users shouldn’t be your QA team. · Test what happens when the card is declined. · Your app uses other services. Test it without the real ones. · Find what’s broken before your customers do. · See a real run, step by step. · Tested on real websites. · Try it on a public page. · Your coding agent writes the change. Then checks it in a real browser. · Guides for payments, sign-in and release checks. · Frequently asked questions · Start with the flow your customers rely on.
 
 ## Ask Molar — Practical Answers About Browser Testing
 URL: https://molar.it/ask
