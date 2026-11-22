@@ -7,10 +7,10 @@ const trace = `<div class="process-trace"><ol><li><span>1</span><div>Enter email
 Error  <mark>code_expired</mark></code></pre><p>The code expired before it was entered.</p></div></div>`;
 
 const chapters = [
-  {id:'discover',nav:'Explore',product:'Cartographer',title:'Explore your app.',copy:'Give it your app’s URL. It clicks through sign-up, checkout and the pages after, and draws a map of every step.',output:'A map of every step it took.',visualTitle:'Your app, mapped',visual:map},
-  {id:'services',nav:'Rerun tests',product:'Clones',title:'Run the same test again and again.',copy:'Clones remember what happened. Skip the clock ahead to see a renewal. Reset and run the case again.',output:'A record of every payment, webhook and email.',visualTitle:'One declined card, three records',visual:clones},
-  {id:'release',nav:'Pull requests',product:'Guard',title:'Every pull request is tested before you merge.',copy:'Your live site is checked on a schedule you choose. Open a failed check to see which customer step broke.',output:'A failed check, with the reason.',visualTitle:'A pull request, tested',visual:guard},
-  {id:'debug',nav:'Failures',product:'Trace',title:'See the exact request that failed.',copy:'Open a failed test to see each step, its screenshot and the requests behind it.',output:'The step, the response and a screenshot.',visualTitle:'Code entered. Still signed out.',visual:trace}
+  {id:'discover',nav:'Explore',product:'Cartographer',title:'Explore your app.',copy:'Give it your URL. It clicks through sign-up and checkout and maps every step.',output:'A map of every step it took.',visualTitle:'Your app, mapped',visual:map},
+  {id:'services',nav:'Rerun tests',product:'Clones',title:'Run the same test again and again.',copy:'Clones remember what happened. Skip the clock ahead to see a renewal, then reset and rerun.',output:'A record of every payment, webhook and email.',visualTitle:'One declined card, three records',visual:clones},
+  {id:'release',nav:'Pull requests',product:'Guard',title:'Every pull request is tested before you merge.',copy:'Your live site is checked on a schedule you choose. Open a failed check to see what broke.',output:'A failed check, with the reason.',visualTitle:'A pull request, tested',visual:guard},
+  {id:'debug',nav:'Failures',product:'Trace',title:'See the exact request that failed.',copy:'Open a failed test to see each step, screenshot and request.',output:'The step, the response and a screenshot.',visualTitle:'Code entered. Still signed out.',visual:trace}
 ];
 
 export function productProcess() {
