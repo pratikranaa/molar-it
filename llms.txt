@@ -43,8 +43,13 @@ This map is generated from crawlable canonical HTML pages. Product availability 
 - [Continuous testing in your CI/CD pipeline | Molar](https://molar.it/blog/continuous-testing-ci-cd-pipeline) — Choose which tests to run during development, pull requests, deployment, and production monitoring.
 - [End-to-end testing: practical habits for reliable checks | Molar](https://molar.it/blog/e2e-testing-best-practices) — Choose important app tasks, stable locators, isolated test data, and useful failure recordings.
 - [Test email verification, invitations, and notifications | Molar](https://molar.it/blog/email-workflow-testing-otp) — Check captured messages, recipients, links, codes, and expiry using a configured test inbox.
+- [End-to-end testing for an app an AI wrote: five flows to cover first | Molar](https://molar.it/blog/end-to-end-testing-for-an-app-an-ai-wrote) — Which five browser checks to write first for an app built with Claude Code, Cursor or Lovable, each as one sentence plus runnable code, including a two-account data isolation test.
 - [Flaky tests: causes and fixes | Molar](https://molar.it/blog/flaky-tests-causes-and-fixes) — Investigate timing races, shared data, changing environments, and unstable selectors before adding retries.
 - [Run Playwright tests in GitHub Actions | Molar](https://molar.it/blog/github-actions-playwright-ci) — Configure test jobs, sharding, failure recordings, and required checks in GitHub Actions.
+- [Let your coding agent verify its own UI changes | Molar](https://molar.it/blog/let-your-coding-agent-verify-its-own-ui-changes) — Give Claude Code, Cursor or Codex one command or MCP server that opens your running app in a browser and returns pass or fail, so it checks a change before it says it is done.
+- [Monitor your sign-up and checkout in production | Molar](https://molar.it/blog/monitor-signup-and-checkout-in-production) — Run a browser test against your live site on a schedule, without creating junk data or charging a card. A GitHub Actions version, a Molar Guard version, and the alert rule that avoids false alarms.
+- [From a plain-English test to a Playwright spec you own | Molar](https://molar.it/blog/plain-english-test-to-playwright-spec) — Describe a flow in one sentence, let a browser agent run it, export the Playwright spec, and review it like any other test in your repo. Runnable steps and a review checklist.
+- [Playwright codegen vs AI test agents: which to use | Molar](https://molar.it/blog/playwright-codegen-vs-ai-test-agents) — How Playwright codegen, Playwright's planner, generator and healer agents, and a hosted browser agent such as Molar differ in who explores the app, where tests run and who maintains them.
 - [Playwright vs Cypress: choosing for your app | Molar](https://molar.it/blog/playwright-vs-cypress-comparison) — Evaluate browser navigation, CI execution, failure inspection, and test maintenance on a representative task.
 - [Choose which regression tests to run before release | Molar](https://molar.it/blog/regression-testing-strategies) — Map changes to affected tasks, keep essential checks, and learn from regressions your tests missed.
 - [Require passing checks before merging | Molar](https://molar.it/blog/required-status-checks-merge-gate) — Choose the GitHub checks that must pass, configure the requirement, and define how to handle an unreliable check.
@@ -54,12 +59,14 @@ This map is generated from crawlable canonical HTML pages. Product availability 
 - [Startup QA without a dedicated QA team | Molar](https://molar.it/blog/startup-qa-without-qa-team) — Start with important customer tasks, build repeatable tests, and add release checks your team can maintain.
 - [Check that important tasks still work in production | Molar](https://molar.it/blog/synthetic-monitoring-production) — Choose browser checks, test accounts, schedules, and alerts for the application your customers use.
 - [Manage test data across local runs and CI | Molar](https://molar.it/blog/test-data-management-best-practices) — Use separate accounts, predictable starting data, and verified cleanup to prevent tests from interfering.
+- [Test Stripe checkout without calling Stripe | Molar](https://molar.it/blog/test-stripe-checkout-without-calling-stripe) — Four ways to test Stripe code without a live charge, what each one proves, and runnable tests for signed webhooks, duplicate events and a payment that confirms late.
 - [Test Stripe checkout without charging a real card | Molar](https://molar.it/blog/test-stripe-without-real-cards) — Check payment records, callbacks, and account access with an authorized test environment or supported clone.
 - [Test SMS verification with captured messages | Molar](https://molar.it/blog/test-twilio-sms-otp-flows) — Configure a test SMS service, inspect the code, and check account verification, expiry, and retry behavior.
 - [Payment succeeded. Why is the account still locked? | Molar](https://molar.it/blog/testing-delayed-payment-webhooks-and-account-access) — A practical test plan for delayed payment webhooks, duplicate deliveries and the account access a paying customer expects.
 - [Test the third-party services behind your app | Molar](https://molar.it/blog/testing-third-party-apis-safely) — Choose test endpoints, isolate accounts and data, and inspect the callbacks that complete a customer task.
 - [Test an invoice download beyond the button click | Molar](https://molar.it/blog/verify-downloaded-invoice-browser-test) — Capture the download, save it before teardown, and check the invoice fields that matter. Includes a Playwright example and failure cases.
 - [Review visual changes without losing functional checks | Molar](https://molar.it/blog/visual-regression-testing-guide) — Set useful screenshot scopes and baselines, control rendering variation, and review the behavior behind the page.
+- [Why AI-generated end-to-end tests fail on replay, and how to fix them | Molar](https://molar.it/blog/why-ai-generated-e2e-tests-fail-on-replay) — A browser agent passes a flow while it watches the page, then the exported test fails. The causes we found in exported Playwright tests, with the waits and checks that fix each one.
 
 ## Documentation
 - [Molar Documentation — Setup, CLI, MCP & Testing](https://molar.it/docs) — Get started with Molar browser verification, stateful Clones, release checks, and agent interfaces. Find setup and product documentation.
@@ -110,6 +117,9 @@ This map is generated from crawlable canonical HTML pages. Product availability 
 
 ## External properties
 - [Documentation](https://docs.molar.it) — full product documentation on its own canonical host.
+- [Documentation for agents](https://docs.molar.it/llms.txt) — the docs map for LLMs; the full text is at https://docs.molar.it/llms-full.txt.
+- [Connect an agent over MCP](https://mcp.molar.it) — install steps for Claude Code, Cursor, Codex and 25 other clients; protocol endpoint https://api.molar.it/mcp.
+- [Agent skill](https://molar.it/SKILL.md) — instructions a coding agent can load to run `molar verify` after a change.
 - [Create an account](https://app.molar.it/signup) — product sign-up.
 - [RSS feed](https://molar.it/feed.xml) — published guides.
 - [What’s new](https://molar.it/changelog.md) — new things you can do with Molar, newest first (RSS: https://molar.it/changelog.xml).

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "generatedFrom": "rendered canonical HTML",
   "site": "https://molar.it",
-  "generatedAt": "2026-12-11T13:55:32.076Z",
-  "pageCount": 78,
+  "generatedAt": "2026-12-11T14:10:43.064Z",
+  "pageCount": 85,
   "pages": [
     {
       "path": "/",
@@ -61,6 +61,13 @@
         "Test Stripe checkout without charging a real card",
         "What are you trying to test?",
         "Your answer",
+        "End-to-end testing for an app an AI wrote: five flows to cover first",
+        "Let your coding agent verify its own UI changes",
+        "Monitor your sign-up and checkout in production",
+        "From a plain-English test to a Playwright spec you own",
+        "Playwright codegen vs AI test agents: which to use",
+        "Test Stripe checkout without calling Stripe",
+        "Why AI-generated end-to-end tests fail on replay, and how to fix them",
         "Test an invoice download beyond the button click",
         "Payment succeeded. Why is the account still locked?",
         "AI Playwright test generation: from a task to a reviewed test",
@@ -222,6 +229,28 @@
       "category": "Integrations"
     },
     {
+      "path": "/blog/end-to-end-testing-for-an-app-an-ai-wrote",
+      "url": "https://molar.it/blog/end-to-end-testing-for-an-app-an-ai-wrote",
+      "title": "End-to-end testing for an app an AI wrote: five flows to cover first | Molar",
+      "description": "Which five browser checks to write first for an app built with Claude Code, Cursor or Lovable, each as one sentence plus runnable code, including a two-account data isolation test.",
+      "headings": [
+        "End-to-end testing for an app an AI wrote: five flows to cover first",
+        "Why generated apps need this first",
+        "The five checks",
+        "Assert the record, not just the page",
+        "Run them on a rhythm",
+        "Frequently asked questions",
+        "Inspect a failed checkout",
+        "Ask about your test.",
+        "Your answer",
+        "Keep reading."
+      ],
+      "type": "BlogPosting",
+      "datePublished": "2026-12-11",
+      "category": "Agents",
+      "author": "Pratik Rana"
+    },
+    {
       "path": "/blog/flaky-tests-causes-and-fixes",
       "url": "https://molar.it/blog/flaky-tests-causes-and-fixes",
       "title": "Flaky tests: causes and fixes | Molar",
@@ -265,6 +294,99 @@
       "type": "BlogPosting",
       "datePublished": "2026-07-30",
       "category": "Engineering"
+    },
+    {
+      "path": "/blog/let-your-coding-agent-verify-its-own-ui-changes",
+      "url": "https://molar.it/blog/let-your-coding-agent-verify-its-own-ui-changes",
+      "title": "Let your coding agent verify its own UI changes | Molar",
+      "description": "Give Claude Code, Cursor or Codex one command or MCP server that opens your running app in a browser and returns pass or fail, so it checks a change before it says it is done.",
+      "headings": [
+        "Let your coding agent verify its own UI changes",
+        "Why the diff is not evidence",
+        "Step 1: install and sign in",
+        "Step 2: give the agent its instructions",
+        "Step 3: run a check",
+        "Option: connect over MCP instead",
+        "Write claims an agent can check",
+        "If you only need the agent to look at a page",
+        "Frequently asked questions",
+        "Give Molar a browser task",
+        "Ask about your test.",
+        "Your answer",
+        "Keep reading."
+      ],
+      "type": "BlogPosting",
+      "datePublished": "2026-12-11",
+      "category": "Agents",
+      "author": "Pratik Rana"
+    },
+    {
+      "path": "/blog/monitor-signup-and-checkout-in-production",
+      "url": "https://molar.it/blog/monitor-signup-and-checkout-in-production",
+      "title": "Monitor your sign-up and checkout in production | Molar",
+      "description": "Run a browser test against your live site on a schedule, without creating junk data or charging a card. A GitHub Actions version, a Molar Guard version, and the alert rule that avoids false alarms.",
+      "headings": [
+        "Monitor your sign-up and checkout in production",
+        "Decide what to monitor",
+        "Make your own traffic recognisable",
+        "Option 1: a Playwright test on a GitHub Actions schedule",
+        "Option 2: a scheduled check in Molar Guard",
+        "Set the alert rule before you set the schedule",
+        "Frequently asked questions",
+        "Inspect a failed checkout",
+        "Ask about your test.",
+        "Your answer",
+        "Keep reading."
+      ],
+      "type": "BlogPosting",
+      "datePublished": "2026-12-11",
+      "category": "Engineering",
+      "author": "Pratik Rana"
+    },
+    {
+      "path": "/blog/plain-english-test-to-playwright-spec",
+      "url": "https://molar.it/blog/plain-english-test-to-playwright-spec",
+      "title": "From a plain-English test to a Playwright spec you own | Molar",
+      "description": "Describe a flow in one sentence, let a browser agent run it, export the Playwright spec, and review it like any other test in your repo. Runnable steps and a review checklist.",
+      "headings": [
+        "From a plain-English test to a Playwright spec you own",
+        "Step 1: write the instruction",
+        "Step 2: export the spec from a passing run",
+        "Step 3: review it like code you wrote",
+        "Step 4: keep the instruction next to the spec",
+        "How this differs from recording or from an agent in your editor",
+        "Frequently asked questions",
+        "Inspect a failed checkout",
+        "Ask about your test.",
+        "Your answer",
+        "Keep reading."
+      ],
+      "type": "BlogPosting",
+      "datePublished": "2026-12-11",
+      "category": "Engineering",
+      "author": "Pratik Rana"
+    },
+    {
+      "path": "/blog/playwright-codegen-vs-ai-test-agents",
+      "url": "https://molar.it/blog/playwright-codegen-vs-ai-test-agents",
+      "title": "Playwright codegen vs AI test agents: which to use | Molar",
+      "description": "How Playwright codegen, Playwright's planner, generator and healer agents, and a hosted browser agent such as Molar differ in who explores the app, where tests run and who maintains them.",
+      "headings": [
+        "Playwright codegen vs AI test agents: which to use",
+        "The three approaches",
+        "Side by side",
+        "When to use which",
+        "Check any generated test the same way",
+        "Frequently asked questions",
+        "Give Molar a browser task",
+        "Ask about your test.",
+        "Your answer",
+        "Keep reading."
+      ],
+      "type": "BlogPosting",
+      "datePublished": "2026-12-11",
+      "category": "Engineering",
+      "author": "Pratik Rana"
     },
     {
       "path": "/blog/playwright-vs-cypress-comparison",
@@ -466,6 +588,29 @@
       "category": "Integrations"
     },
     {
+      "path": "/blog/test-stripe-checkout-without-calling-stripe",
+      "url": "https://molar.it/blog/test-stripe-checkout-without-calling-stripe",
+      "title": "Test Stripe checkout without calling Stripe | Molar",
+      "description": "Four ways to test Stripe code without a live charge, what each one proves, and runnable tests for signed webhooks, duplicate events and a payment that confirms late.",
+      "headings": [
+        "Test Stripe checkout without calling Stripe",
+        "What each option proves",
+        "Step 1: test your webhook handler with signed payloads",
+        "Step 2: see a real event reach localhost",
+        "Step 3: test the browser flow against a stateful clone",
+        "What a clone does not prove",
+        "Frequently asked questions",
+        "Explore the service inspector",
+        "Ask about your test.",
+        "Your answer",
+        "Keep reading."
+      ],
+      "type": "BlogPosting",
+      "datePublished": "2026-12-11",
+      "category": "Integrations",
+      "author": "Pratik Rana"
+    },
+    {
       "path": "/blog/test-stripe-without-real-cards",
       "url": "https://molar.it/blog/test-stripe-without-real-cards",
       "title": "Test Stripe checkout without charging a real card | Molar",
@@ -596,6 +741,30 @@
       "type": "BlogPosting",
       "datePublished": "2026-06-16",
       "category": "Engineering"
+    },
+    {
+      "path": "/blog/why-ai-generated-e2e-tests-fail-on-replay",
+      "url": "https://molar.it/blog/why-ai-generated-e2e-tests-fail-on-replay",
+      "title": "Why AI-generated end-to-end tests fail on replay, and how to fix them | Molar",
+      "description": "A browser agent passes a flow while it watches the page, then the exported test fails. The causes we found in exported Playwright tests, with the waits and checks that fix each one.",
+      "headings": [
+        "Why AI-generated end-to-end tests fail on replay, and how to fix them",
+        "The agent sees; the script does not",
+        "1. The URL changes before the page does",
+        "2. A save lands after the next click",
+        "3. A repair that passes by doing less",
+        "4. Fixed sleeps stand in for waits",
+        "Reproduce a replay failure before you fix it",
+        "Frequently asked questions",
+        "Inspect a failed checkout",
+        "Ask about your test.",
+        "Your answer",
+        "Keep reading."
+      ],
+      "type": "BlogPosting",
+      "datePublished": "2026-12-11",
+      "category": "Engineering",
+      "author": "Pratik Rana"
     },
     {
       "path": "/changelog",

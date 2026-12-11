@@ -169,6 +169,9 @@ ${[...grouped].map(([group, entries]) => `## ${group}\n${entries.map(pageLink).j
 
 ## External properties
 - [Documentation](https://docs.molar.it) — full product documentation on its own canonical host.
+- [Documentation for agents](https://docs.molar.it/llms.txt) — the docs map for LLMs; the full text is at https://docs.molar.it/llms-full.txt.
+- [Connect an agent over MCP](https://mcp.molar.it) — install steps for Claude Code, Cursor, Codex and 25 other clients; protocol endpoint https://api.molar.it/mcp.
+- [Agent skill](${SITE_URL}/SKILL.md) — instructions a coding agent can load to run \`molar verify\` after a change.
 - [Create an account](https://app.molar.it/signup) — product sign-up.
 - [RSS feed](${SITE_URL}/feed.xml) — published guides.
 - [What’s new](${SITE_URL}/changelog.md) — new things you can do with Molar, newest first (RSS: ${SITE_URL}/changelog.xml).

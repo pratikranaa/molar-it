@@ -180,7 +180,35 @@ const variants = {
   'ai-agents-future-software-testing': ['agent', [
     ['CODING AGENT', 'Writes the change', 'The agent edits the app and knows what it expects to be true.', 'intent first', 'is-quiet'],
     ['BROWSER', 'Checks it as a user would', 'A real browser runs the flow and returns the result, steps and screenshots.', 'evidence returned', 'is-coral', 'is-event'],
-    ['NEXT CHANGE', 'Reads the result, then decides', 'A failed check names the step to fix; a human still reviews the diff.', 'human decision', 'is-green', 'is-state']]]
+    ['NEXT CHANGE', 'Reads the result, then decides', 'A failed check names the step to fix; a human still reviews the diff.', 'human decision', 'is-green', 'is-state']]],
+  'let-your-coding-agent-verify-its-own-ui-changes': ['agent', [
+    ['CHANGE', 'The agent edits the UI', 'It starts the dev server and writes one sentence about what a user should see.', 'one claim', 'is-quiet'],
+    ['CHECK', 'A browser tries the flow', 'The result says pass or fail, why, and links the recording.', 'exit code and JSON', 'is-coral', 'is-event'],
+    ['FIX', 'The agent reads the result', 'It fixes the app and runs the same claim again until it passes.', 'same claim, no loosening', 'is-green', 'is-state']]],
+  'test-stripe-checkout-without-calling-stripe': ['payment', [
+    ['SIGNED PAYLOAD', 'Your handler gets a signed event', 'Build the Stripe-Signature header yourself and post the exact body you signed.', 'handler logic', 'is-quiet'],
+    ['DUPLICATE · LATE', 'The awkward deliveries', 'The same event twice, events out of order, or a payment that confirms after the redirect.', 'test each one', 'is-coral', 'is-event'],
+    ['STATEFUL CLONE', 'The browser checkout end to end', 'A service that remembers the payment and sends the webhook lets the whole flow run.', 'no live charge', 'is-green', 'is-state']]],
+  'plain-english-test-to-playwright-spec': ['agent', [
+    ['INSTRUCTION', 'One sentence in plain English', 'Name a user, a starting state and an outcome you can see.', 'intent first', 'is-quiet'],
+    ['EXPORT', 'A spec, replayed before you get it', 'Molar replays the generated test in a clean browser and repairs it if the replay fails.', 'replay passed', 'is-coral', 'is-event'],
+    ['REVIEW', 'Read it like your own code', 'Check locators, assertions, waits, data and the target environment before you merge.', 'you own the file', 'is-green', 'is-state']]],
+  'monitor-signup-and-checkout-in-production': ['failure', [
+    ['SCHEDULE', 'The same test, on a timer', 'Run it against production with a dedicated account and marked traffic.', 'hourly start', 'is-quiet'],
+    ['FAILURE', 'Two in a row opens an incident', 'One failure can be a blip. Two consecutive failures is worth a page.', 'alert rule', 'is-coral', 'is-event'],
+    ['EVIDENCE', 'The failed run comes with proof', 'A screenshot and recording show which step broke.', 'start debugging here', 'is-green', 'is-state']]],
+  'why-ai-generated-e2e-tests-fail-on-replay': ['failure', [
+    ['AGENT RUN', 'The agent looks after every step', 'It never clicks into a page that has not rendered.', 'passes once', 'is-quiet'],
+    ['REPLAY', 'The script acts on a timer of its own', 'The URL changed, the page did not, or a save left after the next click.', 'fails on replay', 'is-coral', 'is-event'],
+    ['FIX', 'Wait for the proof of the new state', 'A title, a response or an assertion replaces the guess.', 'repeat with retries off', 'is-green', 'is-state']]],
+  'playwright-codegen-vs-ai-test-agents': ['decision', [
+    ['RECORD', 'Codegen records what you do', 'You explore; it writes the locators and the script.', 'you are the explorer', 'is-quiet'],
+    ['DRAFT', 'Agents plan, generate and heal', 'A model in your editor writes the plan and the tests, and proposes patches.', 'your model, your repo', 'is-coral', 'is-event'],
+    ['EXPLORE', 'A hosted agent runs the flow', 'It exports a spec after replaying it in a clean browser.', 'plain Playwright out', 'is-green', 'is-state']]],
+  'end-to-end-testing-for-an-app-an-ai-wrote': ['data', [
+    ['FOUR FLOWS', 'Sign-up, log-in, core action, payment', 'Write each as one sentence a browser can verify.', 'one claim each', 'is-quiet'],
+    ['TWO ACCOUNTS', 'A second user cannot see the first', 'Ask for the record directly and expect a refusal.', 'data isolation', 'is-coral', 'is-event'],
+    ['THE RECORD', 'Assert behind the screen', 'Check the saved record as well as the page that says Saved.', 'no silent failures', 'is-green', 'is-state']]]
 };
 
 const familyFor = slug => {

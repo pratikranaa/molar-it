@@ -68,3 +68,5 @@
 
 .blog-library-jump{margin:24px 0 0;font-size:15px}.blog-library-jump .icon{transform:rotate(90deg)}
 #guide-library{scroll-margin-top:75px}
+.editorial-article .article-body>section.article-answer{margin:0 0 36px;padding:20px 24px;border-left:3px solid var(--green);background:var(--muted);border-radius:0 var(--radius) var(--radius) 0}
+.editorial-article .article-body>section.article-answer p{margin:0;font-size:20px;line-height:1.55;color:var(--ink)}
