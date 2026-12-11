@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generatedFrom": "rendered canonical HTML",
   "site": "https://molar.it",
-  "generatedAt": "2026-11-23T22:39:18.960Z",
+  "generatedAt": "2026-12-11T13:55:32.076Z",
   "pageCount": 78,
   "pages": [
     {
@@ -12,14 +12,14 @@
       "description": "AI agents that test your web app like a customer. Verify signup, payments, email and the services behind every click with Molar.",
       "headings": [
         "Your users shouldn’t be your QA team.",
-        "Make the hard cases easy to test.",
-        "Your app calls more than one service.",
-        "Explore it. Test it. Know where it broke.",
+        "Test what happens when the card is declined.",
+        "Your app uses other services. Test it without the real ones.",
+        "Find what’s broken before your customers do.",
         "See a real run, step by step.",
-        "Benchmark results.",
-        "Check a public page. Inspect the result.",
-        "Write the change. Check it in a browser.",
-        "Put the next test into practice.",
+        "Tested on real websites.",
+        "Try it on a public page.",
+        "Your coding agent writes the change. Then checks it in a real browser.",
+        "Guides for payments, sign-in and release checks.",
         "Frequently asked questions",
         "Start with the flow your customers rely on."
       ]
@@ -757,8 +757,8 @@
         "Get the file, the data, and the run status.",
         "Give your coding agent a browser it can use.",
         "One platform for browser tasks and testing.",
-        "Put the next test into practice.",
-        "Check a public page. Inspect the result.",
+        "Guides for payments, sign-in and release checks.",
+        "Try it on a public page.",
         "Frequently asked questions",
         "What’s the first task you’d hand over?"
       ]
