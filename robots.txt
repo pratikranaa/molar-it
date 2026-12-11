@@ -1,5 +1,6 @@
 # Public pages are available to search and answer engines.
 # Hosting-level training-crawler policy is managed separately.
+# Named AI crawlers below are allowed on every public page; only /api/ is off limits.
 User-agent: *
 Allow: /
 Disallow: /api/
@@ -20,6 +21,30 @@ User-agent: PerplexityBot
 Allow: /
 Disallow: /api/
 User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+User-agent: anthropic-ai
+Allow: /
+Disallow: /api/
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/
+User-agent: MistralAI-User
 Allow: /
 Disallow: /api/
 

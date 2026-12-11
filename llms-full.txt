@@ -11,7 +11,7 @@
 - Documentation: https://docs.molar.it
 - Built by Pratik Rana in Bengaluru, India (operating as Molar Labs).
 
-Generated from rendered, indexable canonical HTML. 78 pages are included.
+Generated from rendered, indexable canonical HTML. 85 pages are included.
 
 ## Molar — AI QA for Web Apps & Third-Party Integrations
 URL: https://molar.it/
@@ -31,7 +31,7 @@ Headings: How Molar’s agent scores on public benchmarks. · All results. · Be
 ## Molar Guides — Browser QA, Integrations & Agents
 URL: https://molar.it/blog
 Description: Practical engineering guides on browser QA, third-party integrations, release confidence, and agent workflows.
-Headings: Guides for testing real user flows. · Test Stripe checkout without charging a real card · What are you trying to test? · Your answer · Test an invoice download beyond the button click · Payment succeeded. Why is the account still locked? · AI Playwright test generation: from a task to a reviewed test · Flaky tests: causes and fixes · Review automated test repairs without weakening assertions · End-to-end testing: practical habits for reliable checks · Run Playwright tests in GitHub Actions · Require passing checks before merging · Check that important tasks still work in production · Test SMS verification with captured messages · Test email verification, invitations, and notifications · API mocking vs stateful service clones · Choose which regression tests to run before release · Test the third-party services behind your app · Continuous testing in your CI/CD pipeline · Make test environments easier to trust · AI agents and the future of software testing · Test Stripe checkout without charging a real card · Plan tests before a change is ready to ship · Playwright vs Cypress: choosing for your app · Startup QA without a dedicated QA team · Manage test data across local runs and CI · Review visual changes without losing functional checks · No guides found · Try a check on a public page.
+Headings: Guides for testing real user flows. · Test Stripe checkout without charging a real card · What are you trying to test? · Your answer · End-to-end testing for an app an AI wrote: five flows to cover first · Let your coding agent verify its own UI changes · Monitor your sign-up and checkout in production · From a plain-English test to a Playwright spec you own · Playwright codegen vs AI test agents: which to use · Test Stripe checkout without calling Stripe · Why AI-generated end-to-end tests fail on replay, and how to fix them · Test an invoice download beyond the button click · Payment succeeded. Why is the account still locked? · AI Playwright test generation: from a task to a reviewed test · Flaky tests: causes and fixes · Review automated test repairs without weakening assertions · End-to-end testing: practical habits for reliable checks · Run Playwright tests in GitHub Actions · Require passing checks before merging · Check that important tasks still work in production · Test SMS verification with captured messages · Test email verification, invitations, and notifications · API mocking vs stateful service clones · Choose which regression tests to run before release · Test the third-party services behind your app · Continuous testing in your CI/CD pipeline · Make test environments easier to trust · AI agents and the future of software testing · Test Stripe checkout without charging a real card · Plan tests before a change is ready to ship · Playwright vs Cypress: choosing for your app · Startup QA without a dedicated QA team · Manage test data across local runs and CI · Review visual changes without losing functional checks · No guides found · Try a check on a public page.
 
 ## AI agents and the future of software testing | Molar
 URL: https://molar.it/blog/ai-agents-future-software-testing
@@ -69,6 +69,12 @@ Description: Check captured messages, recipients, links, codes, and expiry using
 - Published: 2026-07-19
 Headings: Test email verification, invitations, and notifications · Test the inbox steps users depend on · Assert delivery, links, codes, and expiry · Unique-per-run addresses · Code extraction helpers · Use a test inbox instead of SMTP · Explore the service inspector · Ask about your test. · Your answer · Keep reading.
 
+## End-to-end testing for an app an AI wrote: five flows to cover first | Molar
+URL: https://molar.it/blog/end-to-end-testing-for-an-app-an-ai-wrote
+Description: Which five browser checks to write first for an app built with Claude Code, Cursor or Lovable, each as one sentence plus runnable code, including a two-account data isolation test.
+- Published: 2026-12-11
+Headings: End-to-end testing for an app an AI wrote: five flows to cover first · Why generated apps need this first · The five checks · Assert the record, not just the page · Run them on a rhythm · Frequently asked questions · Inspect a failed checkout · Ask about your test. · Your answer · Keep reading.
+
 ## Flaky tests: causes and fixes | Molar
 URL: https://molar.it/blog/flaky-tests-causes-and-fixes
 Description: Investigate timing races, shared data, changing environments, and unstable selectors before adding retries.
@@ -80,6 +86,30 @@ URL: https://molar.it/blog/github-actions-playwright-ci
 Description: Configure test jobs, sharding, failure recordings, and required checks in GitHub Actions.
 - Published: 2026-07-30
 Headings: Run Playwright tests in GitHub Actions · The baseline workflow · Cache what’s slow · Split independent tests across CI jobs · Traces and artifacts on failure · Make the check required — carefully · Keep the gate honest as the suite grows · Explore a release check · Ask about your test. · Your answer · Keep reading.
+
+## Let your coding agent verify its own UI changes | Molar
+URL: https://molar.it/blog/let-your-coding-agent-verify-its-own-ui-changes
+Description: Give Claude Code, Cursor or Codex one command or MCP server that opens your running app in a browser and returns pass or fail, so it checks a change before it says it is done.
+- Published: 2026-12-11
+Headings: Let your coding agent verify its own UI changes · Why the diff is not evidence · Step 1: install and sign in · Step 2: give the agent its instructions · Step 3: run a check · Option: connect over MCP instead · Write claims an agent can check · If you only need the agent to look at a page · Frequently asked questions · Give Molar a browser task · Ask about your test. · Your answer · Keep reading.
+
+## Monitor your sign-up and checkout in production | Molar
+URL: https://molar.it/blog/monitor-signup-and-checkout-in-production
+Description: Run a browser test against your live site on a schedule, without creating junk data or charging a card. A GitHub Actions version, a Molar Guard version, and the alert rule that avoids false alarms.
+- Published: 2026-12-11
+Headings: Monitor your sign-up and checkout in production · Decide what to monitor · Make your own traffic recognisable · Option 1: a Playwright test on a GitHub Actions schedule · Option 2: a scheduled check in Molar Guard · Set the alert rule before you set the schedule · Frequently asked questions · Inspect a failed checkout · Ask about your test. · Your answer · Keep reading.
+
+## From a plain-English test to a Playwright spec you own | Molar
+URL: https://molar.it/blog/plain-english-test-to-playwright-spec
+Description: Describe a flow in one sentence, let a browser agent run it, export the Playwright spec, and review it like any other test in your repo. Runnable steps and a review checklist.
+- Published: 2026-12-11
+Headings: From a plain-English test to a Playwright spec you own · Step 1: write the instruction · Step 2: export the spec from a passing run · Step 3: review it like code you wrote · Step 4: keep the instruction next to the spec · How this differs from recording or from an agent in your editor · Frequently asked questions · Inspect a failed checkout · Ask about your test. · Your answer · Keep reading.
+
+## Playwright codegen vs AI test agents: which to use | Molar
+URL: https://molar.it/blog/playwright-codegen-vs-ai-test-agents
+Description: How Playwright codegen, Playwright's planner, generator and healer agents, and a hosted browser agent such as Molar differ in who explores the app, where tests run and who maintains them.
+- Published: 2026-12-11
+Headings: Playwright codegen vs AI test agents: which to use · The three approaches · Side by side · When to use which · Check any generated test the same way · Frequently asked questions · Give Molar a browser task · Ask about your test. · Your answer · Keep reading.
 
 ## Playwright vs Cypress: choosing for your app | Molar
 URL: https://molar.it/blog/playwright-vs-cypress-comparison
@@ -135,6 +165,12 @@ Description: Use separate accounts, predictable starting data, and verified clea
 - Published: 2026-06-18
 Headings: Manage test data across local runs and CI · Shared state is where flakiness is born · Rule 1: unique-per-run data beats cleanup · Rule 2: deterministic seeds and factories · Rule 3: synthetic identities that announce themselves · Rule 4: PII minimization and masking · Rule 5: cleanup vs snapshot/restore · The six rules, recapped · Explore the service inspector · Ask about your test. · Your answer · Keep reading.
 
+## Test Stripe checkout without calling Stripe | Molar
+URL: https://molar.it/blog/test-stripe-checkout-without-calling-stripe
+Description: Four ways to test Stripe code without a live charge, what each one proves, and runnable tests for signed webhooks, duplicate events and a payment that confirms late.
+- Published: 2026-12-11
+Headings: Test Stripe checkout without calling Stripe · What each option proves · Step 1: test your webhook handler with signed payloads · Step 2: see a real event reach localhost · Step 3: test the browser flow against a stateful clone · What a clone does not prove · Frequently asked questions · Explore the service inspector · Ask about your test. · Your answer · Keep reading.
+
 ## Test Stripe checkout without charging a real card | Molar
 URL: https://molar.it/blog/test-stripe-without-real-cards
 Description: Check payment records, callbacks, and account access with an authorized test environment or supported clone.
@@ -170,6 +206,12 @@ URL: https://molar.it/blog/visual-regression-testing-guide
 Description: Set useful screenshot scopes and baselines, control rendering variation, and review the behavior behind the page.
 - Published: 2026-06-16
 Headings: Review visual changes without losing functional checks · Pair visual checks with functional assertions · Scope: full-page vs component snapshots · Anti-flaking: fonts, animations, viewport locks · Thresholds that respect antialiasing · Review baseline changes alongside the code · A pragmatic workflow · Explore a release check · Ask about your test. · Your answer · Keep reading.
+
+## Why AI-generated end-to-end tests fail on replay, and how to fix them | Molar
+URL: https://molar.it/blog/why-ai-generated-e2e-tests-fail-on-replay
+Description: A browser agent passes a flow while it watches the page, then the exported test fails. The causes we found in exported Playwright tests, with the waits and checks that fix each one.
+- Published: 2026-12-11
+Headings: Why AI-generated end-to-end tests fail on replay, and how to fix them · The agent sees; the script does not · 1. The URL changes before the page does · 2. A save lands after the next click · 3. A repair that passes by doing less · 4. Fixed sleeps stand in for waits · Reproduce a replay failure before you fix it · Frequently asked questions · Inspect a failed checkout · Ask about your test. · Your answer · Keep reading.
 
 ## Molar Changelog: What’s New
 URL: https://molar.it/changelog
