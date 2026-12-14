@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generatedFrom": "rendered canonical HTML",
   "site": "https://molar.it",
-  "generatedAt": "2026-12-14T17:55:57.984Z",
+  "generatedAt": "2026-12-14T18:04:29.694Z",
   "pageCount": 88,
   "pages": [
     {
@@ -828,6 +828,13 @@
       "description": "New things you can do with Molar: browser runs, exported Playwright tests, release checks and integrations, newest first.",
       "headings": [
         "What’s new in Molar",
+        "Sign in to the CLI with your browser",
+        "Bring your Playwright, Cypress, Selenium or Puppeteer tests",
+        "Start a long task and close the terminal",
+        "Ask the assistant about a task, stop it, or answer it",
+        "A saved test repeats only the steps that passed",
+        "Run your first check from one box",
+        "Try a payment test on a demo store",
         "Ask for the cheapest plan, and Molar uses the site’s own filters",
         "Checks you run again finish faster",
         "Test sign-ups that email a verification code",

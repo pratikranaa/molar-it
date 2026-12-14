@@ -5,8 +5,64 @@
     <link>https://molar.it/changelog</link>
     <description>New things you can do with Molar.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 08 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://molar.it/changelog.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Sign in to the CLI with your browser</title>
+      <link>https://molar.it/changelog#2026-12-14-cli-browser-sign-in</link>
+      <guid isPermaLink="true">https://molar.it/changelog#2026-12-14-cli-browser-sign-in</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Improvement</category>
+      <description>Setting up the CLI meant creating a token in Settings and pasting it into the terminal. Now molar login opens your browser, you sign in, and the CLI is ready. A coding agent can run molar login --json to get the sign-in link to show you. https://docs.molar.it/docs/getting-started/install/</description>
+    </item>
+    <item>
+      <title>Bring your Playwright, Cypress, Selenium or Puppeteer tests</title>
+      <link>https://molar.it/changelog#2026-12-14-migrate-existing-tests</link>
+      <guid isPermaLink="true">https://molar.it/changelog#2026-12-14-migrate-existing-tests</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>New</category>
+      <description>Moving to Molar meant rewriting the tests you already had. Run molar migrate in your project and it reads the suite, including its page objects and helpers, and writes each test as a plain-English Molar test you can run and edit. https://docs.molar.it/docs/platform/migrate/</description>
+    </item>
+    <item>
+      <title>Start a long task and close the terminal</title>
+      <link>https://molar.it/changelog#2026-12-14-detach-long-tasks</link>
+      <guid isPermaLink="true">https://molar.it/changelog#2026-12-14-detach-long-tasks</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Improvement</category>
+      <description>A long task stopped when you closed the terminal that started it. Add --detach to molar run and the task keeps running in Molar. Check on it later from the dashboard or the CLI.</description>
+    </item>
+    <item>
+      <title>Ask the assistant about a task, stop it, or answer it</title>
+      <link>https://molar.it/changelog#2026-12-14-assistant-reads-finished-tasks</link>
+      <guid isPermaLink="true">https://molar.it/changelog#2026-12-14-assistant-reads-finished-tasks</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Improvement</category>
+      <description>Asking the assistant why a task failed used to start the task again. Now it reads the finished task’s steps and answers you. It can also stop a task that is still running, and pass on an answer a paused task is waiting for, such as a sign-in code.</description>
+    </item>
+    <item>
+      <title>A saved test repeats only the steps that passed</title>
+      <link>https://molar.it/changelog#2026-12-14-saved-test-is-what-passed</link>
+      <guid isPermaLink="true">https://molar.it/changelog#2026-12-14-saved-test-is-what-passed</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Improvement</category>
+      <description>When Molar tried a flow, gave up and started again, the saved test could keep both attempts. Now the test Molar saves is the attempt that passed, so it replays the same way next time.</description>
+    </item>
+    <item>
+      <title>Run your first check from one box</title>
+      <link>https://molar.it/changelog#2026-12-14-first-check-one-box</link>
+      <guid isPermaLink="true">https://molar.it/changelog#2026-12-14-first-check-one-box</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>New</category>
+      <description>Your first check started with a form to fill in. Now the first screen asks for your site’s address or what to test, or both. Molar runs it, and when it passes it is saved as a test you can run again.</description>
+    </item>
+    <item>
+      <title>Try a payment test on a demo store</title>
+      <link>https://molar.it/changelog#2026-12-07-demo-checkout-store</link>
+      <guid isPermaLink="true">https://molar.it/changelog#2026-12-07-demo-checkout-store</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>New</category>
+      <description>Seeing a checkout test work used to need your own app and a payment account. Give Molar a task on the demo store at api.molar.it/demo-checkout: it buys a plan through Molar’s Stripe stand-in and checks that the order is confirmed. https://molar.it/solutions/checkout-testing</description>
+    </item>
     <item>
       <title>Ask for the cheapest plan, and Molar uses the site’s own filters</title>
       <link>https://molar.it/changelog#2026-11-08-agent-uses-site-filters</link>

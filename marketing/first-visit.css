@@ -196,6 +196,7 @@ html:has(.cl-slides) { scroll-snap-type: y proximity; scroll-padding-top: calc(7
 .cl-preview { color: #5c3b8a; background: #ebe3f6; }
 .cl-slide h2 { margin: 0; font-size: clamp(30px, 4vw, 48px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
 .cl-slide .cl-text { margin-top: 18px; max-width: 58ch; font-size: 20px; line-height: 1.6; color: var(--ink-soft); }
+.cl-slide .cl-text code { font-family: var(--mono); font-size: 0.82em; white-space: nowrap; color: var(--green); background: color-mix(in srgb, var(--green-light) 55%, var(--paper)); border: 1px solid color-mix(in srgb, var(--green) 18%, transparent); padding: 1px 6px; border-radius: 5px; }
 .cl-slide-body > .text-link { display: inline-flex; margin-top: 24px; font-size: 16px; }
 .cl-slide:target { background: linear-gradient(90deg, var(--green-light), transparent 60%); }
 @media (max-width: 900px) {

@@ -1,7 +1,7 @@
 // Customer changelog: what a customer can now do, not what we fixed or how it works inside (owner decision
 // 2026-11-09, modelled on updates.wayground.com). One card per change: a label, a title that names the new
 // ability, and one paragraph that starts from the problem it removes. No fixes, error codes, internal names or
-// mechanisms. Renders /changelog, /changelog.xml (RSS) and /changelog.md. Newest first.
+// mechanisms. Renders /changelog, /changelog.xml (RSS) and /changelog.md. `backticks` mark a command. Newest first.
 import {esc,icon} from './components.mjs';
 
 const SITE='https://molar.it';
@@ -9,6 +9,30 @@ export const LABELS=['New','Improvement','Announcement','Performance & security'
 
 // label, optional Preview flag, optional link to where to try it.
 export const releases=[
+ {id:'cli-browser-sign-in',date:'2026-12-14',label:'Improvement',
+  title:'Sign in to the CLI with your browser',
+  body:'Setting up the CLI meant creating a token in Settings and pasting it into the terminal. Now `molar login` opens your browser, you sign in, and the CLI is ready. A coding agent can run `molar login --json` to get the sign-in link to show you.',
+  link:['https://docs.molar.it/docs/getting-started/install/','Install the CLI']},
+ {id:'migrate-existing-tests',date:'2026-12-14',label:'New',
+  title:'Bring your Playwright, Cypress, Selenium or Puppeteer tests',
+  body:'Moving to Molar meant rewriting the tests you already had. Run `molar migrate` in your project and it reads the suite, including its page objects and helpers, and writes each test as a plain-English Molar test you can run and edit.',
+  link:['https://docs.molar.it/docs/platform/migrate/','Migrate your tests']},
+ {id:'detach-long-tasks',date:'2026-12-14',label:'Improvement',
+  title:'Start a long task and close the terminal',
+  body:'A long task stopped when you closed the terminal that started it. Add `--detach` to `molar run` and the task keeps running in Molar. Check on it later from the dashboard or the CLI.'},
+ {id:'assistant-reads-finished-tasks',date:'2026-12-14',label:'Improvement',
+  title:'Ask the assistant about a task, stop it, or answer it',
+  body:'Asking the assistant why a task failed used to start the task again. Now it reads the finished task’s steps and answers you. It can also stop a task that is still running, and pass on an answer a paused task is waiting for, such as a sign-in code.'},
+ {id:'saved-test-is-what-passed',date:'2026-12-14',label:'Improvement',
+  title:'A saved test repeats only the steps that passed',
+  body:'When Molar tried a flow, gave up and started again, the saved test could keep both attempts. Now the test Molar saves is the attempt that passed, so it replays the same way next time.'},
+ {id:'first-check-one-box',date:'2026-12-14',label:'New',
+  title:'Run your first check from one box',
+  body:'Your first check started with a form to fill in. Now the first screen asks for your site’s address or what to test, or both. Molar runs it, and when it passes it is saved as a test you can run again.'},
+ {id:'demo-checkout-store',date:'2026-12-07',label:'New',
+  title:'Try a payment test on a demo store',
+  body:'Seeing a checkout test work used to need your own app and a payment account. Give Molar a task on the demo store at api.molar.it/demo-checkout: it buys a plan through Molar’s Stripe stand-in and checks that the order is confirmed.',
+  link:['/solutions/checkout-testing','Checkout testing']},
  {id:'agent-uses-site-filters',date:'2026-11-08',label:'Improvement',
   title:'Ask for the cheapest plan, and Molar uses the site’s own filters',
   body:'Finding “the cheapest plan billed yearly” used to mean reading every option on the page. Molar now sets the site’s filters and sorting first, then reads what is left, and its final screenshot shows the answer it found.'},
@@ -135,7 +159,7 @@ function slide(r,i){
     <div class="cl-slide-body">
       <p class="cl-meta"><span class="cl-label cl-label-${slug(r.label)}">${esc(r.label)}</span>${r.preview?'<span class="cl-preview">Preview</span>':''}<time class="cl-meta-date" datetime="${r.date}">${longDate(r.date)}</time></p>
       <h2>${esc(r.title)}</h2>
-      <p class="cl-text">${esc(r.body)}</p>
+      <p class="cl-text">${esc(r.body).replace(/`([^`]+)`/g,'<code>$1</code>')}</p>
       ${r.link?`<a class="text-link" href="${r.link[0]}">${esc(r.link[1])} ${icon('arrow')}</a>`:''}
     </div>
   </div>
@@ -180,7 +204,7 @@ export function changelogRss(){
       <guid isPermaLink="true">${link}</guid>
       <pubDate>${new Date(r.date+'T12:00:00Z').toUTCString()}</pubDate>
       <category>${xml(r.label)}</category>
-      <description>${xml(r.body+(r.link?` ${abs(r.link[0])}`:''))}</description>
+      <description>${xml(r.body.replace(/`/g,'')+(r.link?` ${abs(r.link[0])}`:''))}</description>
     </item>`}).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">

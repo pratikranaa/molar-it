@@ -2,6 +2,54 @@
 
 New things you can do with Molar, newest first. Web page: https://molar.it/changelog. RSS: https://molar.it/changelog.xml.
 
+## Sign in to the CLI with your browser
+
+2026-12-14 · Improvement
+
+Setting up the CLI meant creating a token in Settings and pasting it into the terminal. Now `molar login` opens your browser, you sign in, and the CLI is ready. A coding agent can run `molar login --json` to get the sign-in link to show you.
+
+https://docs.molar.it/docs/getting-started/install/
+
+## Bring your Playwright, Cypress, Selenium or Puppeteer tests
+
+2026-12-14 · New
+
+Moving to Molar meant rewriting the tests you already had. Run `molar migrate` in your project and it reads the suite, including its page objects and helpers, and writes each test as a plain-English Molar test you can run and edit.
+
+https://docs.molar.it/docs/platform/migrate/
+
+## Start a long task and close the terminal
+
+2026-12-14 · Improvement
+
+A long task stopped when you closed the terminal that started it. Add `--detach` to `molar run` and the task keeps running in Molar. Check on it later from the dashboard or the CLI.
+
+## Ask the assistant about a task, stop it, or answer it
+
+2026-12-14 · Improvement
+
+Asking the assistant why a task failed used to start the task again. Now it reads the finished task’s steps and answers you. It can also stop a task that is still running, and pass on an answer a paused task is waiting for, such as a sign-in code.
+
+## A saved test repeats only the steps that passed
+
+2026-12-14 · Improvement
+
+When Molar tried a flow, gave up and started again, the saved test could keep both attempts. Now the test Molar saves is the attempt that passed, so it replays the same way next time.
+
+## Run your first check from one box
+
+2026-12-14 · New
+
+Your first check started with a form to fill in. Now the first screen asks for your site’s address or what to test, or both. Molar runs it, and when it passes it is saved as a test you can run again.
+
+## Try a payment test on a demo store
+
+2026-12-07 · New
+
+Seeing a checkout test work used to need your own app and a payment account. Give Molar a task on the demo store at api.molar.it/demo-checkout: it buys a plan through Molar’s Stripe stand-in and checks that the order is confirmed.
+
+https://molar.it/solutions/checkout-testing
+
 ## Ask for the cheapest plan, and Molar uses the site’s own filters
 
 2026-11-08 · Improvement
