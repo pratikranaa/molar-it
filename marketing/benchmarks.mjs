@@ -97,4 +97,4 @@ export const benchmarksBody=({actions})=>`<main id="main" class="benchmarks-page
 
 export const faqList=faqs;
 export const description='Molar’s results on Online-Mind2Web and WebTestBench, including how each benchmark was run and graded.';
-export const title='Benchmarks: How Molar’s Browser Agent Scores | Molar';
+export const title='Online-Mind2Web and WebTestBench Results | Molar Benchmarks';

@@ -11,9 +11,9 @@
 - Documentation: https://docs.molar.it
 - Built by Pratik Rana in Bengaluru, India (operating as Molar Labs).
 
-Generated from rendered, indexable canonical HTML. 85 pages are included.
+Generated from rendered, indexable canonical HTML. 86 pages are included.
 
-## Molar — AI QA for Web Apps & Third-Party Integrations
+## Molar QA: AI Agents That Test Your Web App in a Real Browser
 URL: https://molar.it/
 Description: AI agents that test your web app like a customer. Verify signup, payments, email and the services behind every click with Molar.
 Headings: Your users shouldn’t be your QA team. · Test what happens when the card is declined. · Your app uses other services. Test it without the real ones. · Find what’s broken before your customers do. · See a real run, step by step. · Tested on real websites. · Try it on a public page. · Your coding agent writes the change. Then checks it in a real browser. · Guides for payments, sign-in and release checks. · Frequently asked questions · Start with the flow your customers rely on.
@@ -23,7 +23,7 @@ URL: https://molar.it/ask
 Description: Ask a question about browser QA, payments, sign-in, or Molar. Get a source-grounded answer and relevant guides.
 Headings: What do you want to test? · Your answer · Read the guides behind your answer.
 
-## Benchmarks: How Molar’s Browser Agent Scores | Molar
+## Online-Mind2Web and WebTestBench Results | Molar Benchmarks
 URL: https://molar.it/benchmarks
 Description: Molar’s results on Online-Mind2Web and WebTestBench, including how each benchmark was run and graded.
 Headings: How Molar’s agent scores on public benchmarks. · All results. · Benchmark by benchmark. · Published by others. · How we run evals. · Reproduce it. · Frequently asked questions · See what Molar finds in your app.
@@ -31,7 +31,7 @@ Headings: How Molar’s agent scores on public benchmarks. · All results. · Be
 ## Molar Guides — Browser QA, Integrations & Agents
 URL: https://molar.it/blog
 Description: Practical engineering guides on browser QA, third-party integrations, release confidence, and agent workflows.
-Headings: Guides for testing real user flows. · Test Stripe checkout without charging a real card · What are you trying to test? · Your answer · End-to-end testing for an app an AI wrote: five flows to cover first · Let your coding agent verify its own UI changes · Monitor your sign-up and checkout in production · From a plain-English test to a Playwright spec you own · Playwright codegen vs AI test agents: which to use · Test Stripe checkout without calling Stripe · Why AI-generated end-to-end tests fail on replay, and how to fix them · Test an invoice download beyond the button click · Payment succeeded. Why is the account still locked? · AI Playwright test generation: from a task to a reviewed test · Flaky tests: causes and fixes · Review automated test repairs without weakening assertions · End-to-end testing: practical habits for reliable checks · Run Playwright tests in GitHub Actions · Require passing checks before merging · Check that important tasks still work in production · Test SMS verification with captured messages · Test email verification, invitations, and notifications · API mocking vs stateful service clones · Choose which regression tests to run before release · Test the third-party services behind your app · Continuous testing in your CI/CD pipeline · Make test environments easier to trust · AI agents and the future of software testing · Test Stripe checkout without charging a real card · Plan tests before a change is ready to ship · Playwright vs Cypress: choosing for your app · Startup QA without a dedicated QA team · Manage test data across local runs and CI · Review visual changes without losing functional checks · No guides found · Try a check on a public page.
+Headings: Guides for testing real user flows. · How to test Stripe checkout before going live · What are you trying to test? · Your answer · Stripe test cards: success, decline and 3D Secure · End-to-end testing for an app an AI wrote: five flows to cover first · Let your coding agent verify its own UI changes · Monitor your sign-up and checkout in production · From a plain-English test to a Playwright spec you own · Playwright codegen vs AI test agents: which to use · Test Stripe checkout without calling Stripe · Why AI-generated end-to-end tests fail on replay, and how to fix them · Test an invoice download beyond the button click · Payment succeeded. Why is the account still locked? · AI Playwright test generation: from a task to a reviewed test · Flaky tests: causes and fixes · Review automated test repairs without weakening assertions · End-to-end testing: practical habits for reliable checks · Run Playwright tests in GitHub Actions · GitHub required status checks: setup and flaky checks · Check that important tasks still work in production · Test SMS verification with captured messages · Test email verification, invitations, and notifications · API mocking vs stateful service clones · Choose which regression tests to run before release · Test the third-party services behind your app · Continuous testing in your CI/CD pipeline · Make test environments easier to trust · AI agents and the future of software testing · How to test Stripe checkout before going live · Plan tests before a change is ready to ship · Playwright vs Cypress: choosing for your app · Startup QA without a dedicated QA team · Manage test data across local runs and CI · Review visual changes without losing functional checks · No guides found · Try a check on a public page.
 
 ## AI agents and the future of software testing | Molar
 URL: https://molar.it/blog/ai-agents-future-software-testing
@@ -123,11 +123,11 @@ Description: Map changes to affected tasks, keep essential checks, and learn fro
 - Published: 2026-07-12
 Headings: Choose which regression tests to run before release · Why full-suite gating stops scaling · Risk-based selection starts from the diff · Map code changes to the tasks they can affect · The nightly full suite is insurance, not gating · Quarantine flaky checks with an owner · Review regressions your tests missed · Explore a release check · Ask about your test. · Your answer · Keep reading.
 
-## Require passing checks before merging | Molar
+## GitHub required status checks: setup and flaky checks | Molar
 URL: https://molar.it/blog/required-status-checks-merge-gate
 Description: Choose the GitHub checks that must pass, configure the requirement, and define how to handle an unreliable check.
 - Published: 2026-07-28
-Headings: Require passing checks before merging · Make the intended check a requirement for merging · Configure the required check in GitHub · Advisory versus required, precisely · The naming trap · Investigate checks that pass only after a retry · Define how to unblock a broken gate · Explore a release check · Ask about your test. · Your answer · Keep reading.
+Headings: GitHub required status checks: setup and flaky checks · Make the intended check a requirement for merging · Configure the required check in GitHub · Advisory versus required, precisely · The naming trap · Investigate checks that pass only after a retry · Define how to unblock a broken gate · Explore a release check · Ask about your test. · Your answer · Keep reading.
 
 ## Review automated test repairs without weakening assertions | Molar
 URL: https://molar.it/blog/self-healing-test-automation
@@ -153,6 +153,12 @@ Description: Start with important customer tasks, build repeatable tests, and ad
 - Published: 2026-06-20
 Headings: Startup QA without a dedicated QA team · Start with the checks people repeat before release. · Write an outcome another person can verify. · Make data and service state disposable. · Promote one stable check into CI. · Keep failures actionable. · Expand from escaped bugs and repeated work. · Inspect a failed checkout · Ask about your test. · Your answer · Keep reading.
 
+## Stripe test cards: success, decline and 3D Secure | Molar
+URL: https://molar.it/blog/stripe-test-cards
+Description: The Stripe test card numbers you use most, what each one simulates, and what your app should show and record afterwards. Linked to Stripe's full list.
+- Published: 2026-12-14
+Headings: Stripe test cards: success, decline and 3D Secure · Which card numbers make a Stripe test payment succeed? · Which cards simulate a declined payment? · What should your app do after each decline? · Which cards trigger 3D Secure? · Should server code use card numbers or pm_card tokens? · Why does a test card fail when it worked yesterday? · Can you test card declines without a Stripe account? · Frequently asked questions · Test a declined card on your own checkout. · Ask about your test. · Your answer · Keep reading.
+
 ## Check that important tasks still work in production | Molar
 URL: https://molar.it/blog/synthetic-monitoring-production
 Description: Choose browser checks, test accounts, schedules, and alerts for the application your customers use.
@@ -171,11 +177,11 @@ Description: Four ways to test Stripe code without a live charge, what each one 
 - Published: 2026-12-11
 Headings: Test Stripe checkout without calling Stripe · What each option proves · Step 1: test your webhook handler with signed payloads · Step 2: see a real event reach localhost · Step 3: test the browser flow against a stateful clone · What a clone does not prove · Frequently asked questions · Explore the service inspector · Ask about your test. · Your answer · Keep reading.
 
-## Test Stripe checkout without charging a real card | Molar
+## How to test Stripe checkout before going live | Molar
 URL: https://molar.it/blog/test-stripe-without-real-cards
-Description: Check payment records, callbacks, and account access with an authorized test environment or supported clone.
+Description: Test Stripe checkout end to end in test mode: the payment, the webhook and whether the customer gets access. Includes code and the failures to try.
 - Published: 2026-06-27
-Headings: Test Stripe checkout without charging a real card · Use test mode to check the whole payment handoff. · Choose Stripe test mode or a supported clone. · Run one clean checkout from payment to access. · Exercise the failures that change customer treatment. · Keep the failed run useful. · Explore the service inspector · Ask about your test. · Your answer · Keep reading.
+Headings: How to test Stripe checkout before going live · How do you test Stripe before going live? · Should you use Stripe test mode or a clone? · How do you run one checkout from payment to access? · Which payment failures should you test? · What should a failed test run keep? · Explore the service inspector · Ask about your test. · Your answer · Keep reading.
 
 ## Test SMS verification with captured messages | Molar
 URL: https://molar.it/blog/test-twilio-sms-otp-flows
@@ -258,7 +264,7 @@ URL: https://molar.it/integrations/github-actions
 Description: Run configured Molar scenarios such as signup, checkout or invitation in GitHub Actions and inspect their results before merging.
 Headings: Molar in GitHub Actions · Run a configured browser scenario in CI. · Register the scenario, then add the Action. · Read the failure before deciding to merge. · See what your next check finds.
 
-## Molar Platform — Browser Execution for Humans & AI Agents
+## Molar Platform: Run Browser Tasks with an AI Agent
 URL: https://molar.it/platform
 Description: Give your team and AI agents a browser that gets work done. Automate tasks, explore apps, extract data and inspect the result with Molar.
 Headings: Give your agents a working browser. · Automate the tasks you repeat in browser tabs. · Get the file, the data, and the run status. · Give your coding agent a browser it can use. · One platform for browser tasks and testing. · Guides for payments, sign-in and release checks. · Try it on a public page. · Frequently asked questions · What’s the first task you’d hand over?
@@ -363,7 +369,7 @@ URL: https://molar.it/solutions/checkout-testing
 Description: Follow the browser from cart to payment, then check the callback, order state and receipt your customer sees, using test payments.
 Headings: Check every step of checkout. · Choose a payment state · Check the callback · No live keys needed · From checkout to confirmation · Cover unhappy paths · Frequently asked questions · Test a checkout journey.
 
-## QA for Coding Agents: Check Changes in a Real Browser | Molar
+## Browser Checks for Claude Code, Codex and Cursor | Molar
 URL: https://molar.it/solutions/coding-agents
 Description: Your coding agent changes the app, Molar uses it in a real browser and returns pass or fail with the answer, the checks, a recording and a Playwright test.
 Headings: Your agent writes the change. Molar checks it in a browser. · What you get back from every run. · One call. A result your agent can act on. · Reviewers see the result in the pull request. · Connect your coding agent. · Use test accounts. · Frequently asked questions · Let your agent test its changes.

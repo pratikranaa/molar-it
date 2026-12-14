@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "generatedFrom": "rendered canonical HTML",
   "site": "https://molar.it",
-  "generatedAt": "2026-12-11T14:10:43.064Z",
-  "pageCount": 85,
+  "generatedAt": "2026-12-14T17:15:14.993Z",
+  "pageCount": 86,
   "pages": [
     {
       "path": "/",
       "url": "https://molar.it/",
-      "title": "Molar — AI QA for Web Apps & Third-Party Integrations",
+      "title": "Molar QA: AI Agents That Test Your Web App in a Real Browser",
       "description": "AI agents that test your web app like a customer. Verify signup, payments, email and the services behind every click with Molar.",
       "headings": [
         "Your users shouldn’t be your QA team.",
@@ -38,7 +38,7 @@
     {
       "path": "/benchmarks",
       "url": "https://molar.it/benchmarks",
-      "title": "Benchmarks: How Molar’s Browser Agent Scores | Molar",
+      "title": "Online-Mind2Web and WebTestBench Results | Molar Benchmarks",
       "description": "Molar’s results on Online-Mind2Web and WebTestBench, including how each benchmark was run and graded.",
       "headings": [
         "How Molar’s agent scores on public benchmarks.",
@@ -58,9 +58,10 @@
       "description": "Practical engineering guides on browser QA, third-party integrations, release confidence, and agent workflows.",
       "headings": [
         "Guides for testing real user flows.",
-        "Test Stripe checkout without charging a real card",
+        "How to test Stripe checkout before going live",
         "What are you trying to test?",
         "Your answer",
+        "Stripe test cards: success, decline and 3D Secure",
         "End-to-end testing for an app an AI wrote: five flows to cover first",
         "Let your coding agent verify its own UI changes",
         "Monitor your sign-up and checkout in production",
@@ -75,7 +76,7 @@
         "Review automated test repairs without weakening assertions",
         "End-to-end testing: practical habits for reliable checks",
         "Run Playwright tests in GitHub Actions",
-        "Require passing checks before merging",
+        "GitHub required status checks: setup and flaky checks",
         "Check that important tasks still work in production",
         "Test SMS verification with captured messages",
         "Test email verification, invitations, and notifications",
@@ -85,7 +86,7 @@
         "Continuous testing in your CI/CD pipeline",
         "Make test environments easier to trust",
         "AI agents and the future of software testing",
-        "Test Stripe checkout without charging a real card",
+        "How to test Stripe checkout before going live",
         "Plan tests before a change is ready to ship",
         "Playwright vs Cypress: choosing for your app",
         "Startup QA without a dedicated QA team",
@@ -436,10 +437,10 @@
     {
       "path": "/blog/required-status-checks-merge-gate",
       "url": "https://molar.it/blog/required-status-checks-merge-gate",
-      "title": "Require passing checks before merging | Molar",
+      "title": "GitHub required status checks: setup and flaky checks | Molar",
       "description": "Choose the GitHub checks that must pass, configure the requirement, and define how to handle an unreliable check.",
       "headings": [
-        "Require passing checks before merging",
+        "GitHub required status checks: setup and flaky checks",
         "Make the intended check a requirement for merging",
         "Configure the required check in GitHub",
         "Advisory versus required, precisely",
@@ -543,6 +544,31 @@
       "category": "Engineering"
     },
     {
+      "path": "/blog/stripe-test-cards",
+      "url": "https://molar.it/blog/stripe-test-cards",
+      "title": "Stripe test cards: success, decline and 3D Secure | Molar",
+      "description": "The Stripe test card numbers you use most, what each one simulates, and what your app should show and record afterwards. Linked to Stripe's full list.",
+      "headings": [
+        "Stripe test cards: success, decline and 3D Secure",
+        "Which card numbers make a Stripe test payment succeed?",
+        "Which cards simulate a declined payment?",
+        "What should your app do after each decline?",
+        "Which cards trigger 3D Secure?",
+        "Should server code use card numbers or pm_card tokens?",
+        "Why does a test card fail when it worked yesterday?",
+        "Can you test card declines without a Stripe account?",
+        "Frequently asked questions",
+        "Test a declined card on your own checkout.",
+        "Ask about your test.",
+        "Your answer",
+        "Keep reading."
+      ],
+      "type": "BlogPosting",
+      "datePublished": "2026-12-14",
+      "category": "Integrations",
+      "author": "Pratik Rana"
+    },
+    {
       "path": "/blog/synthetic-monitoring-production",
       "url": "https://molar.it/blog/synthetic-monitoring-production",
       "title": "Check that important tasks still work in production | Molar",
@@ -613,15 +639,15 @@
     {
       "path": "/blog/test-stripe-without-real-cards",
       "url": "https://molar.it/blog/test-stripe-without-real-cards",
-      "title": "Test Stripe checkout without charging a real card | Molar",
-      "description": "Check payment records, callbacks, and account access with an authorized test environment or supported clone.",
+      "title": "How to test Stripe checkout before going live | Molar",
+      "description": "Test Stripe checkout end to end in test mode: the payment, the webhook and whether the customer gets access. Includes code and the failures to try.",
       "headings": [
-        "Test Stripe checkout without charging a real card",
-        "Use test mode to check the whole payment handoff.",
-        "Choose Stripe test mode or a supported clone.",
-        "Run one clean checkout from payment to access.",
-        "Exercise the failures that change customer treatment.",
-        "Keep the failed run useful.",
+        "How to test Stripe checkout before going live",
+        "How do you test Stripe before going live?",
+        "Should you use Stripe test mode or a clone?",
+        "How do you run one checkout from payment to access?",
+        "Which payment failures should you test?",
+        "What should a failed test run keep?",
         "Explore the service inspector",
         "Ask about your test.",
         "Your answer",
@@ -918,7 +944,7 @@
     {
       "path": "/platform",
       "url": "https://molar.it/platform",
-      "title": "Molar Platform — Browser Execution for Humans & AI Agents",
+      "title": "Molar Platform: Run Browser Tasks with an AI Agent",
       "description": "Give your team and AI agents a browser that gets work done. Automate tasks, explore apps, extract data and inspect the result with Molar.",
       "headings": [
         "Give your agents a working browser.",
@@ -1281,7 +1307,7 @@
     {
       "path": "/solutions/coding-agents",
       "url": "https://molar.it/solutions/coding-agents",
-      "title": "QA for Coding Agents: Check Changes in a Real Browser | Molar",
+      "title": "Browser Checks for Claude Code, Codex and Cursor | Molar",
       "description": "Your coding agent changes the app, Molar uses it in a real browser and returns pass or fail with the answer, the checks, a recording and a Playwright test.",
       "headings": [
         "Your agent writes the change. Molar checks it in a browser.",

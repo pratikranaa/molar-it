@@ -72,6 +72,8 @@ export function parseGuide(source,file='guide'){
   return {
     path:'/blog/'+meta.slug,title:meta.title,description:meta.description,date:meta.date,
     author:AUTHOR,authorUrl:AUTHOR_URL,category:meta.category,faqs,
+    // Optional cta_title, cta_body, cta_href and cta_label give the guide a next step that fits its topic.
+    cta:meta.cta_title?{title:meta.cta_title,body:meta.cta_body,href:meta.cta_href,label:meta.cta_label}:undefined,
     body:'<section class="article-answer"><p>'+inline(meta.answer)+'</p></section>'+html.join(''),
   };
 }

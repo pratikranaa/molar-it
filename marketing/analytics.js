@@ -20,6 +20,7 @@
     ['signup-nav', 'signup_navigation'],
     ['signup-hero', 'signup_hero'],
     ['signup-footer', 'signup_footer'],
+    ['signup-article', 'signup_article'],
     ['setup-command-copied', 'setup_command_copied'],
     ['agent-prompt-copied', 'agent_prompt_copied'],
     ['setup-docs', 'setup_docs'],

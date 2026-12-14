@@ -14,11 +14,11 @@
 This map is generated from crawlable canonical HTML pages. Product availability and coverage depend on the configured environment; the linked pages are the source of truth.
 
 ## Start here
-- [Molar — AI QA for Web Apps & Third-Party Integrations](https://molar.it/) — AI agents that test your web app like a customer. Verify signup, payments, email and the services behind every click with Molar.
+- [Molar QA: AI Agents That Test Your Web App in a Real Browser](https://molar.it/) — AI agents that test your web app like a customer. Verify signup, payments, email and the services behind every click with Molar.
 
 ## Company and other pages
 - [Ask Molar — Practical Answers About Browser Testing](https://molar.it/ask) — Ask a question about browser QA, payments, sign-in, or Molar. Get a source-grounded answer and relevant guides.
-- [Benchmarks: How Molar’s Browser Agent Scores | Molar](https://molar.it/benchmarks) — Molar’s results on Online-Mind2Web and WebTestBench, including how each benchmark was run and graded.
+- [Online-Mind2Web and WebTestBench Results | Molar Benchmarks](https://molar.it/benchmarks) — Molar’s results on Online-Mind2Web and WebTestBench, including how each benchmark was run and graded.
 - [Molar Changelog: What’s New](https://molar.it/changelog) — New things you can do with Molar: browser runs, exported Playwright tests, release checks and integrations, newest first.
 - [About Molar — AI QA & Browser Automation Platform](https://molar.it/company) — Molar, also called Molar QA, is an AI QA and browser automation platform for web apps, built by Pratik Rana in Bengaluru. What it does and how to reach us.
 - [Talk to the Molar Team](https://molar.it/contact) — Talk to Molar about web app testing, third-party integrations, and browser execution for your team or AI agents.
@@ -52,15 +52,16 @@ This map is generated from crawlable canonical HTML pages. Product availability 
 - [Playwright codegen vs AI test agents: which to use | Molar](https://molar.it/blog/playwright-codegen-vs-ai-test-agents) — How Playwright codegen, Playwright's planner, generator and healer agents, and a hosted browser agent such as Molar differ in who explores the app, where tests run and who maintains them.
 - [Playwright vs Cypress: choosing for your app | Molar](https://molar.it/blog/playwright-vs-cypress-comparison) — Evaluate browser navigation, CI execution, failure inspection, and test maintenance on a representative task.
 - [Choose which regression tests to run before release | Molar](https://molar.it/blog/regression-testing-strategies) — Map changes to affected tasks, keep essential checks, and learn from regressions your tests missed.
-- [Require passing checks before merging | Molar](https://molar.it/blog/required-status-checks-merge-gate) — Choose the GitHub checks that must pass, configure the requirement, and define how to handle an unreliable check.
+- [GitHub required status checks: setup and flaky checks | Molar](https://molar.it/blog/required-status-checks-merge-gate) — Choose the GitHub checks that must pass, configure the requirement, and define how to handle an unreliable check.
 - [Review automated test repairs without weakening assertions | Molar](https://molar.it/blog/self-healing-test-automation) — How to evaluate a proposed locator change, preserve the intended behavior, and rerun the original assertion.
 - [Plan tests before a change is ready to ship | Molar](https://molar.it/blog/shift-left-testing-explained) — Review acceptance criteria early and bring useful browser checks into the pull-request workflow.
 - [Make test environments easier to trust | Molar](https://molar.it/blog/staging-environment-alternatives) — Reduce configuration drift, isolate data, and choose appropriate test services for preview and staging environments.
 - [Startup QA without a dedicated QA team | Molar](https://molar.it/blog/startup-qa-without-qa-team) — Start with important customer tasks, build repeatable tests, and add release checks your team can maintain.
+- [Stripe test cards: success, decline and 3D Secure | Molar](https://molar.it/blog/stripe-test-cards) — The Stripe test card numbers you use most, what each one simulates, and what your app should show and record afterwards. Linked to Stripe's full list.
 - [Check that important tasks still work in production | Molar](https://molar.it/blog/synthetic-monitoring-production) — Choose browser checks, test accounts, schedules, and alerts for the application your customers use.
 - [Manage test data across local runs and CI | Molar](https://molar.it/blog/test-data-management-best-practices) — Use separate accounts, predictable starting data, and verified cleanup to prevent tests from interfering.
 - [Test Stripe checkout without calling Stripe | Molar](https://molar.it/blog/test-stripe-checkout-without-calling-stripe) — Four ways to test Stripe code without a live charge, what each one proves, and runnable tests for signed webhooks, duplicate events and a payment that confirms late.
-- [Test Stripe checkout without charging a real card | Molar](https://molar.it/blog/test-stripe-without-real-cards) — Check payment records, callbacks, and account access with an authorized test environment or supported clone.
+- [How to test Stripe checkout before going live | Molar](https://molar.it/blog/test-stripe-without-real-cards) — Test Stripe checkout end to end in test mode: the payment, the webhook and whether the customer gets access. Includes code and the failures to try.
 - [Test SMS verification with captured messages | Molar](https://molar.it/blog/test-twilio-sms-otp-flows) — Configure a test SMS service, inspect the code, and check account verification, expiry, and retry behavior.
 - [Payment succeeded. Why is the account still locked? | Molar](https://molar.it/blog/testing-delayed-payment-webhooks-and-account-access) — A practical test plan for delayed payment webhooks, duplicate deliveries and the account access a paying customer expects.
 - [Test the third-party services behind your app | Molar](https://molar.it/blog/testing-third-party-apis-safely) — Choose test endpoints, isolate accounts and data, and inspect the callbacks that complete a customer task.
@@ -75,7 +76,7 @@ This map is generated from crawlable canonical HTML pages. Product availability 
 - [Run Molar Browser Tests in GitHub Actions | Molar](https://molar.it/integrations/github-actions) — Run configured Molar scenarios such as signup, checkout or invitation in GitHub Actions and inspect their results before merging.
 
 ## Platform
-- [Molar Platform — Browser Execution for Humans & AI Agents](https://molar.it/platform) — Give your team and AI agents a browser that gets work done. Automate tasks, explore apps, extract data and inspect the result with Molar.
+- [Molar Platform: Run Browser Tasks with an AI Agent](https://molar.it/platform) — Give your team and AI agents a browser that gets work done. Automate tasks, explore apps, extract data and inspect the result with Molar.
 - [Browser Agent: Run Web Tasks in a Real Browser | Molar](https://molar.it/platform/browser-agents) — Give Molar a website and a task. It works through the site in a real browser and returns the result, with a recording of every step.
 - [UI Test Coverage for Pages & User Flows | Molar](https://molar.it/platform/coverage) — See which pages and flows your saved tests cover, which they miss, and how your runs went day by day.
 - [CLI, MCP Server & API for Coding Agents | Molar](https://molar.it/platform/developer-tools) — Install the molar CLI, connect Claude Code, Cursor, Codex or any MCP client, or call the HTTP API. Every check returns JSON your coding agent can read.
@@ -95,7 +96,7 @@ This map is generated from crawlable canonical HTML pages. Product availability 
 - [Solutions for Web App Testing & Browser Automation | Molar](https://molar.it/solutions) — Explore Molar for checkout testing, sign-in, team workflows, preview deployments, browser automation, and web data extraction.
 - [Authentication Testing: Signup, OAuth & Email Codes | Molar](https://molar.it/solutions/authentication-testing) — Check signup, OAuth, OTP codes, sessions, invites and protected routes in a real browser, and see where access was granted or the setup stopped.
 - [Checkout Testing: Payments, Webhooks & Receipts | Molar](https://molar.it/solutions/checkout-testing) — Follow the browser from cart to payment, then check the callback, order state and receipt your customer sees, using test payments.
-- [QA for Coding Agents: Check Changes in a Real Browser | Molar](https://molar.it/solutions/coding-agents) — Your coding agent changes the app, Molar uses it in a real browser and returns pass or fail with the answer, the checks, a recording and a Playwright test.
+- [Browser Checks for Claude Code, Codex and Cursor | Molar](https://molar.it/solutions/coding-agents) — Your coding agent changes the app, Molar uses it in a real browser and returns pass or fail with the answer, the checks, a recording and a Playwright test.
 - [Integration Testing for Payments, Email & Sign-In | Molar](https://molar.it/solutions/integration-testing) — Run the browser journey through your app and its supported test services, then check the payment, message, callback and account records it produces.
 - [Test Preview Deployments Before Merge | Molar](https://molar.it/solutions/preview-deployments) — Run critical browser journeys against a Vercel or other preview deployment on every pull request, so a change is checked before it reaches production.
 - [Synthetic Monitoring with Your End-to-End Tests | Molar](https://molar.it/solutions/scheduled-checks) — Run a saved test against your live site every 15 minutes, 30 minutes or hour, and get the failed run when something breaks.
