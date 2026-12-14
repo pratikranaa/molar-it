@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "generatedFrom": "rendered canonical HTML",
   "site": "https://molar.it",
-  "generatedAt": "2026-12-14T17:27:08.618Z",
-  "pageCount": 86,
+  "generatedAt": "2026-12-14T17:46:55.817Z",
+  "pageCount": 87,
   "pages": [
     {
       "path": "/",
@@ -61,6 +61,7 @@
         "How to test Stripe checkout before going live",
         "What are you trying to test?",
         "Your answer",
+        "Browser testing in Claude Code: Chrome, Playwright MCP or a verifier",
         "Stripe test cards: success, decline and 3D Secure",
         "End-to-end testing for an app an AI wrote: five flows to cover first",
         "Let Claude Code, Cursor or Codex check its UI changes in a browser",
@@ -162,6 +163,30 @@
       "type": "BlogPosting",
       "datePublished": "2026-07-16",
       "category": "Integrations"
+    },
+    {
+      "path": "/blog/claude-code-browser-testing",
+      "url": "https://molar.it/blog/claude-code-browser-testing",
+      "title": "Browser testing in Claude Code: Chrome, Playwright MCP or a verifier | Molar",
+      "description": "Four ways to let Claude Code open your app in a browser, what each one needs, and which to use for looking at a page, writing Playwright tests or checking a change.",
+      "headings": [
+        "Browser testing in Claude Code: Chrome, Playwright MCP or a verifier",
+        "Which browser option should you use?",
+        "How do you use Claude in Chrome?",
+        "How do you add Playwright MCP to Claude Code?",
+        "Can Claude Code write Playwright tests for you?",
+        "How does Claude Code check its own change?",
+        "Can you combine them?",
+        "Frequently asked questions",
+        "Let Claude Code check its own changes.",
+        "Ask about your test.",
+        "Your answer",
+        "Keep reading."
+      ],
+      "type": "BlogPosting",
+      "datePublished": "2026-12-14",
+      "category": "Agents",
+      "author": "Pratik Rana"
     },
     {
       "path": "/blog/continuous-testing-ci-cd-pipeline",
@@ -445,6 +470,7 @@
         "Configure the required check in GitHub",
         "Advisory versus required, precisely",
         "The naming trap",
+        "Why is a required check stuck on “Expected — Waiting for status to be reported”?",
         "Investigate checks that pass only after a retry",
         "Define how to unblock a broken gate",
         "Explore a release check",
@@ -687,7 +713,10 @@
         "Payment succeeded. Why is the account still locked?",
         "Check the access your customer paid for",
         "Control the delay, then watch both sides",
+        "Which Stripe events should grant access after Checkout?",
         "A repeated event must not repeat the business action",
+        "Why does webhook signature verification fail?",
+        "How do you resend a webhook while testing?",
         "Check access as the intended customer",
         "Use controlled services and keep a contract check",
         "About this guide",

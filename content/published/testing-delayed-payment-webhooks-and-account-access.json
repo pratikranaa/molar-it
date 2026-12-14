@@ -22,6 +22,17 @@
       ]
     },
     {
+      "heading": "Which Stripe events should grant access after Checkout?",
+      "paragraphs": [
+        "Stripe recommends fulfilling a Checkout order from a webhook rather than from the page the customer lands on after paying. Handle checkout.session.completed, and also checkout.session.async_payment_succeeded for payment methods that confirm later, such as bank debits. Before granting anything, check that the session payment_status is not unpaid.",
+        "Run fulfilment through one idempotent function that both events and the landing page can call. The landing page can trigger fulfilment sooner, but it is not enough on its own: a customer can close the tab before it loads. Test both orders of arrival, the webhook first and the landing page first, and check that each grants access exactly once."
+      ],
+      "sourceIds": [
+        "stripe-fulfillment",
+        "stripe-webhooks"
+      ]
+    },
+    {
       "heading": "A repeated event must not repeat the business action",
       "paragraphs": [
         "Stripe documents that webhook events can be retried, duplicated and delivered without an ordering guarantee. Include these cases in your handler tests. Deliver the same event again and assert that it does not create another order, grant duplicate credits or trigger the same business action twice. Signature verification establishes the sender; it does not itself make processing idempotent.",
@@ -30,6 +41,28 @@
       "sourceIds": [
         "stripe-webhooks",
         "checkout"
+      ]
+    },
+    {
+      "heading": "Why does webhook signature verification fail?",
+      "paragraphs": [
+        "The most common cause is the wrong endpoint secret. The secret printed by stripe listen is different from the secret of the endpoint you created in the Dashboard, and test and live endpoints have different secrets too. Check which one your test environment loads.",
+        "The second cause is a parsed body. Verification needs the exact raw bytes Stripe sent. In Express, register the webhook route with express.raw before any express.json middleware, or the body is parsed and re-serialised and the signature no longer matches.",
+        "Return a 2xx status quickly and do slow work afterwards. Stripe counts timeouts, redirects and 4xx or 5xx responses as failed deliveries and retries them: for up to three days in live mode, and a few times over a few hours in a sandbox."
+      ],
+      "code": "app.post('/webhooks/stripe', express.raw({ type: 'application/json' }), (req, res) => {\n  let event;\n  try {\n    event = stripe.webhooks.constructEvent(\n      req.body,\n      req.headers['stripe-signature'],\n      process.env.STRIPE_WEBHOOK_SECRET, // whsec_... for this endpoint\n    );\n  } catch (err) {\n    return res.status(400).send(`Webhook error: ${err.message}`);\n  }\n  res.sendStatus(200);\n  queueFulfilment(event); // dedupe by event.id inside\n});\n\napp.use(express.json()); // after the webhook route",
+      "sourceIds": [
+        "stripe-webhooks"
+      ]
+    },
+    {
+      "heading": "How do you resend a webhook while testing?",
+      "paragraphs": [
+        "Locally, stripe listen --forward-to localhost:3000/webhooks/stripe forwards test events to your machine, and stripe trigger payment_intent.succeeded sends a sample event. To replay a real event, stripe events resend with the event id and --webhook-endpoint sends it again to one endpoint. The Dashboard can also resend recent events.",
+        "Use replays to test the duplicate case on purpose: resend the same event and check that the order count and the granted access do not change. Then hold an event back and deliver it late, as described above, to check the delayed case."
+      ],
+      "sourceIds": [
+        "stripe-webhooks"
       ]
     },
     {
@@ -60,7 +93,8 @@
   "sourceIds": [
     "checkout",
     "auth",
-    "stripe-webhooks"
+    "stripe-webhooks",
+    "stripe-fulfillment"
   ],
   "status": "reviewed",
   "generatedAt": "2026-09-05T20:22:21.531Z",

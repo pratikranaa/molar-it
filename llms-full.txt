@@ -11,7 +11,7 @@
 - Documentation: https://docs.molar.it
 - Built by Pratik Rana in Bengaluru, India (operating as Molar Labs).
 
-Generated from rendered, indexable canonical HTML. 86 pages are included.
+Generated from rendered, indexable canonical HTML. 87 pages are included.
 
 ## Molar QA: AI Agents That Test Your Web App in a Real Browser
 URL: https://molar.it/
@@ -31,7 +31,7 @@ Headings: How Molar’s agent scores on public benchmarks. · All results. · Be
 ## Molar Guides — Browser QA, Integrations & Agents
 URL: https://molar.it/blog
 Description: Practical engineering guides on browser QA, third-party integrations, release confidence, and agent workflows.
-Headings: Guides for testing real user flows. · How to test Stripe checkout before going live · What are you trying to test? · Your answer · Stripe test cards: success, decline and 3D Secure · End-to-end testing for an app an AI wrote: five flows to cover first · Let Claude Code, Cursor or Codex check its UI changes in a browser · Monitor your sign-up and checkout in production · From a plain-English test to a Playwright spec you own · Playwright codegen vs AI test agents: which to use · Test Stripe checkout without calling Stripe · Why AI-generated end-to-end tests fail on replay, and how to fix them · Test an invoice download beyond the button click · Payment succeeded. Why is the account still locked? · AI Playwright test generation: from a task to a reviewed test · Flaky tests: causes and fixes · Review automated test repairs without weakening assertions · End-to-end testing: practical habits for reliable checks · Run Playwright tests in GitHub Actions · GitHub required status checks: setup and flaky checks · Check that important tasks still work in production · Test SMS verification with captured messages · Test email verification, invitations, and notifications · API mocking vs stateful service clones · Choose which regression tests to run before release · Test the third-party services behind your app · Continuous testing in your CI/CD pipeline · Make test environments easier to trust · AI agents and the future of software testing · How to test Stripe checkout before going live · Plan tests before a change is ready to ship · Playwright vs Cypress: choosing for your app · Startup QA without a dedicated QA team · Manage test data across local runs and CI · Review visual changes without losing functional checks · No guides found · Try a check on a public page.
+Headings: Guides for testing real user flows. · How to test Stripe checkout before going live · What are you trying to test? · Your answer · Browser testing in Claude Code: Chrome, Playwright MCP or a verifier · Stripe test cards: success, decline and 3D Secure · End-to-end testing for an app an AI wrote: five flows to cover first · Let Claude Code, Cursor or Codex check its UI changes in a browser · Monitor your sign-up and checkout in production · From a plain-English test to a Playwright spec you own · Playwright codegen vs AI test agents: which to use · Test Stripe checkout without calling Stripe · Why AI-generated end-to-end tests fail on replay, and how to fix them · Test an invoice download beyond the button click · Payment succeeded. Why is the account still locked? · AI Playwright test generation: from a task to a reviewed test · Flaky tests: causes and fixes · Review automated test repairs without weakening assertions · End-to-end testing: practical habits for reliable checks · Run Playwright tests in GitHub Actions · GitHub required status checks: setup and flaky checks · Check that important tasks still work in production · Test SMS verification with captured messages · Test email verification, invitations, and notifications · API mocking vs stateful service clones · Choose which regression tests to run before release · Test the third-party services behind your app · Continuous testing in your CI/CD pipeline · Make test environments easier to trust · AI agents and the future of software testing · How to test Stripe checkout before going live · Plan tests before a change is ready to ship · Playwright vs Cypress: choosing for your app · Startup QA without a dedicated QA team · Manage test data across local runs and CI · Review visual changes without losing functional checks · No guides found · Try a check on a public page.
 
 ## AI agents and the future of software testing | Molar
 URL: https://molar.it/blog/ai-agents-future-software-testing
@@ -50,6 +50,12 @@ URL: https://molar.it/blog/api-mocking-vs-service-clones
 Description: Compare configured API responses, stateful mocks, and supported service clones for integration testing.
 - Published: 2026-07-16
 Headings: API mocking vs stateful service clones · Choose the smallest substitute that proves the behavior. · Stateful mocks are real state machines. · Clones package provider behavior you can reuse. · Run the same checkout against each option. · Make failure and compatibility checks explicit. · Choose from the calls your app actually makes. · Explore the service inspector · Ask about your test. · Your answer · Keep reading.
+
+## Browser testing in Claude Code: Chrome, Playwright MCP or a verifier | Molar
+URL: https://molar.it/blog/claude-code-browser-testing
+Description: Four ways to let Claude Code open your app in a browser, what each one needs, and which to use for looking at a page, writing Playwright tests or checking a change.
+- Published: 2026-12-14
+Headings: Browser testing in Claude Code: Chrome, Playwright MCP or a verifier · Which browser option should you use? · How do you use Claude in Chrome? · How do you add Playwright MCP to Claude Code? · Can Claude Code write Playwright tests for you? · How does Claude Code check its own change? · Can you combine them? · Frequently asked questions · Let Claude Code check its own changes. · Ask about your test. · Your answer · Keep reading.
 
 ## Continuous testing in your CI/CD pipeline | Molar
 URL: https://molar.it/blog/continuous-testing-ci-cd-pipeline
@@ -127,7 +133,7 @@ Headings: Choose which regression tests to run before release · Why full-suite 
 URL: https://molar.it/blog/required-status-checks-merge-gate
 Description: Choose the GitHub checks that must pass, configure the requirement, and define how to handle an unreliable check.
 - Published: 2026-07-28
-Headings: GitHub required status checks: setup and flaky checks · Make the intended check a requirement for merging · Configure the required check in GitHub · Advisory versus required, precisely · The naming trap · Investigate checks that pass only after a retry · Define how to unblock a broken gate · Explore a release check · Ask about your test. · Your answer · Keep reading.
+Headings: GitHub required status checks: setup and flaky checks · Make the intended check a requirement for merging · Configure the required check in GitHub · Advisory versus required, precisely · The naming trap · Why is a required check stuck on “Expected — Waiting for status to be reported”? · Investigate checks that pass only after a retry · Define how to unblock a broken gate · Explore a release check · Ask about your test. · Your answer · Keep reading.
 
 ## Review automated test repairs without weakening assertions | Molar
 URL: https://molar.it/blog/self-healing-test-automation
@@ -193,7 +199,7 @@ Headings: Test SMS verification with captured messages · Why real SMS breaks CI
 URL: https://molar.it/blog/testing-delayed-payment-webhooks-and-account-access
 Description: A practical test plan for delayed payment webhooks, duplicate deliveries and the account access a paying customer expects.
 - Published: 2026-09-05
-Headings: Payment succeeded. Why is the account still locked? · Check the access your customer paid for · Control the delay, then watch both sides · A repeated event must not repeat the business action · Check access as the intended customer · Use controlled services and keep a contract check · About this guide · Explore the service inspector · Ask about your test. · Your answer · Keep reading.
+Headings: Payment succeeded. Why is the account still locked? · Check the access your customer paid for · Control the delay, then watch both sides · Which Stripe events should grant access after Checkout? · A repeated event must not repeat the business action · Why does webhook signature verification fail? · How do you resend a webhook while testing? · Check access as the intended customer · Use controlled services and keep a contract check · About this guide · Explore the service inspector · Ask about your test. · Your answer · Keep reading.
 
 ## Test the third-party services behind your app | Molar
 URL: https://molar.it/blog/testing-third-party-apis-safely
