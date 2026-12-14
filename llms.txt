@@ -108,12 +108,13 @@ This map is generated from crawlable canonical HTML pages. Product availability 
 - [Browser Workflow Automation for Forms & Downloads | Molar](https://molar.it/solutions/workflow-automation) — Describe a repeat browser task such as finding an invoice, downloading a report or filling an approved form, and use the returned file or fields in your next tool.
 
 ## Comparisons
-- [Molar Guard vs Checkly: Release Checks and Monitoring | Molar](https://molar.it/vs/checkly) — Compare Checkly monitoring and CI workflows with Molar Guard’s configured release checks and supported service-test setup.
-- [Molar vs Cypress: AI Browser Checks vs Cypress Tests | Molar](https://molar.it/vs/cypress) — Compare Molar browser tasks and service clones with the Cypress testing workflow, without replacing tests your team already relies on.
-- [Molar vs mabl: AI Test Automation Compared | Molar](https://molar.it/vs/mabl) — Compare mabl’s AI test automation platform with Molar’s plain-Playwright browser checks, Guard release checks and stateful Clones.
+- [Molar Compared: QA Wolf, mabl, Cypress, Checkly and More](https://molar.it/vs) — Side-by-side comparisons of Molar with QA Wolf, mabl, Cypress, Playwright, Checkly and WireMock: what each tool does and when to use which.
+- [Checkly Alternative: Release Checks and Monitoring | Molar](https://molar.it/vs/checkly) — Compare Checkly monitoring and CI workflows with Molar Guard’s configured release checks and supported service-test setup.
+- [Cypress Alternative: AI Browser Checks vs Cypress Tests | Molar](https://molar.it/vs/cypress) — Compare Molar browser tasks and service clones with the Cypress testing workflow, without replacing tests your team already relies on.
+- [mabl Alternative: AI Tests You Keep as Playwright Code | Molar](https://molar.it/vs/mabl) — Compare mabl’s AI test automation platform with Molar’s plain-Playwright browser checks, Guard release checks and stateful Clones.
 - [Molar vs Playwright: AI Agent Alongside Playwright Tests | Molar](https://molar.it/vs/playwright) — How Molar browser agents fit alongside Playwright tests, and what to check before adding generated tests to your release process.
 - [Molar Trace vs Playwright Trace Viewer Compared | Molar](https://molar.it/vs/playwright-trace) — Compare Playwright Trace Viewer with Molar Trace for inspecting browser actions, screenshots, requests, and failed checks.
-- [Molar vs QA Wolf: Self-Serve AI QA vs Managed QA | Molar](https://molar.it/vs/qa-wolf) — Compare QA Wolf’s managed and pay-per-run Playwright testing with Molar’s self-serve browser checks, Guard release checks and stateful Clones.
+- [QA Wolf Alternative: Self-Serve AI QA vs Managed QA | Molar](https://molar.it/vs/qa-wolf) — Compare QA Wolf’s managed and pay-per-run Playwright testing with Molar’s self-serve browser checks, Guard release checks and stateful Clones.
 - [Molar vs Simulithic | Molar](https://molar.it/vs/simulithic) — Compare browser flow discovery and release checks, then see how Molar tests checkout and email failures with services you can control.
 - [Molar Clones vs WireMock: Stateful Clones vs API Mocks | Molar](https://molar.it/vs/wiremock) — Compare configurable API mocks with Molar’s supported service clones: setup, state, failure cases, and the limits to check before choosing.
 

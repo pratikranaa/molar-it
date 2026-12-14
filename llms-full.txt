@@ -11,7 +11,7 @@
 - Documentation: https://docs.molar.it
 - Built by Pratik Rana in Bengaluru, India (operating as Molar Labs).
 
-Generated from rendered, indexable canonical HTML. 87 pages are included.
+Generated from rendered, indexable canonical HTML. 88 pages are included.
 
 ## Molar QA: AI Agents That Test Your Web App in a Real Browser
 URL: https://molar.it/
@@ -328,7 +328,7 @@ Headings: Map your app. Test the paths that matter. · See how someone gets from
 ## Clones: Stateful Stripe, Twilio & Email Mocks | Molar
 URL: https://molar.it/products/clones
 Description: Molar Clones are stateful stand-ins for Stripe, Twilio, email, sign-in and storage. Point your tests at a clone instead of the live vendor, then reset the data.
-Headings: Test the services behind your app. · See what happens after a payment. · Choose exactly what goes wrong. · Put Clones inside your test suite. · Restore the payment. And the receipt. · Find the services your app depends on. · Choose the right service for the test. · Frequently asked questions · Give your next test the right services.
+Headings: Test the services behind your app. · See what happens after a payment. · Choose exactly what goes wrong. · Put Clones inside your test suite. · Restore the payment. And the receipt. · Find the services your app depends on. · Choose the right service for the test. · Guides · Frequently asked questions · Give your next test the right services.
 
 ## Guard: Browser Checks Before Merge & After Release | Molar
 URL: https://molar.it/products/guard
@@ -373,7 +373,7 @@ Headings: Check sign-in from signup to workspace. · Follow real browser steps �
 ## Checkout Testing: Payments, Webhooks & Receipts | Molar
 URL: https://molar.it/solutions/checkout-testing
 Description: Follow the browser from cart to payment, then check the callback, order state and receipt your customer sees, using test payments.
-Headings: Check every step of checkout. · Choose a payment state · Check the callback · No live keys needed · From checkout to confirmation · Cover unhappy paths · Frequently asked questions · Test a checkout journey.
+Headings: Check every step of checkout. · Choose a payment state · Check the callback · No live keys needed · From checkout to confirmation · Cover unhappy paths · Guides · Frequently asked questions · Test a checkout journey.
 
 ## Browser Checks for Claude Code, Codex and Cursor | Molar
 URL: https://molar.it/solutions/coding-agents
@@ -440,17 +440,22 @@ URL: https://molar.it/verify
 Description: Give Molar a public URL and describe what should appear. See the check result and captured screenshot without an account.
 Headings: Platform · Products · Solutions · Resources
 
-## Molar Guard vs Checkly: Release Checks and Monitoring | Molar
+## Molar Compared: QA Wolf, mabl, Cypress, Checkly and More
+URL: https://molar.it/vs
+Description: Side-by-side comparisons of Molar with QA Wolf, mabl, Cypress, Playwright, Checkly and WireMock: what each tool does and when to use which.
+Headings: Molar compared · Molar vs QA Wolf · Molar vs mabl · Molar vs Cypress · Molar vs Playwright · Molar Guard vs Checkly · Molar Clones vs WireMock · Molar Trace vs Playwright Trace Viewer · Molar vs Simulithic
+
+## Checkly Alternative: Release Checks and Monitoring | Molar
 URL: https://molar.it/vs/checkly
 Description: Compare Checkly monitoring and CI workflows with Molar Guard’s configured release checks and supported service-test setup.
 Headings: Molar Guard vs Checkly · Both release checks and production checks matter. · Compare the environment behind the check. · Try the failure you need to catch. · Keep monitoring that already works. · When to choose which · See what your next check finds.
 
-## Molar vs Cypress: AI Browser Checks vs Cypress Tests | Molar
+## Cypress Alternative: AI Browser Checks vs Cypress Tests | Molar
 URL: https://molar.it/vs/cypress
 Description: Compare Molar browser tasks and service clones with the Cypress testing workflow, without replacing tests your team already relies on.
 Headings: Molar vs Cypress · Choose the workflow your team needs to improve. · Compare how you would test an invitation. · Check what happens after “Invitation sent.” · Add one flow and compare the results. · When to choose which · See what your next check finds.
 
-## Molar vs mabl: AI Test Automation Compared | Molar
+## mabl Alternative: AI Tests You Keep as Playwright Code | Molar
 URL: https://molar.it/vs/mabl
 Description: Compare mabl’s AI test automation platform with Molar’s plain-Playwright browser checks, Guard release checks and stateful Clones.
 Headings: Molar vs mabl · A testing platform or tests in your repo. · Compare where the tests live. · Try the failure you need to catch. · When to choose which · See what your next check finds.
@@ -465,7 +470,7 @@ URL: https://molar.it/vs/playwright-trace
 Description: Compare Playwright Trace Viewer with Molar Trace for inspecting browser actions, screenshots, requests, and failed checks.
 Headings: Molar Trace vs Playwright Trace Viewer · Start with the recording your test produces. · What you can inspect. · Investigate one missing invitation. · Review a run before changing your tools. · When to choose which · See what your next check finds.
 
-## Molar vs QA Wolf: Self-Serve AI QA vs Managed QA | Molar
+## QA Wolf Alternative: Self-Serve AI QA vs Managed QA | Molar
 URL: https://molar.it/vs/qa-wolf
 Description: Compare QA Wolf’s managed and pay-per-run Playwright testing with Molar’s self-serve browser checks, Guard release checks and stateful Clones.
 Headings: Molar vs QA Wolf · Two ways to get end-to-end coverage. · Compare who does the work. · Try the failure you need to catch. · When to choose which · See what your next check finds.

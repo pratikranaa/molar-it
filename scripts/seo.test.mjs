@@ -99,8 +99,8 @@ test('every rendered page has one parseable JSON-LD graph, a canonical URL and a
     assert.ok(Array.isArray(JSON.parse(blocks[0][1])['@graph']), file);
     assert.match(html, /<link rel="canonical" href="https:\/\/molar\.it[^"]*">/, file);
     const title = html.match(/<title>([\s\S]*?)<\/title>/)[1];
-    // blog.html and blog/index.html are the same canonical page.
-    if (file !== 'blog/index.html') assert.equal(titles.has(title), false, `${file} repeats the title of ${titles.get(title)}`);
+    // blog.html and blog/index.html (likewise vs.html and vs/index.html) are the same canonical page.
+    if (file !== 'blog/index.html' && file !== 'vs/index.html') assert.equal(titles.has(title), false, `${file} repeats the title of ${titles.get(title)}`);
     titles.set(title, file);
   }
 });

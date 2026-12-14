@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "generatedFrom": "rendered canonical HTML",
   "site": "https://molar.it",
-  "generatedAt": "2026-12-14T17:46:55.817Z",
-  "pageCount": 87,
+  "generatedAt": "2026-12-14T17:55:57.984Z",
+  "pageCount": 88,
   "pages": [
     {
       "path": "/",
@@ -1177,6 +1177,7 @@
         "Restore the payment. And the receipt.",
         "Find the services your app depends on.",
         "Choose the right service for the test.",
+        "Guides",
         "Frequently asked questions",
         "Give your next test the right services."
       ]
@@ -1329,6 +1330,7 @@
         "No live keys needed",
         "From checkout to confirmation",
         "Cover unhappy paths",
+        "Guides",
         "Frequently asked questions",
         "Test a checkout journey."
       ]
@@ -1542,9 +1544,26 @@
       ]
     },
     {
+      "path": "/vs",
+      "url": "https://molar.it/vs",
+      "title": "Molar Compared: QA Wolf, mabl, Cypress, Checkly and More",
+      "description": "Side-by-side comparisons of Molar with QA Wolf, mabl, Cypress, Playwright, Checkly and WireMock: what each tool does and when to use which.",
+      "headings": [
+        "Molar compared",
+        "Molar vs QA Wolf",
+        "Molar vs mabl",
+        "Molar vs Cypress",
+        "Molar vs Playwright",
+        "Molar Guard vs Checkly",
+        "Molar Clones vs WireMock",
+        "Molar Trace vs Playwright Trace Viewer",
+        "Molar vs Simulithic"
+      ]
+    },
+    {
       "path": "/vs/checkly",
       "url": "https://molar.it/vs/checkly",
-      "title": "Molar Guard vs Checkly: Release Checks and Monitoring | Molar",
+      "title": "Checkly Alternative: Release Checks and Monitoring | Molar",
       "description": "Compare Checkly monitoring and CI workflows with Molar Guard’s configured release checks and supported service-test setup.",
       "headings": [
         "Molar Guard vs Checkly",
@@ -1559,7 +1578,7 @@
     {
       "path": "/vs/cypress",
       "url": "https://molar.it/vs/cypress",
-      "title": "Molar vs Cypress: AI Browser Checks vs Cypress Tests | Molar",
+      "title": "Cypress Alternative: AI Browser Checks vs Cypress Tests | Molar",
       "description": "Compare Molar browser tasks and service clones with the Cypress testing workflow, without replacing tests your team already relies on.",
       "headings": [
         "Molar vs Cypress",
@@ -1574,7 +1593,7 @@
     {
       "path": "/vs/mabl",
       "url": "https://molar.it/vs/mabl",
-      "title": "Molar vs mabl: AI Test Automation Compared | Molar",
+      "title": "mabl Alternative: AI Tests You Keep as Playwright Code | Molar",
       "description": "Compare mabl’s AI test automation platform with Molar’s plain-Playwright browser checks, Guard release checks and stateful Clones.",
       "headings": [
         "Molar vs mabl",
@@ -1618,7 +1637,7 @@
     {
       "path": "/vs/qa-wolf",
       "url": "https://molar.it/vs/qa-wolf",
-      "title": "Molar vs QA Wolf: Self-Serve AI QA vs Managed QA | Molar",
+      "title": "QA Wolf Alternative: Self-Serve AI QA vs Managed QA | Molar",
       "description": "Compare QA Wolf’s managed and pay-per-run Playwright testing with Molar’s self-serve browser checks, Guard release checks and stateful Clones.",
       "headings": [
         "Molar vs QA Wolf",
