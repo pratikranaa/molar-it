@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generatedFrom": "rendered canonical HTML",
   "site": "https://molar.it",
-  "generatedAt": "2026-12-14T17:24:49.490Z",
+  "generatedAt": "2026-12-14T17:27:08.618Z",
   "pageCount": 86,
   "pages": [
     {
@@ -63,7 +63,7 @@
         "Your answer",
         "Stripe test cards: success, decline and 3D Secure",
         "End-to-end testing for an app an AI wrote: five flows to cover first",
-        "Let your coding agent verify its own UI changes",
+        "Let Claude Code, Cursor or Codex check its UI changes in a browser",
         "Monitor your sign-up and checkout in production",
         "From a plain-English test to a Playwright spec you own",
         "Playwright codegen vs AI test agents: which to use",
@@ -299,10 +299,10 @@
     {
       "path": "/blog/let-your-coding-agent-verify-its-own-ui-changes",
       "url": "https://molar.it/blog/let-your-coding-agent-verify-its-own-ui-changes",
-      "title": "Let your coding agent verify its own UI changes | Molar",
+      "title": "Let Claude Code, Cursor or Codex check its UI changes in a browser | Molar",
       "description": "Give Claude Code, Cursor or Codex one command or MCP server that opens your running app in a browser and returns pass or fail, so it checks a change before it says it is done.",
       "headings": [
-        "Let your coding agent verify its own UI changes",
+        "Let Claude Code, Cursor or Codex check its UI changes in a browser",
         "Why the diff is not evidence",
         "Step 1: install and sign in",
         "Step 2: give the agent its instructions",
@@ -311,7 +311,7 @@
         "Write claims an agent can check",
         "If you only need the agent to look at a page",
         "Frequently asked questions",
-        "Give Molar a browser task",
+        "Give your coding agent a browser.",
         "Ask about your test.",
         "Your answer",
         "Keep reading."

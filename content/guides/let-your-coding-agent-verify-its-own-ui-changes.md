@@ -1,9 +1,13 @@
 ---
-title: Let your coding agent verify its own UI changes
+title: Let Claude Code, Cursor or Codex check its UI changes in a browser
 slug: let-your-coding-agent-verify-its-own-ui-changes
 description: Give Claude Code, Cursor or Codex one command or MCP server that opens your running app in a browser and returns pass or fail, so it checks a change before it says it is done.
 date: 2026-12-11
 category: Agents
+cta_title: Give your coding agent a browser.
+cta_body: Install the Molar CLI and run molar init. Your agent gets a molar verify command and an MCP server it can call after every change.
+cta_href: https://docs.molar.it/docs/getting-started/install/
+cta_label: Install the CLI
 answer: A coding agent can prove a UI change works by running one browser check against your dev server and reading a structured result, instead of judging from its own diff. Install the Molar CLI, run `molar init`, and the agent has a `molar verify` command and an MCP server it can call after every change.
 ---
 
