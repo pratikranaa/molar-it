@@ -110,7 +110,7 @@ The other common causes:
 
 ## Can you test card declines without a Stripe account?
 
-Yes. Molar's [Stripe clone](/products/clones) is a stateful stand-in for the Stripe API that runs without a Stripe account and can be reset between tests. It recognises the generic decline, insufficient funds, lost card and stolen card numbers above, and the two 3D Secure cards 4000 0027 6000 3184 and 4000 0025 0000 3155. Other numbers succeed. Use it when tests should not depend on Stripe's test-mode state or network, and keep a few runs against real Stripe test mode before a release.
+Yes. Molar's [Stripe clone](/products/clones) is a stateful stand-in for the Stripe API that runs without a Stripe account and can be reset between tests. It declines the generic decline, insufficient funds, lost card and stolen card numbers above with a `card_declined` error and a `payment_intent.payment_failed` webhook, and puts the 3D Secure cards 4000 0027 6000 3184 and 4000 0025 0000 3155 into `requires_action`. Other numbers succeed. Use it when tests should not depend on Stripe's test-mode state or network, and keep a few runs against real Stripe test mode before a release.
 
 For the whole checkout rather than one payment, see [how to test Stripe checkout before going live](/blog/test-stripe-without-real-cards) and [testing Stripe code without calling Stripe](/blog/test-stripe-checkout-without-calling-stripe).
 
