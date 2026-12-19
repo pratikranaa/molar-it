@@ -304,7 +304,7 @@ test("stops polling when a proof is missing instead of retrying forever", async 
   assert.equal(statusCalls, 1);
   assert.match(await page.getByRole("alert").innerText(), /expired|no longer available/i);
   assert.equal(await page.locator(".verdict").count(), 0);
-  assert.equal(await page.getByRole("button", { name: /Share result|Save result/ }).count(), 0);
+  assert.equal(await page.getByRole("button", { name: /Share result|Save this (check|result) to my account/ }).count(), 0);
 });
 
 test("keeps proxy configuration details out of customer error copy", async (t) => {
@@ -328,7 +328,7 @@ test("keeps proxy configuration details out of customer error copy", async (t) =
   assert.match(copy, /temporarily unavailable|try again/i);
   assert.doesNotMatch(copy, /INSTANT_PROOF_PROXY_SECRET|Cloudflare Pages/);
   assert.equal(await page.locator(".verdict").count(), 0);
-  assert.equal(await page.getByRole("button", { name: /Share result|Save result/ }).count(), 0);
+  assert.equal(await page.getByRole("button", { name: /Share result|Save this (check|result) to my account/ }).count(), 0);
 });
 
 test("shared links load real read-only evidence and scrub the bearer fragment", async () => {
@@ -369,7 +369,7 @@ test("shared links load real read-only evidence and scrub the bearer fragment", 
   assert.match(await page.locator("#instant-proof").innerText(), /Shared evidence is available/);
   assert.equal(await page.locator("#instant-proof").getAttribute("class"), "instrument shared-proof");
   assert.equal(await page.getByRole("heading", { name: "Shared result" }).count(), 1);
-  assert.equal(await page.getByRole("button", { name: /Save result|Run check/ }).count(), 0);
+  assert.equal(await page.getByRole("button", { name: /Save this (check|result) to my account|Run check/ }).count(), 0);
   await context.close();
 });
 
@@ -510,7 +510,7 @@ test("the total result wait stays bounded and does not offer to save a missing r
   await page.getByRole("alert").waitFor();
   assert.match(await page.getByRole("alert").innerText(), /four minutes/);
   assert.doesNotMatch(await page.locator(".frame").innerText(), /save the result/);
-  assert.equal(await page.getByRole("button", { name: /Save result|Share result/ }).count(), 0);
+  assert.equal(await page.getByRole("button", { name: /Save this (check|result) to my account|Share result/ }).count(), 0);
 });
 
 test("proxy rejects credentialed or query-bearing control-plane bases", async () => {
@@ -549,7 +549,7 @@ test("a rate-limited start shows a cooldown without a failed test or empty previ
   assert.doesNotMatch(await page.locator("#instant-proof").innerText(), /FAILED|Incomplete|Preview unavailable|Link expires|No result received/);
   assert.equal(await page.getByRole("button", { name: /Try again in/ }).isDisabled(), true);
   assert.equal(await page.getByRole("link", { name: "Explore the interactive example" }).getAttribute("href"), "/#interactive-demo");
-  assert.equal(await page.getByRole("button", { name: /Save result|Share result/ }).count(), 0);
+  assert.equal(await page.getByRole("button", { name: /Save this (check|result) to my account|Share result/ }).count(), 0);
 });
 
 for (const format of ["seconds", "date"]) {
@@ -621,7 +621,7 @@ test("a missing preview keeps the completed result without denying the browser r
   assert.match(await page.locator(".frame").innerText(), /preview unavailable/i);
   assert.doesNotMatch(await page.locator(".frame").innerText(), /no browser session|simulated/i);
   assert.match(await page.locator(".verdict").innerText(), /Verified/);
-  assert.equal(await page.getByRole("button", { name: "Save result" }).count(), 1);
+  assert.equal(await page.getByRole("button", { name: "Save this check to my account" }).count(), 1);
 });
 
 test("a shared proof does not call an absent frame expired", async () => {
@@ -671,4 +671,40 @@ test("a verified proof stays completed after it has been claimed", async () => {
   await page.getByRole("button", { name: "Share result" }).waitFor();
   assert.equal(await page.locator("#instant-proof").getAttribute("data-state"), "completed");
   assert.match(await page.locator(".verdict").innerText(), /Verified/);
+});
+
+test("a verified result offers one primary save button that carries the proof to sign-up", async () => {
+  const page = currentPage;
+  let claimAuthorization = "";
+  await page.route("**/api/instant-proof**", async (route) => {
+    const url = route.request().url();
+    if (url.includes("/frame")) return route.fulfill({ status: 404 });
+    if (url.endsWith("/claim")) {
+      claimAuthorization = route.request().headers().authorization || "";
+      return route.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ error: "Unauthorized" }) });
+    }
+    const body = route.request().method() === "POST" ? proofStart() : statusBody("completed");
+    return route.fulfill({ status: route.request().method() === "POST" ? 202 : 200, contentType: "application/json", body: JSON.stringify(body) });
+  });
+  await page.route("https://app.molar.it/**", (route) => route.fulfill({ contentType: "text/html", body: "<title>app</title>" }));
+  await page.getByRole("button", { name: "Run check" }).click();
+  const save = page.getByRole("button", { name: "Save this check to my account" });
+  await save.waitFor();
+  assert.match(await page.locator(".save-note").innerText(), /Google, GitHub or an email link.*saves the check as a test/);
+  assert.equal(await page.locator(".actions .retain").count(), 1);
+  await save.click();
+  await page.waitForURL(`https://app.molar.it/proof-claim#${PROOF_ID}.${PROOF_TOKEN}`);
+  assert.equal(claimAuthorization, `Bearer ${PROOF_TOKEN}`);
+});
+
+test("a check that did not pass offers to keep the result, not a saved test", async () => {
+  const page = currentPage;
+  await page.route("**/api/instant-proof**", async (route) => {
+    if (route.request().url().includes("/frame")) return route.fulfill({ status: 404 });
+    const body = route.request().method() === "POST" ? proofStart() : statusBody("failed", { result: { pass: false, rationale: "The heading was not found.", trace_id: "trace-test" } });
+    return route.fulfill({ status: route.request().method() === "POST" ? 202 : 200, contentType: "application/json", body: JSON.stringify(body) });
+  });
+  await page.getByRole("button", { name: "Run check" }).click();
+  await page.getByRole("button", { name: "Save this result to my account" }).waitFor();
+  assert.doesNotMatch(await page.locator(".save-note").innerText(), /test you can run again/);
 });

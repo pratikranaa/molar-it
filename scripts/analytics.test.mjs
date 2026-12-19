@@ -231,3 +231,53 @@ test('parameterized URLs never load the Google tag, even after consent', async (
     await browser.close();
   }
 });
+
+async function firstTouchPage({ gpc = false, query = '?utm_source=newsletter&utm_medium=email&utm_campaign=dec', referer } = {}) {
+  const browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext({ serviceWorkers: 'block' });
+  if (gpc) await context.addInitScript(() => Object.defineProperty(navigator, 'globalPrivacyControl', { configurable: true, value: true }));
+  const page = await context.newPage();
+  page.setDefaultTimeout(5000);
+  await page.route(googleScript, route => route.fulfill({ status: 200, contentType: 'application/javascript', body: gtagTestDouble() }));
+  await page.route('https://app.molar.it/**', route => route.fulfill({ contentType: 'text/html', body: '<title>app</title>' }));
+  await page.goto(`${baseURL}${query}`, referer ? { referer } : {});
+  return { browser, page };
+}
+
+test('first-touch utm tags are added to app signup links, once, without overwriting a link\'s own', async () => {
+  const { browser, page } = await firstTouchPage();
+  try {
+    await page.goto(`${baseURL}company`); // a later page in the session: the first touch is kept
+    const link = page.locator('a[href^="https://app.molar.it/signup"]').first();
+    await link.evaluate(node => {
+      node.addEventListener('click', event => event.preventDefault());
+      node.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+    });
+    const url = new URL(await link.getAttribute('href'));
+    assert.deepEqual([...url.searchParams], [['utm_source', 'newsletter'], ['utm_medium', 'email'], ['utm_campaign', 'dec']]);
+    assert.equal(await page.evaluate(() => window.MolarAnalytics.appUrl('https://app.molar.it/signup?utm_source=own')), 'https://app.molar.it/signup?utm_source=own');
+    assert.equal(await page.evaluate(() => window.MolarAnalytics.appUrl('https://example.com/x')), 'https://example.com/x');
+  } finally { await browser.close(); }
+});
+
+test('an outside referrer becomes a referral source when there is no utm tag', async () => {
+  const { browser, page } = await firstTouchPage({ query: '', referer: 'https://news.ycombinator.com/item?id=1' });
+  try {
+    assert.equal(await page.evaluate(() => window.MolarAnalytics.appUrl('https://app.molar.it/proof-claim')), 'https://app.molar.it/proof-claim?utm_source=news.ycombinator.com&utm_medium=referral');
+  } finally { await browser.close(); }
+});
+
+test('nothing is remembered or added under Global Privacy Control or after declining analytics', async () => {
+  const gpc = await firstTouchPage({ gpc: true });
+  try {
+    assert.equal(await gpc.page.evaluate(() => sessionStorage.length), 0);
+    assert.equal(await gpc.page.evaluate(() => window.MolarAnalytics.appUrl('https://app.molar.it/signup')), 'https://app.molar.it/signup');
+  } finally { await gpc.browser.close(); }
+  const { browser, page } = await firstTouchPage();
+  try {
+    assert.ok(await page.evaluate(() => sessionStorage.getItem('molar.first-touch.v1')));
+    await page.getByRole('button', { name: 'Decline analytics' }).click();
+    assert.equal(await page.evaluate(() => sessionStorage.getItem('molar.first-touch.v1')), null);
+    assert.equal(await page.evaluate(() => window.MolarAnalytics.appUrl('https://app.molar.it/signup')), 'https://app.molar.it/signup');
+  } finally { await browser.close(); }
+});

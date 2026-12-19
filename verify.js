@@ -257,7 +257,7 @@
           cache: "no-store",
         });
         if (response.status === 401) {
-          window.location.assign(`${APP_URL}/proof-claim#${target.proof_id}.${target.proof_token}`);
+          window.location.assign(`${window.MolarAnalytics?.appUrl ? window.MolarAnalytics.appUrl(`${APP_URL}/proof-claim`) : `${APP_URL}/proof-claim`}#${target.proof_id}.${target.proof_token}`);
           return;
         }
         if (!response.ok) {
@@ -697,7 +697,7 @@
                   ? "Run another check"
                   : "Run check",
         ),
-        React.createElement("p", { className: "policy" }, "Checks public pages without signing in or changing data.", proof ? " Save a result to keep it after this link expires." : ""),
+        React.createElement("p", { className: "policy" }, "Checks public pages without signing in or changing data.", proof ? " Save it to your account to keep it after this link expires." : ""),
         limited
           ? React.createElement("p", { className: "limit-notice", role: "alert" }, "Public checks are temporarily limited. No browser session has started.")
           : error ? React.createElement("p", { className: "error", role: "alert" }, error) : null,
@@ -794,21 +794,10 @@
               React.createElement(
                 "div",
                 { className: "actions" },
-                React.createElement(
-                  "button",
-                  { type: "button", onClick: () => void shareProof(), disabled: shareState === "sharing" },
-                  shareState === "sharing"
-                    ? "Creating link…"
-                    : shareState === "shared"
-                      ? "Link ready"
-                      : shareState === "failed"
-                        ? "Retry share"
-                        : "Share result",
-                ),
                 retention === "saved"
                   ? React.createElement(
                       "a",
-                      { href: `${APP_URL}/?org=${encodeURIComponent(retainedOrgId || "")}` },
+                      { className: "retain", href: `${APP_URL}/?org=${encodeURIComponent(retainedOrgId || "")}` },
                       "Open workspace",
                     )
                   : React.createElement(
@@ -820,11 +809,33 @@
                         onClick: () => proof && void retainProof(proof),
                       },
                       retention === "saving"
-                        ? "Saving result…"
+                        ? "Opening sign-up…"
                         : retention === "failed"
-                          ? "Retry saving"
-                          : "Save result",
+                          ? "Try saving again"
+                          : result?.result?.pass === true
+                            ? "Save this check to my account"
+                            : "Save this result to my account",
                     ),
+                retention === "saved"
+                  ? null
+                  : React.createElement(
+                      "small",
+                      { className: "save-note" },
+                      result?.result?.pass === true
+                        ? "Free. Sign in with Google, GitHub or an email link. Molar keeps this run and its screenshots, and saves the check as a test you can run again."
+                        : "Free. Sign in with Google, GitHub or an email link. Molar keeps this run and its screenshots.",
+                    ),
+                React.createElement(
+                  "button",
+                  { type: "button", onClick: () => void shareProof(), disabled: shareState === "sharing" },
+                  shareState === "sharing"
+                    ? "Creating link…"
+                    : shareState === "shared"
+                      ? "Link ready"
+                      : shareState === "failed"
+                        ? "Retry share"
+                        : "Share result",
+                ),
               ),
             )
           : React.createElement(

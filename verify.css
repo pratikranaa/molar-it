@@ -182,7 +182,9 @@ a { color: inherit; }
   border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink);
   font: 600 13px/1 var(--font); text-decoration: none; cursor: pointer;
 }
-.actions .retain { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.actions .retain { background: var(--ink); color: var(--bg); border-color: var(--ink); min-height: 44px; width: 100%; padding: 0 16px; }
+.actions .retain[disabled] { opacity: .7; cursor: progress; }
+.actions .save-note { color: var(--ink-3); font-size: 12px; line-height: 1.45; margin-top: -2px; }
 .evidence footer {
   margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line);
   display: flex; justify-content: space-between; gap: 8px; color: var(--ink-3); font: 500 11px/1.3 var(--mono);

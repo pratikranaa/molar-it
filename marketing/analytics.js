@@ -274,6 +274,7 @@
     const next = requestedValue === 'granted' && !hasGpc() ? 'granted' : 'denied';
     state.gpc = hasGpc();
     state.consent = next;
+    if (next === 'denied') { try { window.sessionStorage.removeItem(FIRST_TOUCH_KEY); } catch { /* nothing stored */ } }
     window[`ga-disable-${MEASUREMENT_ID}`] = next !== 'granted';
     writeConsent(next);
     window.gtag('consent', 'update', CONSENT_VALUES(next === 'granted'));
@@ -368,6 +369,73 @@
     });
   }
 
+
+  // First-touch source for signup links. The first visit of a session with a UTM tag or an outside referrer is
+  // remembered in sessionStorage and added as utm_* to links to app.molar.it, so the app can record where a
+  // signup came from (molar-plumbing/apps/dashboard/src/lib/signup-source.ts reads utm_source/medium/campaign).
+  // Nothing is stored under Global Privacy Control, Do Not Track or a declined analytics choice, and nothing
+  // is sent anywhere but in the link the visitor clicks. Existing utm_* params on a link are never overwritten.
+  const FIRST_TOUCH_KEY = 'molar.first-touch.v1';
+  const APP_HOST = 'app.molar.it';
+  const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign'];
+
+  function firstTouchAllowed() {
+    return !hasGpc() && navigator.doNotTrack !== '1' && window.doNotTrack !== '1' && readConsent() !== 'denied';
+  }
+
+  function cleanTag(value) {
+    return String(value || '').toLowerCase().replace(/[^a-z0-9._ \-+/]/g, '').trim().slice(0, 64);
+  }
+
+  function captureFirstTouch() {
+    try {
+      if (!firstTouchAllowed()) {
+        window.sessionStorage.removeItem(FIRST_TOUCH_KEY);
+        return;
+      }
+      if (window.sessionStorage.getItem(FIRST_TOUCH_KEY)) return;
+      const touch = {};
+      const params = new URLSearchParams(window.location.search);
+      for (const key of UTM_KEYS) {
+        const value = cleanTag(params.get(key));
+        if (value) touch[key] = value;
+      }
+      if (!touch.utm_source && document.referrer) {
+        const host = new URL(document.referrer).hostname.toLowerCase();
+        if (host && host !== window.location.hostname.toLowerCase()) {
+          touch.utm_source = cleanTag(host);
+          touch.utm_medium = touch.utm_medium || 'referral';
+        }
+      }
+      if (Object.keys(touch).length) window.sessionStorage.setItem(FIRST_TOUCH_KEY, JSON.stringify(touch));
+    } catch {
+      // Blocked storage or an unparseable referrer: no first touch to remember.
+    }
+  }
+
+  function withFirstTouch(href) {
+    try {
+      const url = new URL(href, window.location.href);
+      if (url.hostname !== APP_HOST || !firstTouchAllowed()) return href;
+      const touch = JSON.parse(window.sessionStorage.getItem(FIRST_TOUCH_KEY) || 'null');
+      if (!touch) return href;
+      if (UTM_KEYS.some(key => url.searchParams.has(key))) return href;
+      for (const key of UTM_KEYS) if (touch[key]) url.searchParams.set(key, touch[key]);
+      return url.toString();
+    } catch {
+      return href;
+    }
+  }
+
+  document.addEventListener('click', event => {
+    const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (!link) return;
+    const next = withFirstTouch(link.getAttribute('href'));
+    if (next !== link.getAttribute('href') && new URL(next, window.location.href).hostname === APP_HOST) link.setAttribute('href', next);
+  }, true);
+
+  captureFirstTouch();
+
   function init() {
     ensureGtag();
     state.gpc = hasGpc();
@@ -389,6 +457,7 @@
     getConsent: () => state.consent,
     openPreferences: () => openPanel(state.preferencesButton),
     revoke: () => setConsent('denied'),
+    appUrl: withFirstTouch,
     track: (name, params = {}) => {
       if (name === 'cta_click' && CTA_NAMES.has(params.cta)) sendEvent(name, { cta: CTA_NAMES.get(params.cta) });
       if (name === 'demo_interaction' && [...DEMO_ACTIONS.values()].includes(params.action)) sendEvent(name, { action: params.action });
