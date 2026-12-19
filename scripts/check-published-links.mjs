@@ -41,7 +41,7 @@ for (const surface of ['cartographer', 'clones', 'guard', 'trace']) {
   const source = sources.find(([file]) => file === `${surface}/index.html`)[1];
   assert.match(
     source,
-    new RegExp(`https://app\\.molar\\.it/dashboard/${surface}`),
+    new RegExp(`https://app\\.molar\\.it/${surface}`),
     `${surface}/index.html must deep-link to its dashboard`,
   );
   assert.match(
@@ -86,8 +86,8 @@ for (const product of expectedProducts.filter((product) => product !== 'all')) {
   assert.ok(changelogEntries.some((entry) => entry.product === product), `${product} needs a current release`);
 }
 
-assert.match(homepageHtml, /marketing-chrome\.jsx/, 'homepage must load the shared current marketing chrome');
-assert.match(changelogHtml, /marketing-chrome\.jsx/, 'changelog must load the shared current marketing chrome');
+assert.match(homepageHtml, /\/marketing\/site\.js/, 'homepage must load the shared current marketing chrome');
+assert.match(changelogHtml, /\/marketing\/site\.js/, 'changelog must load the shared current marketing chrome');
 assert.doesNotMatch(changelogHtml, /\/(?:nav|footer)\.jsx/, 'changelog must not load legacy marketing chrome');
 assert.match(changelogView, /timeZone:\s*'UTC'/, 'changelog dates must render consistently in UTC');
 
