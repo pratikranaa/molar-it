@@ -129,10 +129,24 @@
     return null;
   }
 
+  // The prefilled claim must be true of the page it is checked against. The tagline is true on molar.it only; on any other
+  // address it was a claim about the wrong page (FLOW-customer-06), so the default follows the URL until the visitor edits it.
+  const TAGLINE_CLAIM = 'The page has a heading called "Your users shouldn’t be your QA team."';
+  const GENERIC_CLAIM = "The page loads and shows a heading";
+  function defaultClaimFor(address) {
+    try {
+      const host = new URL(address.trim()).hostname.toLowerCase();
+      return host === "molar.it" || host.endsWith(".molar.it") ? TAGLINE_CLAIM : GENERIC_CLAIM;
+    } catch {
+      return GENERIC_CLAIM;
+    }
+  }
+
   function InstantProofInstrument({ onSharedChange }) {
     const [sharedToken, setSharedToken] = useState(consumeSharedToken);
     const [url, setUrl] = useState("https://molar.it/");
-    const [claim, setClaim] = useState('The page has a heading called "Your users shouldn’t be your QA team."');
+    const [claim, setClaim] = useState(TAGLINE_CLAIM);
+    const [claimEdited, setClaimEdited] = useState(false);
     const [retryAt, setRetryAt] = useState(readCooldown);
     const [now, setNow] = useState(Date.now);
     const [state, setState] = useState(() => retryAt > Date.now() ? "limited" : "idle");
@@ -663,7 +677,10 @@
             required: true,
             type: "url",
             value: url,
-            onChange: (e) => setUrl(e.target.value),
+            onChange: (e) => {
+              setUrl(e.target.value);
+              if (!claimEdited) setClaim(defaultClaimFor(e.target.value));
+            },
           }),
         ),
         React.createElement(
@@ -675,7 +692,10 @@
             rows: 3,
             maxLength: 1000,
             value: claim,
-            onChange: (e) => setClaim(e.target.value),
+            onChange: (e) => {
+              setClaimEdited(true);
+              setClaim(e.target.value);
+            },
           }),
         ),
         React.createElement(

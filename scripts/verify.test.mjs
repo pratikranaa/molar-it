@@ -128,6 +128,22 @@ test("an incomplete terminal check explains the missing verdict without claiming
   assert.doesNotMatch(message, /No explanation|Not verified|Verified/);
 });
 
+test("the prefilled claim follows the address: the tagline only on molar.it, until the visitor edits it", async () => {
+  const page = currentPage;
+  const url = page.getByLabel("Public URL", { exact: true });
+  const claim = page.getByLabel("What should be on the page?");
+  const tagline = 'The page has a heading called "Your users shouldn’t be your QA team."';
+  await url.fill("https://example.com/");
+  assert.equal(await claim.inputValue(), "The page loads and shows a heading");
+  await url.fill("https://www.molar.it/pricing");
+  assert.equal(await claim.inputValue(), tagline);
+  await url.fill("https://example.org/");
+  assert.doesNotMatch(await claim.inputValue(), /QA team/);
+  await claim.fill("The page shows a price in dollars");
+  await url.fill("https://example.com/");
+  assert.equal(await claim.inputValue(), "The page shows a price in dollars");
+});
+
 test("renders a final frame before showing the terminal verdict", async (t) => {
   const page = currentPage;
   assert.equal(await page.locator("#instant-proof form").getAttribute("action"), "/verify");
