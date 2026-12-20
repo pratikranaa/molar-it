@@ -2,6 +2,40 @@
 
 New things you can do with Molar, newest first. Web page: https://molar.it/changelog. RSS: https://molar.it/changelog.xml.
 
+## Molar test inbox: a new address for every run
+
+2026-12-20 · Improvement
+
+A test that signs up with `{{email}}` used to get its address from an outside mail service, which allowed only a few at a time. Molar now makes the address itself, on inbox.molar.it, so every run gets its own.
+
+https://molar.it/solutions/authentication-testing
+
+## See the emails a run received
+
+2026-12-20 · New
+
+When a test signed up with `{{email}}` and no code arrived, you could not tell what had arrived instead. The run page now has an Emails tab that lists the mail the run’s inbox received: sender, subject, text and links. Codes and sign-in links show as received. The mail is kept and deleted with the run’s other files.
+
+## Sign in with a 6-digit code
+
+2026-12-20 · Improvement
+
+Some company mail systems open or rewrite links before you do, so the sign-in link would not work. The sign-in email now also has a 6-digit code. Type it on the “Check your email” screen. If a link has already been used or has expired, Molar now says so and offers to send a new one.
+
+## Saved tests that repair themselves
+
+2026-12-20 · Improvement
+
+A test saved without its generated script could not run. Now the first time the test runs, Molar rebuilds the script from the run you saved the test from, and then runs it. Saved tests that use secrets also run in your local and staging environments, with the same secrets by default.
+
+## Use Clones from CI
+
+2026-12-20 · Improvement
+
+The addresses Molar gave you for Clones, such as a fake Stripe, only worked inside Molar’s network. They are now public addresses of the form `api.molar.it/clones/<service>/t/<run>`, so a test running in your CI can use them. Each address works only for a clone session you started, with that session’s key.
+
+https://molar.it/products/clones
+
 ## Sign in to the CLI with your browser
 
 2026-12-14 · Improvement

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generatedFrom": "rendered canonical HTML",
   "site": "https://molar.it",
-  "generatedAt": "2026-12-14T18:04:29.694Z",
+  "generatedAt": "2026-12-20T03:09:21.480Z",
   "pageCount": 88,
   "pages": [
     {
@@ -828,6 +828,11 @@
       "description": "New things you can do with Molar: browser runs, exported Playwright tests, release checks and integrations, newest first.",
       "headings": [
         "What’s new in Molar",
+        "Molar test inbox: a new address for every run",
+        "See the emails a run received",
+        "Sign in with a 6-digit code",
+        "Saved tests that repair themselves",
+        "Use Clones from CI",
         "Sign in to the CLI with your browser",
         "Bring your Playwright, Cypress, Selenium or Puppeteer tests",
         "Start a long task and close the terminal",

@@ -9,6 +9,23 @@ export const LABELS=['New','Improvement','Announcement','Performance & security'
 
 // label, optional Preview flag, optional link to where to try it.
 export const releases=[
+ {id:'test-inbox-own-addresses',date:'2026-12-20',label:'Improvement',
+  title:'Molar test inbox: a new address for every run',
+  body:'A test that signs up with `{{email}}` used to get its address from an outside mail service, which allowed only a few at a time. Molar now makes the address itself, on inbox.molar.it, so every run gets its own.',
+  link:['/solutions/authentication-testing','Sign-in & onboarding']},
+ {id:'emails-tab',date:'2026-12-20',label:'New',
+  title:'See the emails a run received',
+  body:'When a test signed up with `{{email}}` and no code arrived, you could not tell what had arrived instead. The run page now has an Emails tab that lists the mail the run’s inbox received: sender, subject, text and links. Codes and sign-in links show as received. The mail is kept and deleted with the run’s other files.'},
+ {id:'six-digit-sign-in-code',date:'2026-12-20',label:'Improvement',
+  title:'Sign in with a 6-digit code',
+  body:'Some company mail systems open or rewrite links before you do, so the sign-in link would not work. The sign-in email now also has a 6-digit code. Type it on the “Check your email” screen. If a link has already been used or has expired, Molar now says so and offers to send a new one.'},
+ {id:'saved-tests-repair-themselves',date:'2026-12-20',label:'Improvement',
+  title:'Saved tests that repair themselves',
+  body:'A test saved without its generated script could not run. Now the first time the test runs, Molar rebuilds the script from the run you saved the test from, and then runs it. Saved tests that use secrets also run in your local and staging environments, with the same secrets by default.'},
+ {id:'clones-from-ci',date:'2026-12-20',label:'Improvement',
+  title:'Use Clones from CI',
+  body:'The addresses Molar gave you for Clones, such as a fake Stripe, only worked inside Molar’s network. They are now public addresses of the form `api.molar.it/clones/<service>/t/<run>`, so a test running in your CI can use them. Each address works only for a clone session you started, with that session’s key.',
+  link:['/products/clones','Clones']},
  {id:'cli-browser-sign-in',date:'2026-12-14',label:'Improvement',
   title:'Sign in to the CLI with your browser',
   body:'Setting up the CLI meant creating a token in Settings and pasting it into the terminal. Now `molar login` opens your browser, you sign in, and the CLI is ready. A coding agent can run `molar login --json` to get the sign-in link to show you.',

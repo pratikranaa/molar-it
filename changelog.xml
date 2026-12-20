@@ -5,8 +5,48 @@
     <link>https://molar.it/changelog</link>
     <description>New things you can do with Molar.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 14 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://molar.it/changelog.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Molar test inbox: a new address for every run</title>
+      <link>https://molar.it/changelog#2026-12-20-test-inbox-own-addresses</link>
+      <guid isPermaLink="true">https://molar.it/changelog#2026-12-20-test-inbox-own-addresses</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Improvement</category>
+      <description>A test that signs up with {{email}} used to get its address from an outside mail service, which allowed only a few at a time. Molar now makes the address itself, on inbox.molar.it, so every run gets its own. https://molar.it/solutions/authentication-testing</description>
+    </item>
+    <item>
+      <title>See the emails a run received</title>
+      <link>https://molar.it/changelog#2026-12-20-emails-tab</link>
+      <guid isPermaLink="true">https://molar.it/changelog#2026-12-20-emails-tab</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>New</category>
+      <description>When a test signed up with {{email}} and no code arrived, you could not tell what had arrived instead. The run page now has an Emails tab that lists the mail the run’s inbox received: sender, subject, text and links. Codes and sign-in links show as received. The mail is kept and deleted with the run’s other files.</description>
+    </item>
+    <item>
+      <title>Sign in with a 6-digit code</title>
+      <link>https://molar.it/changelog#2026-12-20-six-digit-sign-in-code</link>
+      <guid isPermaLink="true">https://molar.it/changelog#2026-12-20-six-digit-sign-in-code</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Improvement</category>
+      <description>Some company mail systems open or rewrite links before you do, so the sign-in link would not work. The sign-in email now also has a 6-digit code. Type it on the “Check your email” screen. If a link has already been used or has expired, Molar now says so and offers to send a new one.</description>
+    </item>
+    <item>
+      <title>Saved tests that repair themselves</title>
+      <link>https://molar.it/changelog#2026-12-20-saved-tests-repair-themselves</link>
+      <guid isPermaLink="true">https://molar.it/changelog#2026-12-20-saved-tests-repair-themselves</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Improvement</category>
+      <description>A test saved without its generated script could not run. Now the first time the test runs, Molar rebuilds the script from the run you saved the test from, and then runs it. Saved tests that use secrets also run in your local and staging environments, with the same secrets by default.</description>
+    </item>
+    <item>
+      <title>Use Clones from CI</title>
+      <link>https://molar.it/changelog#2026-12-20-clones-from-ci</link>
+      <guid isPermaLink="true">https://molar.it/changelog#2026-12-20-clones-from-ci</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Improvement</category>
+      <description>The addresses Molar gave you for Clones, such as a fake Stripe, only worked inside Molar’s network. They are now public addresses of the form api.molar.it/clones/&lt;service&gt;/t/&lt;run&gt;, so a test running in your CI can use them. Each address works only for a clone session you started, with that session’s key. https://molar.it/products/clones</description>
+    </item>
     <item>
       <title>Sign in to the CLI with your browser</title>
       <link>https://molar.it/changelog#2026-12-14-cli-browser-sign-in</link>
