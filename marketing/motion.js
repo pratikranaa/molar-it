@@ -51,6 +51,15 @@ if (process) {
   const figures = chapters.map(chapter => chapter.querySelector('.process-visual'));
   const links = [...process.querySelectorAll('.process-nav a')];
   let enabled = false, inView = false, frame = 0, selected = -1;
+  // The tab bar and the panel are separate sticky items in one grid area. Give the bar a bottom margin that
+  // makes its margin box as tall as the active panel, so both are released at the same scroll position.
+  const nav = process.querySelector('.process-nav');
+  const syncNav = () => {
+    if (!enabled || selected < 0) return;
+    nav.style.marginBottom = Math.max(0, figures[selected].offsetHeight - nav.offsetHeight) + 'px';
+  };
+  const sizes = new ResizeObserver(syncNav);
+  [nav, ...figures].forEach(element => sizes.observe(element));
   const update = () => {
     frame = 0;
     if (!enabled || document.hidden || !inView) return;
@@ -61,6 +70,7 @@ if (process) {
     figures[index].style.setProperty('--process-progress', progress.toFixed(3));
     if (selected === index) return;
     selected = index;
+    syncNav();
     chapters.forEach((chapter, i) => {
       chapter.classList.toggle('is-active', i === index);
       figures[i].setAttribute('aria-hidden', String(i !== index));
@@ -76,6 +86,7 @@ if (process) {
     process.classList.toggle('has-process-motion', enabled);
     if (!enabled) {
       cancelAnimationFrame(frame); frame = 0; selected = -1;
+      nav.style.removeProperty('margin-bottom');
       chapters.forEach(chapter => chapter.classList.remove('is-active'));
       figures.forEach(figure => { figure.removeAttribute('aria-hidden'); figure.style.removeProperty('--process-progress'); });
       links.forEach(link => link.removeAttribute('aria-current'));
