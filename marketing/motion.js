@@ -143,9 +143,9 @@ document.querySelectorAll('.real-run-card').forEach(card => {
   document.addEventListener('visibilitychange', run);
 });
 
-// FAQ answers: browsers that cannot transition <details> content (no ::details-content) get the same height and
+// FAQ answers: browsers that cannot transition <details> content (no ::details-content or interpolate-size) get the same height and
 // opacity animation from the Web Animations API. The native open attribute, summary and keyboard behavior stay.
-if (!CSS.supports('selector(::details-content)')) {
+if (!(CSS.supports('selector(::details-content)') && CSS.supports('interpolate-size', 'allow-keywords'))) {
   document.querySelectorAll('details.faq').forEach(details => {
     const summary = details.querySelector(':scope>summary'), answer = details.querySelector(':scope>p');
     if (!summary || !answer) return;

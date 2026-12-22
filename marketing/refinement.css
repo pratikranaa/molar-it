@@ -202,19 +202,19 @@ button,a { -webkit-tap-highlight-color:#d4e8c580; }
 .first-step h2 + .button { margin-top:32px; }
 .real-run-teaser .split-section>div>.text-link { margin-top:26px; }
 
-/* Developer section: both columns start at the same line; intro and install on the left, command, flow and links on the right. */
-.developer-grid { align-items:stretch; }
+/* Developer section: both columns start at the same line; intro and install on the left, command, flow, links and agent setup on the right. */
+.developer-grid { align-items:start; }
 .developer-grid>div:last-child { display:flex; flex-direction:column; align-items:flex-start; }
 .developer-grid>div:last-child>.code-window { align-self:stretch; }
 .developer-grid>div:last-child>.developer-flow { align-self:stretch; margin-top:22px; }
-.developer-grid>div:last-child>.agent-handoff { align-self:stretch; margin-top:auto; }
+.developer-grid>div:last-child>.agent-handoff { align-self:stretch; margin-top:0; }
 .developer-grid .quick-command { margin-top:34px; }
 .developer-links { display:flex; flex-wrap:wrap; gap:14px 28px; margin:26px 0 32px; }
 .developer-section .developer-links .text-link { margin:0; }
 
 /* FAQ: answers open and close with a height and opacity transition. */
 .faq { interpolate-size:allow-keywords; }
-@supports selector(::details-content) {
+@supports selector(::details-content) and (interpolate-size:allow-keywords) {
   .faq::details-content { height:0; opacity:0; overflow:clip; transition:height 280ms cubic-bezier(.22,.8,.24,1), opacity 280ms cubic-bezier(.22,.8,.24,1), content-visibility 280ms allow-discrete; }
   .faq[open]::details-content { height:auto; opacity:1; }
 }
@@ -228,3 +228,11 @@ button,a { -webkit-tap-highlight-color:#d4e8c580; }
 @media (min-width:901px) {
   .faq-layout>div:first-child { position:sticky; top:112px; align-self:start; }
 }
+
+/* Closing headline: balance the lines so "on." is not left alone on the last line. */
+.closing h2 { text-wrap:balance; }
+
+/* Guide cards: the "Read guide" links sit on one line at the bottom of the three cards. */
+.guide-shelf-grid>.guide-preview { display:flex; flex-direction:column; }
+.guide-shelf-grid .guide-preview-copy { flex:1; display:flex; flex-direction:column; }
+.guide-shelf-grid .guide-preview-copy>span { margin-top:auto; }
