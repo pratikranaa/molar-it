@@ -142,3 +142,35 @@ document.querySelectorAll('.real-run-card').forEach(card => {
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; run(); }, {threshold: .25}).observe(card);
   document.addEventListener('visibilitychange', run);
 });
+
+// FAQ answers: browsers that cannot transition <details> content (no ::details-content) get the same height and
+// opacity animation from the Web Animations API. The native open attribute, summary and keyboard behavior stay.
+if (!CSS.supports('selector(::details-content)')) {
+  document.querySelectorAll('details.faq').forEach(details => {
+    const summary = details.querySelector(':scope>summary'), answer = details.querySelector(':scope>p');
+    if (!summary || !answer) return;
+    let running = null;
+    summary.addEventListener('click', event => {
+      if (reduced.matches) return;
+      event.preventDefault();
+      const opening = !details.open || details.classList.contains('is-closing');
+      const fromHeight = details.getBoundingClientRect().height, fromOpacity = getComputedStyle(answer).opacity;
+      if (running) running.cancel();
+      details.classList.toggle('is-closing', !opening);
+      if (opening) details.open = true;
+      const border = details.offsetHeight - details.clientHeight;
+      const toHeight = opening ? details.scrollHeight + border : summary.offsetHeight + border;
+      details.style.overflow = 'hidden';
+      const options = {duration: 280, easing: 'cubic-bezier(.22,.8,.24,1)'};
+      const height = details.animate([{height: fromHeight + 'px'}, {height: toHeight + 'px'}], options);
+      answer.animate([{opacity: fromOpacity}, {opacity: opening ? 1 : 0}], options);
+      running = height;
+      height.finished.then(() => {
+        if (running !== height) return;
+        running = null;
+        details.style.overflow = '';
+        if (!opening) { details.open = false; details.classList.remove('is-closing'); }
+      }, () => {});
+    });
+  });
+}

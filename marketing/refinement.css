@@ -195,3 +195,36 @@ button,a { -webkit-tap-highlight-color:#d4e8c580; }
 
 /* Two links side by side in the developer section need room between them. */
 @media (min-width:641px){ .developer-section .text-link + .text-link { margin-left:28px; } }
+
+/* Spacing for the left-hand columns of the first-step and real-run sections. Their paragraph was removed or never
+   carried a spacing class, and headings, buttons and links reset to margin 0, so the button touched the heading. */
+.first-step-grid { align-items:center; }
+.first-step h2 + .button { margin-top:32px; }
+.real-run-teaser .split-section>div>.text-link { margin-top:26px; }
+
+/* Developer section: both columns start at the same line; intro and install on the left, command, flow and links on the right. */
+.developer-grid { align-items:stretch; }
+.developer-grid>div:last-child { display:flex; flex-direction:column; align-items:flex-start; }
+.developer-grid>div:last-child>.code-window { align-self:stretch; }
+.developer-grid>div:last-child>.developer-flow { align-self:stretch; margin-top:22px; }
+.developer-grid>div:last-child>.agent-handoff { align-self:stretch; margin-top:auto; }
+.developer-grid .quick-command { margin-top:34px; }
+.developer-links { display:flex; flex-wrap:wrap; gap:14px 28px; margin:26px 0 32px; }
+.developer-section .developer-links .text-link { margin:0; }
+
+/* FAQ: answers open and close with a height and opacity transition. */
+.faq { interpolate-size:allow-keywords; }
+@supports selector(::details-content) {
+  .faq::details-content { height:0; opacity:0; overflow:clip; transition:height 280ms cubic-bezier(.22,.8,.24,1), opacity 280ms cubic-bezier(.22,.8,.24,1), content-visibility 280ms allow-discrete; }
+  .faq[open]::details-content { height:auto; opacity:1; }
+}
+.faq-plus:after { transition:transform 280ms cubic-bezier(.22,.8,.24,1); }
+.faq.is-closing .faq-plus:after { transform:rotate(90deg); }
+@media (prefers-reduced-motion:reduce) {
+  .faq::details-content, .faq-plus:after { transition:none; }
+}
+
+/* FAQ heading, its line and the link stay beside the questions on wide screens and leave with the last one. */
+@media (min-width:901px) {
+  .faq-layout>div:first-child { position:sticky; top:112px; align-self:start; }
+}
