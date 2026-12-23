@@ -328,7 +328,7 @@ Headings: Map your app. Test the paths that matter. · See how someone gets from
 ## Clones: Stateful Stripe, Twilio & Email Mocks | Molar
 URL: https://molar.it/products/clones
 Description: Molar Clones are stateful stand-ins for Stripe, Twilio, email, sign-in and storage. Point your tests at a clone instead of the live vendor, then reset the data.
-Headings: Test the services behind your app. · See what happens after a payment. · Choose exactly what goes wrong. · Put Clones inside your test suite. · Restore the payment. And the receipt. · Find the services your app depends on. · Choose the right service for the test. · Guides · Frequently asked questions · Give your next test the right services.
+Headings: Test the services behind your app. · See what happens after a payment. · Choose exactly what goes wrong. · Point your test suite at Clones. · Restore the payment. And the receipt. · Find the services your app depends on. · Choose the right service for the test. · Guides · Frequently asked questions · Give your next test the right services.
 
 ## Guard: Browser Checks Before Merge & After Release | Molar
 URL: https://molar.it/products/guard

@@ -2,6 +2,7 @@
 document.querySelectorAll('[data-clone-catalog]').forEach(root=>{
   const controls=root.querySelector('.catalog-controls');
   const search=root.querySelector('[data-catalog-search]');
+  if(!controls||!search)return;
   const buttons=[...root.querySelectorAll('[data-catalog-tier]')];
   const entries=[...root.querySelectorAll('[data-catalog-entry]')];
   let tier='all';

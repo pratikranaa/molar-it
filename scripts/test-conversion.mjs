@@ -12,11 +12,11 @@ const pass=name=>{checks.push(name);console.log(`PASS ${name}`)};
 const canonical=resolve(root,'../clones-catalog.json');
 if(existsSync(canonical)){
   const source=JSON.parse(readFileSync(canonical));
-  for(const [tier,key] of [['stateful','deep'],['fixture','fixtures']])assert.deepEqual(cloneCatalog.filter(x=>x.tier===tier).map(x=>x.id).sort(),source[key].sort());
-  pass('catalog matches the authoritative stateful and fixture inventory');
+  assert.deepEqual(cloneCatalog.map(x=>x.id).sort(),source.deep.sort());
+  pass('catalog lists exactly the five stateful services');
 }
 const brands=JSON.parse(readFileSync(resolve(root,'assets/brands/source-manifest.json'))).assets;
-assert.equal(cloneCatalog.length,28);
+assert.equal(cloneCatalog.length,5);
 for(const item of cloneCatalog)assert.ok(existsSync(resolve(root,'assets/brands',brands[item.id].file)),item.id);
 pass('every catalog service has a sourced local mark');
 const browser=await chromium.launch({headless:true});
@@ -48,31 +48,16 @@ try{
   assert.match(await page.locator('.quick-command .copy-status').textContent(),/copy it manually/);
   pass('clipboard denial exposes readable content and manual-copy guidance');
   await page.goto(base+'/');
-  await page.getByRole('link',{name:'Browse all 28 services'}).click();
+  await page.getByRole('link',{name:'See all 5 services'}).click();
   await page.waitForURL('**/products/clones#clone-catalog');
   const visible=()=>page.locator('[data-catalog-entry]:visible').count();
-  assert.equal(await visible(),28);
+  assert.equal(await visible(),5);
   const heading=await page.locator('.catalog-heading').boundingBox();
   const nav=await page.locator('.product-section-nav').boundingBox();
   assert.ok(heading.y>=nav.y+nav.height-1,'anchor heading clears both sticky navigations');
-  await page.getByRole('button',{name:'Stateful 5',exact:true}).focus();
-  await page.keyboard.press('Enter');
-  assert.equal(await visible(),5);
-  await page.getByRole('searchbox').fill('stripe');
-  assert.equal(await visible(),1);
-  await page.getByRole('button',{name:'API clones 23',exact:true}).click();
-  assert.equal(await visible(),0);
-  assert.ok(await page.getByRole('heading',{name:'No matching services.'}).isVisible());
-  await page.getByRole('button',{name:'Clear filters',exact:true}).click();
-  assert.equal(await visible(),28);
-  assert.ok(await page.getByRole('searchbox').evaluate(e=>document.activeElement===e));
-  await page.getByRole('searchbox').fill('  LINKEDIN  ');
-  assert.equal(await visible(),1);
-  assert.match(await page.locator('[data-catalog-entry]:visible').textContent(),/Unipile/);
-  await page.locator('[data-catalog-entry]:visible a').click();
-  await page.waitForURL('https://docs.molar.it/docs/clones/vendors/unipile');
-  assert.ok((await page.locator('h1').first().textContent()).includes('Unipile'));
-  pass('homepage catalog path, keyboard filtering, empty recovery, operation search and service docs work');
+  await page.locator('[data-catalog-entry]:visible a').first().click();
+  await page.waitForURL('https://docs.molar.it/docs/clones/vendors/**');
+  pass('homepage catalog path and service docs links work');
   for(const width of [390,768,1440]){
     await page.setViewportSize({width,height:900});
     await page.goto(base+'/products/clones#clone-catalog',{waitUntil:'networkidle'});
@@ -83,11 +68,11 @@ try{
       assert.ok(await img.evaluate(e=>e.naturalWidth>0));
     }
   }
-  pass('all 28 marks load at mobile, tablet and desktop widths without page overflow');
+  pass('all 5 marks load at mobile, tablet and desktop widths without page overflow');
   const nojs=await browser.newContext({javaScriptEnabled:false});
   const plain=await nojs.newPage();
   await plain.goto(base+'/products/clones');
-  assert.equal(await plain.locator('[data-catalog-entry]:visible').count(),28);
+  assert.equal(await plain.locator('[data-catalog-entry]:visible').count(),5);
   assert.equal(await plain.locator('.catalog-controls').isVisible(),false);
   await nojs.close();
   pass('all services and documentation links remain available without JavaScript');

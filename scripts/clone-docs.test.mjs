@@ -40,3 +40,14 @@ test('existing article links go directly to canonical docs while product links s
   assert.ok(html.includes('href="/products/clones"'));
   assert.equal(html.includes('href="/docs/clones'),false);
 });
+
+test('the 23 retired recorded-response guides still redirect permanently',()=>{
+  const retired='apify calcom clickup discord firecrawl github gitlab google-workspace hubspot jira linear ownerrez pricelabs ramp sentry slack supabase tavily telegram typeform unipile webflow woocommerce'.split(' ');
+  assert.equal(retired.length,23);
+  for(const id of retired){
+    for(const suffix of ['', '/', '.html']){
+      const match=redirects.find(([source])=>source===`/docs/clones/${id}${suffix}`);
+      assert.deepEqual(match,[`/docs/clones/${id}${suffix}`,'https://docs.molar.it/docs/clones/supported-vendors/','301'],`${id}${suffix}`);
+    }
+  }
+});

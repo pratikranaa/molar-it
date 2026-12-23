@@ -134,7 +134,7 @@ export const pages = [
 ],
     faqs: [
       { q: "What are the five core Clones?", a: "The catalog includes Stripe, Twilio, Email, Auth, and S3 service clones for payment, messaging, email, identity, and object-storage paths." },
-      { q: "Can Clones charge a real card or send a real message?", a: "No. Clone traffic stays in isolated test services, and the TypeScript SDK blocks known destructive calls to live vendors." },
+      { q: "Can Clones charge a real card or send a real message?", a: "No. Clone traffic stays in isolated test services." },
       { q: "Which Stripe behavior is covered?", a: "The current Stripe clone covers payment methods, declines, 3DS-required states, PaymentIntents, subscriptions, invoices, checkout sessions, disputes, refunds, and related webhooks." },
       { q: "Can I test time-based behavior?", a: "Yes. The virtual clock supports flows such as trial expiry, delayed delivery, renewals, and expired verification codes where the relevant clone implements that behavior." },
       { q: "How do snapshots help a test?", a: "Take a JSON snapshot before the journey, mutate the service state during the run, then restore it before another attempt so IDs and starting conditions are deterministic." },
