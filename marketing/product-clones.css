@@ -122,4 +122,4 @@
 .pc-clock-example{display:flex;flex-direction:column;align-items:stretch;gap:22px}
 .pc-clock-example>div:last-child{flex:none}
 
-.pc-code-label{margin:22px 0 8px;font-weight:600;font-size:15px}
+.pc-code-gap{margin-top:14px}
