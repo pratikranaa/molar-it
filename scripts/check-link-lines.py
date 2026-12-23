@@ -7,7 +7,7 @@ Usage: check-link-lines.py [base_url]   (default: serves .site-dist locally)"""
 import re,sys,threading,http.server,functools
 from pathlib import Path
 from xml.etree import ElementTree
-from urllib.request import urlopen
+from urllib.request import urlopen,Request
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parent.parent
 STAGE=ROOT/'.site-dist'
@@ -47,7 +47,7 @@ def main():
   base=f'http://127.0.0.1:{srv.server_port}'
   paths=[urlp(u) for u in re.findall(r'<loc>(.*?)</loc>',(STAGE/'sitemap.xml').read_text())]
  else:
-  paths=[urlp(u) for u in re.findall(r'<loc>(.*?)</loc>',urlopen(base+'/sitemap.xml').read().decode())]
+  paths=[urlp(u) for u in re.findall(r'<loc>(.*?)</loc>',urlopen(Request(base+'/sitemap.xml',headers={'User-Agent':'molar-link-check'})).read().decode())]
  found={}
  with sync_playwright() as p:
   b=p.chromium.launch()
