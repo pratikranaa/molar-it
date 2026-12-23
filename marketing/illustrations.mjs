@@ -100,7 +100,7 @@ function dataflow() {
     ['Screenshots and video', 'May remain over 5 days', 'Also HAR files and Playwright traces'],
     ['Run records', 'May remain over 90 days', 'Contact support@molar.it to request deletion'],
     ['Saved logins', 'Encrypted at rest', 'Typed only on your project’s hosts; the API never returns them'],
-    ['Backups', 'Every 6 hours, kept 365 days', 'Encrypted, stored apart from the application'],
+    ['Backups', 'Weekly snapshot', 'Encrypted copy of our database disk'],
     ['Exported tests', 'Stay in your account', 'Plain Playwright you can run without Molar']
   ];
   return fig('dataflow', 'What we keep, and for how long', stage('dataflow', `<ol class="fv-flow-list">${rows.map(([what, who, data], i) => `<li data-motion-item style="--i:${i}"><span class="fv-flow-what">${esc(what)}</span><span class="fv-flow-who"><strong>${esc(who)}</strong></span><span class="fv-flow-data">${esc(data)}</span></li>`).join('')}</ol>`), false, 'During the beta');
