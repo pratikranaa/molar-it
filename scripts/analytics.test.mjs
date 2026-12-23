@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test, before, after } from 'node:test';
-import { chromium } from '../film/node_modules/playwright/index.mjs';
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || '../film/node_modules/playwright/index.mjs');
 
 const siteRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const googleScript = 'https://www.googletagmanager.com/gtag/js?id=G-2YL3J3PX8R';

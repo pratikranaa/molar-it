@@ -2,7 +2,7 @@ import test, { after, before, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { chromium } from "../film/node_modules/playwright/index.mjs";
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || "../film/node_modules/playwright/index.mjs");
 import { onRequest } from "../functions/api/instant-proof/[[path]].js";
 
 const ROOT = new URL("..", import.meta.url);
