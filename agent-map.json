@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generatedFrom": "rendered canonical HTML",
   "site": "https://molar.it",
-  "generatedAt": "2026-12-20T03:09:21.480Z",
+  "generatedAt": "2026-12-23T03:48:13.504Z",
   "pageCount": 88,
   "pages": [
     {
@@ -15,7 +15,7 @@
         "Test what happens when the card is declined.",
         "Your app uses other services. Test it without the real ones.",
         "Find what’s broken before your customers do.",
-        "See a real run, step by step.",
+        "See a real run.",
         "Tested on real websites.",
         "Try it on a public page.",
         "Your coding agent writes the change. Then checks it in a real browser.",
@@ -936,11 +936,13 @@
     {
       "path": "/examples/agent-checkout-run",
       "url": "https://molar.it/examples/agent-checkout-run",
-      "title": "An agent run: checkout on a test store | Molar",
-      "description": "A real run of Molar’s browser agent: sign in, add two items, pay in test mode and confirm the order, with every step’s screenshot and the exported Playwright test.",
+      "title": "An agent run: signing up and paying on a demo store | Molar",
+      "description": "A real run of Molar’s browser agent: sign up with an emailed code, build a cart, apply a discount, pay in test mode and confirm the order, with every step’s screenshot.",
       "headings": [
-        "An agent buys two items and checks the order.",
-        "The test it exported.",
+        "An agent signs up, shops and pays on a demo store.",
+        "How the replay was made",
+        "Run it on your own app.",
+        "Photo credits.",
         "Try it on your own app."
       ]
     },

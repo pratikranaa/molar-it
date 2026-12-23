@@ -16,7 +16,7 @@ Generated from rendered, indexable canonical HTML. 88 pages are included.
 ## Molar QA: AI Agents That Test Your Web App in a Real Browser
 URL: https://molar.it/
 Description: AI agents that test your web app like a customer. Verify signup, payments, email and the services behind every click with Molar.
-Headings: Your users shouldn’t be your QA team. · Test what happens when the card is declined. · Your app uses other services. Test it without the real ones. · Find what’s broken before your customers do. · See a real run, step by step. · Tested on real websites. · Try it on a public page. · Your coding agent writes the change. Then checks it in a real browser. · Guides for payments, sign-in and release checks. · Frequently asked questions · Start with the flow your customers rely on.
+Headings: Your users shouldn’t be your QA team. · Test what happens when the card is declined. · Your app uses other services. Test it without the real ones. · Find what’s broken before your customers do. · See a real run. · Tested on real websites. · Try it on a public page. · Your coding agent writes the change. Then checks it in a real browser. · Guides for payments, sign-in and release checks. · Frequently asked questions · Start with the flow your customers rely on.
 
 ## Ask Molar — Practical Answers About Browser Testing
 URL: https://molar.it/ask
@@ -250,10 +250,10 @@ URL: https://molar.it/dpa
 Description: Molar’s Data Processing Addendum template for customers who process personal data with Molar.
 Headings: Data Processing Addendum · 1. Parties and roles · 2. Details of processing · 3. Customer instructions · 4. Confidentiality · 5. Security · 6. Subprocessors · 7. Data subject requests · 8. Personal data breaches · 9. Deletion or return at the end · 10. Audits and information · 11. International transfers · 12. General
 
-## An agent run: checkout on a test store | Molar
+## An agent run: signing up and paying on a demo store | Molar
 URL: https://molar.it/examples/agent-checkout-run
-Description: A real run of Molar’s browser agent: sign in, add two items, pay in test mode and confirm the order, with every step’s screenshot and the exported Playwright test.
-Headings: An agent buys two items and checks the order. · The test it exported. · Try it on your own app.
+Description: A real run of Molar’s browser agent: sign up with an emailed code, build a cart, apply a discount, pay in test mode and confirm the order, with every step’s screenshot.
+Headings: An agent signs up, shops and pays on a demo store. · How the replay was made · Run it on your own app. · Photo credits. · Try it on your own app.
 
 ## An autonomous browser check | Molar
 URL: https://molar.it/examples/autonomous-browser-check
