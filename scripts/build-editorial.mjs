@@ -5,7 +5,7 @@ import {articles as originalArticles,legal,comparisons} from '../marketing/edito
 import {published} from '../content/published.mjs';
 const articles=[...published,...originalArticles].sort((a,b)=>b.date.localeCompare(a.date));
 import {document} from '../marketing/document.mjs';
-import {esc,icon,cta,visual} from '../marketing/components.mjs';
+import {esc,icon,cta,visual,compareNote} from '../marketing/components.mjs';
 import {articleDocument,guideCard} from '../marketing/article-page.mjs';
 import {askWorkspace} from '../marketing/ask-workspace.mjs';
 
@@ -28,11 +28,15 @@ const toc=(body,legalPage=false)=>{const hs=[...String(body).matchAll(/<h2[^>]*i
 const description=item=>item.path==='/blog/ai-agents-future-software-testing'?'A practical guide to letting coding agents test their own changes in a browser, with deterministic checks where judgment matters.':item.description;
 // Search titles for the comparison pages; the visible heading keeps the short authored title.
 const seoTitles={'/vs/wiremock':'Molar Clones vs WireMock: Stateful Clones vs API Mocks | Molar','/vs/playwright-trace':'Molar Trace vs Playwright Trace Viewer Compared | Molar','/vs/playwright':'Molar vs Playwright: AI Agent Alongside Playwright Tests | Molar','/vs/cypress':'Cypress Alternative: AI Browser Checks vs Cypress Tests | Molar','/vs/checkly':'Checkly Alternative: Release Checks and Monitoring | Molar','/vs/qa-wolf':'QA Wolf Alternative: Self-Serve AI QA vs Managed QA | Molar','/vs/mabl':'mabl Alternative: AI Tests You Keep as Playwright Code | Molar'};
+// Who each comparison is about and the month its text was written (first commit of the page in git). Update the month when the facts are re-checked.
+const comparedWith={'/vs/qa-wolf':['QA Wolf','November 2026'],'/vs/mabl':['mabl','November 2026'],'/vs/simulithic':['Simulithic','November 2026'],'/vs/checkly':['Checkly','September 2026'],'/vs/cypress':['Cypress','September 2026'],'/vs/playwright':['Playwright','September 2026'],'/vs/wiremock':['WireMock','September 2026'],'/vs/playwright-trace':['Playwright Trace Viewer','September 2026']};
 const page=(item,type,legalPage=false)=>{
   let body=prepared(item.body);
   const article=type==='Article';
   if(!article)body=body.replace(/<h1[^>]*>[\s\S]*?<\/h1>/i,'');
   body=body.replace(/\bundefined\b/g,'unset value');
+  const compared=comparedWith[item.path];
+  if(compared)body+=compareNote(compared[0],compared[1]);
   const crumb=legalPage?'Legal':article?'Guides':'Comparisons';
   const next=article?cta('Try a check on a public page.','Enter a public URL, ask Molar to confirm a visible heading or text, and inspect the captured browser result.',{href:'/verify',label:'Check a public page'}):legalPage?'':cta();
   return document({title:seoTitles[item.path]||item.title+' | Molar',description:description(item),path:item.path,type:type,datePublished:article?item.date:undefined,author:article?(item.author?{type:'Organization',name:item.author}:undefined):undefined,section:item.category,breadcrumbs:article?[{name:'Molar',item:'/'},{name:'Guides',item:'/blog'},{name:item.title,item:item.path}]:legalPage?undefined:[{name:'Molar',item:'/'},{name:'Comparisons',item:'/vs'},{name:item.title,item:item.path}],body:'<main id="main"><section class="article-hero reading-hero"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="'+(article?'/blog':'/')+'">'+(article?crumb:'Molar')+'</a>'+(article?'':icon('chevron')+(legalPage?'<span>'+crumb+'</span>':'<a href="/vs">'+crumb+'</a>'))+''+icon('chevron')+'<span>'+esc(item.title)+'</span></nav><h1>'+esc(item.title)+'</h1><p class="article-description">'+inline(description(item))+'</p>'+(article?'<div class="article-meta"><time datetime="'+item.date+'">'+item.date+'</time><span>'+esc(item.readTime)+'</span>'+(item.author?'<span>'+esc(item.author)+'</span>':'')+'</div>':'')+'</div></section><section class="article-layout wrap">'+toc(body,legalPage)+'<article class="article-body">'+body+'</article></section>'+next+'</main>'});

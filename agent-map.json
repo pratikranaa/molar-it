@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generatedFrom": "rendered canonical HTML",
   "site": "https://molar.it",
-  "generatedAt": "2026-12-23T14:17:53.428Z",
+  "generatedAt": "2026-12-23T15:50:42.295Z",
   "pageCount": 88,
   "pages": [
     {
@@ -1406,7 +1406,7 @@
       "headings": [
         "Know when the live site breaks.",
         "On a schedule",
-        "Safe for production",
+        "You decide what repeats",
         "A fix when it breaks",
         "Pick a test and a cadence",
         "When it fails",

@@ -808,6 +808,9 @@
                 null,
                 explanation,
               ),
+              result?.result?.pass === true
+                ? React.createElement("small", null, "A passing check means these steps worked in this run, not that the site has no bugs.")
+                : null,
               result?.result?.trace_id
                 ? React.createElement("code", null, `trace / ${result.result.trace_id}`)
                 : null,

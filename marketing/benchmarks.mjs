@@ -16,7 +16,7 @@ const ext=(href,label)=>`<a class="text-link" href="${href}" rel="noopener">${la
 const OM2W_PUBLISHED=[97.0,93.0,90.53,90.0,89.4,88.2,83.6,78.7,71.0,69.0,66.7,65.0,61.3,61.0,57.3,56.3,55.0,55.0,51.0,45.7,30.7,30.0,30.0,29.0,28.0];
 export const stats=[
  {id:'online-mind2web',name:'Online-Mind2Web',value:'73.7%',sub:'221 of 300 tasks · automatically graded by WebJudge',rank:false,ours:73.7,published:OM2W_PUBLISHED,domain:[20,100],board:'Steel leaderboard, 25 published agents'},
- {id:'webtestbench',name:'WebTestBench',value:'53.7',sub:'Defect F1, 100 apps',ours:53.7,published:[49.2,46.8],domain:[40,60],board:'Best results in the benchmark’s paper'},
+ {id:'webtestbench',name:'WebTestBench',value:'53.7',sub:'Defect F1, 100 apps',ours:53.7,published:[49.2,46.8],domain:[40,60],board:'Two best results in the benchmark’s paper; different harness, not a head-to-head'},
 ];
 const rankOf=s=>s.published.filter(v=>v>s.ours).length+1;
 // A number line of the published scores with ours marked: rank first, the dots show how far ahead or behind.
