@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generatedFrom": "rendered canonical HTML",
   "site": "https://molar.it",
-  "generatedAt": "2026-12-23T03:48:13.504Z",
+  "generatedAt": "2026-12-23T10:54:06.842Z",
   "pageCount": 88,
   "pages": [
     {
@@ -1187,7 +1187,7 @@
         "Test the services behind your app.",
         "See what happens after a payment.",
         "Choose exactly what goes wrong.",
-        "Put Clones inside your test suite.",
+        "Point your test suite at Clones.",
         "Restore the payment. And the receipt.",
         "Find the services your app depends on.",
         "Choose the right service for the test.",
