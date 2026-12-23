@@ -1,0 +1,25 @@
+/* One shared link style, loaded after every other stylesheet.
+   Arrow and stand-alone links: no line, medium weight, the colour each already has; the arrow moves a little on hover.
+   Links inside running text: one accent colour, medium weight. #c34528 is 4.8:1 on the page background and 3.2:1 against the
+   near-black body text #22211f, so it clears both the 4.5:1 and the 3:1 checks wherever the text is that dark.
+   Keyboard focus: a 3px ring that is at least 3:1 against its background. */
+
+/* 1. Arrow and stand-alone links */
+html :is(.text-link,.rrc-open,.pr-comment-link,.scene-result-link,.pc-setup-links a,.pc-table-link,.pc-approaches a,.cg-codegen-comparison a,.pgd-compare-links a,.pgd-job-result a,.foundation-links a,.first-step-next a,.application-map-foot>a,.recording-pair figure>a,.scene-evidence a){text-decoration:none;font-weight:500}
+html :is(.text-link,.rrc-open,.pr-comment-link,.pc-setup-links a,.pc-approaches a,.pgd-compare-links a,.foundation-links a,.first-step-next a)>.icon:last-child{transition:transform .18s ease}
+html :is(.text-link,.rrc-open,.pr-comment-link,.pc-setup-links a,.pc-approaches a,.pgd-compare-links a,.foundation-links a,.first-step-next a):is(:hover,:focus-visible)>.icon:last-child{transform:translateX(3px)}
+
+/* 2. Links inside running text: articles, legal pages, notes, table cells */
+html :is(.article-body,.ask-privacy,#ask-sources,.entry-note,.pricing-limits-note,.service-lab-disclaimer,.small-copy,.demo-failure,.recording-intro,.quick-command p,.pricing-limits td,.bm-table tbody th) a:not([class]),
+html :is(.article-body,.ask-privacy,#ask-sources,.entry-note,.pricing-limits-note,.service-lab-disclaimer,.small-copy,.demo-failure,.recording-intro,.quick-command p,.pricing-limits td,.bm-table tbody th) a.contact-email{color:#c34528;font-weight:500;text-decoration:none}
+html :is(.article-body,.ask-privacy,#ask-sources,.entry-note,.pricing-limits-note,.service-lab-disclaimer,.small-copy,.demo-failure,.recording-intro,.quick-command p,.pricing-limits td,.bm-table tbody th) a:not([class]):hover{color:#9e3b25}
+
+/* 3. Keyboard focus: dark ring on light pages, light ring on dark bands */
+html :is(a,button,summary,[role="button"],[role="tab"],input,textarea,select):focus-visible{outline:3px solid #c34528;outline-offset:4px}
+html :is(.site-header,.site-footer,.developer-section,.hero,.dark-band) :is(a,button,summary,[role="button"],[role="tab"],input,textarea,select):focus-visible{outline-color:#ffb9a1}
+
+/* 4. The text on buttons and other clickable controls is not selectable; running text, code, prices and addresses stay selectable */
+html :is(button,.button,[class*="button-"],[role="button"],[role="tab"],summary,.text-link,.rrc-open,.main-nav a,.header-actions a,.mobile-toggle,input[type="button"],input[type="submit"]){-webkit-user-select:none;user-select:none}
+html :is(button,summary) :is(code,pre,samp){-webkit-user-select:text;user-select:text}
+
+@media (prefers-reduced-motion:reduce){html :is(.text-link,.rrc-open,.pr-comment-link,.pc-setup-links a,.pc-approaches a,.pgd-compare-links a,.foundation-links a,.first-step-next a)>.icon:last-child{transition:none;transform:none}}
