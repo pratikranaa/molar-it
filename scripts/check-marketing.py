@@ -48,4 +48,9 @@ for file,page in pages.items():
    errors.append(f'{file.relative_to(STAGE)}: missing anchor {href}')
 print(f'Checked {len(pages)} rendered pages: headings, IDs, JSON-LD, internal links, anchors and assets.')
 for item in sorted(set(errors)):print(item)
+if not errors:
+ import subprocess
+ try:__import__('playwright')
+ except ImportError:print('Skipped link-line check: python playwright is not installed.')
+ else:errors.append('link lines at rest') if subprocess.run([sys.executable,str(ROOT/'scripts/check-link-lines.py')]).returncode else None
 sys.exit(bool(errors))

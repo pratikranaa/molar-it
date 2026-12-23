@@ -5,9 +5,9 @@
    Keyboard focus: a 3px ring that is at least 3:1 against its background. */
 
 /* 1. Arrow and stand-alone links */
-html :is(.text-link,.rrc-open,.pr-comment-link,.scene-result-link,.pc-setup-links a,.pc-table-link,.pc-approaches a,.cg-codegen-comparison a,.pgd-compare-links a,.pgd-job-result a,.foundation-links a,.first-step-next a,.application-map-foot>a,.recording-pair figure>a,.scene-evidence a){text-decoration:none;font-weight:500}
-html :is(.text-link,.rrc-open,.pr-comment-link,.pc-setup-links a,.pc-approaches a,.pgd-compare-links a,.foundation-links a,.first-step-next a)>.icon:last-child{transition:transform .18s ease}
-html :is(.text-link,.rrc-open,.pr-comment-link,.pc-setup-links a,.pc-approaches a,.pgd-compare-links a,.foundation-links a,.first-step-next a):is(:hover,:focus-visible)>.icon:last-child{transform:translateX(3px)}
+html :is(.text-link,.rrc-open,.pr-comment-link,.scene-result-link,.pc-setup-links a,.pc-table-link,.pc-approaches a,.cg-codegen-comparison a,.pgd-compare-links a,.pgd-job-result a,.foundation-links a,.first-step-next a,.application-map-foot>a,.recording-pair figure>a,.scene-evidence a,.identity-hero-copy .button-outline,.contact-email){text-decoration:none;font-weight:500}
+html :is(.text-link,.rrc-open,.pr-comment-link,.pc-setup-links a,.pc-approaches a,.pgd-compare-links a,.foundation-links a,.first-step-next a,.identity-hero-copy .button-outline,.contact-email)>.icon:last-child{transition:transform .18s ease}
+html :is(.text-link,.rrc-open,.pr-comment-link,.pc-setup-links a,.pc-approaches a,.pgd-compare-links a,.foundation-links a,.first-step-next a,.identity-hero-copy .button-outline,.contact-email):is(:hover,:focus-visible)>.icon:last-child{transform:translateX(3px)}
 
 /* 2. Links inside running text: articles, legal pages, notes, table cells */
 html :is(.article-body,.ask-privacy,#ask-sources,.entry-note,.pricing-limits-note,.service-lab-disclaimer,.small-copy,.demo-failure,.recording-intro,.quick-command p,.pricing-limits td,.bm-table tbody th) a:not([class]),
