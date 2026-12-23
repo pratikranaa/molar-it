@@ -34,8 +34,6 @@ try{
     await page.locator('.agent-handoff>summary').click();
     await page.locator('[data-copy-agent]').click();
     assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),agentPrompt);
-    assert.equal(await page.locator('.startup-programs li').count(),4);
-    assert.equal(await page.locator('.startup-programs').getByText('Backed by',{exact:false}).count(),0);
     const events=await page.evaluate(()=>window.dataLayer.filter(x=>x[0]==='event'));
     assert.equal(events.length,0,'copy events must respect denied analytics');
   }

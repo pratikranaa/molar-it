@@ -11,9 +11,6 @@ document.querySelectorAll('[data-run-video]').forEach(root => {
   const webm = (root.dataset.webm || '').split(',');
   const canWebm = video.canPlayType('video/webm; codecs="vp9"');
   const ext = v => (canWebm && webm.includes(v) ? 'webm' : 'mp4');
-  const card = root.closest('.real-run-card');
-  const passAt = () => Number(root.dataset[phone.matches ? 'passPhone' : 'passDesktop']) || 28;
-  const done = on => card && card.classList.toggle('is-done', on);
   let loaded = false, visible = false, userPaused = false, userStarted = false;
   const variant = () => (phone.matches ? 'phone' : 'desktop');
   const load = () => {
@@ -39,9 +36,8 @@ document.querySelectorAll('[data-run-video]').forEach(root => {
     poster.src = `${endBase}-desktop.jpg`;
     if (posterSource) posterSource.srcset = `${endBase}-phone.jpg`;
   };
-  if (reduced.matches) { showEndStill(); done(true); }
-  video.addEventListener('timeupdate', () => { if (!reduced.matches || userStarted) done(video.currentTime >= passAt()); });
-  reduced.addEventListener('change', () => { if (reduced.matches && !userStarted) { showEndStill(); done(true); video.pause(); } update(); });
+  if (reduced.matches) showEndStill();
+  reduced.addEventListener('change', () => { if (reduced.matches && !userStarted) { showEndStill(); video.pause(); } update(); });
   video.addEventListener('playing', sync);
   video.addEventListener('pause', sync);
   button.addEventListener('click', () => {
