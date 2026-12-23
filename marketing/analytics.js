@@ -308,7 +308,7 @@
 
   function addPreferencesButton() {
     if (state.preferencesButton || !document.body) return;
-    const footerLinks = document.querySelector('.site-footer .footer-bottom > div');
+    const footerLinks = document.querySelector('.site-footer .footer-bottom > .footer-legal');
     if (!footerLinks) return;
     const button = document.createElement('button');
     button.type = 'button';

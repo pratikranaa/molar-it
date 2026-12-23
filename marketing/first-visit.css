@@ -257,3 +257,12 @@ html:has(.cl-slides) { scroll-snap-type: y proximity; scroll-padding-top: calc(7
 @media (prefers-reduced-motion:reduce){.rrc-steps li.is-on::before{animation:none;transform:scaleX(1)}.rrc-caps>span,.rrc-frames img{transition:none}}
 @media (max-width:900px){.real-run-teaser .split-section{grid-template-columns:1fr;gap:36px}}
 @media (max-width:520px){.real-run-card{padding:16px 14px 14px}.rrc-goal{font-size:16px}.rrc-steps{gap:4px;padding:8px}.rrc-steps li{height:18px}.rrc-result{flex-wrap:wrap;gap:6px 12px}.rrc-result>span{margin-left:0}.rrc-open{margin-left:0}}
+
+/* Independence line (payment provider request, 2026-12-23): one bottom row on the footer grid. (c) in column 1, tagline and the line in column 2, legal links on the right. */
+.footer-bottom { display: grid; grid-template-columns: 1.25fr repeat(4, 1fr); gap: 0 35px; align-items: start; }
+.footer-meta { grid-column: 2 / span 2; display: flex; flex-direction: column; gap: 7px; }
+.footer-meta p { margin: 0; max-width: 72ch; color: #b9c8ab; font-size: 13px; line-height: 1.5; }
+.footer-bottom > .footer-legal { grid-column: 4 / -1; justify-self: end; flex-wrap: wrap; justify-content: flex-end; gap: 6px 10px; }
+@media (min-width: 641px) { .footer-bottom > .footer-legal .molar-preferences { min-height: 0; height: auto; } }
+@media (max-width: 900px) { .footer-bottom { grid-template-columns: repeat(4, 1fr); gap: 0 25px; } .footer-meta { grid-column: 2 / -1; } .footer-bottom > .footer-legal { grid-column: 1 / -1; justify-self: start; justify-content: flex-start; margin-top: 18px; } }
+@media (max-width: 640px) { .footer-bottom { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; } .footer-bottom > span:nth-child(2), .footer-bottom > .footer-meta > span { display: block; } .footer-meta { gap: 8px; } .footer-bottom > .footer-legal { margin-top: 10px; } }
