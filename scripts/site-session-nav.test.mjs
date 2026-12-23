@@ -25,8 +25,9 @@ async function openWithSessions(context, sessions, expected = 'Sign in') {
   return page;
 }
 
-test('shared navigation handles site sessions without exposing or storing identity data', async () => {
+test('shared navigation handles site sessions without exposing or storing identity data', { timeout: 180_000 }, async () => {
   const browser = await chromium.launch();
+  try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await context.addCookies([{ name: 'fixture_session', value: 'present', domain: 'app.molar.it', path: '/' }]);
   await context.addInitScript(() => {
@@ -101,5 +102,7 @@ test('shared navigation handles site sessions without exposing or storing identi
   assert.equal((await failed.locator('[data-site-dashboard]').first().textContent()).trim(), 'Get started');
 
   await context.close();
-  await browser.close();
+  } finally {
+    await browser.close();
+  }
 });

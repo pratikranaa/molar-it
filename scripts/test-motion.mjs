@@ -27,7 +27,7 @@ try {
     assert.equal(await activeChapter(), `product-${chapterIds[i]}`);
     const visibility = await page.locator('.process-visual').evaluateAll(elements => elements.map(element => getComputedStyle(element).visibility));
     assert.equal(visibility.filter(value => value === 'visible').length, 1);
-    assert.equal(await page.locator('.process-nav [aria-current="step"]').textContent(), ['Cartographer','Clones','Guard','Trace'][i]);
+    assert.equal(await page.locator('.process-nav [aria-current="step"]').textContent(), ['Explore','Rerun tests','Pull requests','Failures'][i]);
     const box = await page.locator('.is-active .process-visual').boundingBox();
     const header = await page.locator('.site-header').boundingBox();
     assert.ok(box.y >= header.height && box.y + box.height < 1000, JSON.stringify(box));
