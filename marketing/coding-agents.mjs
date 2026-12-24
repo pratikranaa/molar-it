@@ -1,4 +1,4 @@
-import {APP,icon,codeBlock,faq,cta,DOCS} from './components.mjs';
+import {APP,icon,codeBlock,faq,cta,DOCS,guidesStrip} from './components.mjs';
 import {quickCommand,agentHandoff} from './conversion.mjs';
 
 // The /solutions/coding-agents page (2026-11-11; moved from /coding-agents, absorbs the retired /solutions/ai-agents). Everything described here is live:
@@ -67,6 +67,8 @@ const setup=()=>`<section class="section developer-section" id="setup"><div clas
 
 const testAccounts=()=>`<section class="section muted-section coding-agents-accounts" id="test-accounts"><div class="wrap developer-grid"><div><h2>Use test accounts.</h2><p>Runs open pages only on your project’s hosts. The agent doesn’t pause before a payment or a delete in the browser, so give it accounts and data you can afford to change.</p></div><div><ul class="check-bullets"><li>${icon('check')}A saved test account or credential reference for the site</li><li>${icon('check')}Stripe test mode, or the Stripe clone, for payments</li><li>${icon('check')}Supported email and SMS connections for verification codes, not a customer’s inbox</li></ul></div></div></section>`;
 
+export const guides=[['/blog/claude-code-browser-testing','Browser testing in Claude Code','Chrome, Playwright MCP or a verifier: what each needs and when to use which.'],['/blog/let-your-coding-agent-verify-its-own-ui-changes','Let your agent check its UI changes','One command or MCP server that opens your running app and returns pass or fail.'],['/blog/end-to-end-testing-for-an-app-an-ai-wrote','Test an app an AI wrote','Five flows to cover first, each as one sentence plus runnable code.']];
+
 export const faqs=[
  {q:'Can my agent check an app running on localhost?',a:'Yes. The CLI can run the browser on your machine, so it reaches `http://localhost:3000`. Public URLs can run on Molar’s hosted browsers.'},
  {q:'What does my agent get when a check fails?',a:'The failed checks, the answer Molar found on the page, an `error.hint` that says where to look, and a link to the run with the recording. The run page labels the failure Bug, Flaky or Test drift.'},
@@ -75,7 +77,7 @@ export const faqs=[
  {q:'Does the agent need test accounts?',a:'Yes. The agent doesn’t pause before a payment or a delete in the browser, so give it test accounts and Stripe test mode, or the Stripe clone.'},
 ];
 
-export const codingAgentsBody=({actions})=>`<main id="main" class="coding-agents-page"><section class="detail-hero identity-detail"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Molar</a>${icon('chevron')}<span>Coding agents</span></nav><div class="coding-agents-hero"><h1>Your agent writes the change.<br>Molar checks it in a browser.</h1><p>Molar opens the app your coding agent just changed, uses it in a real browser, and sends back a result with proof. The agent fixes what failed and checks again. You get the recording.</p>${actions('Test your site',APP,'Set up your coding agent','#setup')}</div></div></section><section class="section coding-agents-loop" id="loop"><div class="wrap">${agentLoop()}</div></section>${runResults()}${oneCall()}${reviewers()}${setup()}${testAccounts()}${faq(faqs)}${cta('Let your agent test its changes.','Create a free workspace, connect your coding agent and run the first check.')}</main>`;
+export const codingAgentsBody=({actions})=>`<main id="main" class="coding-agents-page"><section class="detail-hero identity-detail"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Molar</a>${icon('chevron')}<span>Coding agents</span></nav><div class="coding-agents-hero"><h1>Your agent writes the change.<br>Molar checks it in a browser.</h1><p>Molar opens the app your coding agent just changed, uses it in a real browser, and sends back a result with proof. The agent fixes what failed and checks again. You get the recording.</p>${actions('Test your site',APP,'Set up your coding agent','#setup')}</div></div></section><section class="section coding-agents-loop" id="loop"><div class="wrap">${agentLoop()}</div></section>${runResults()}${oneCall()}${reviewers()}${setup()}${testAccounts()}${guidesStrip(guides)}${faq(faqs)}${cta('Let your agent test its changes.','Create a free workspace, connect your coding agent and run the first check.')}</main>`;
 
-export const description='Your coding agent changes the app, Molar uses it in a real browser and returns pass or fail with the answer, the checks, a recording and a Playwright test.';
-export const title='Browser Checks for Claude Code, Codex and Cursor | Molar';
+export const description='Claude Code, Codex or Cursor changes your app. Molar opens it in a real browser and returns pass or fail with a recording and a Playwright test, so the agent can fix and check again.';
+export const title='Let Claude Code, Codex and Cursor Test Their Changes | Molar';
