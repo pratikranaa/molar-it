@@ -11,7 +11,7 @@
 - Documentation: https://docs.molar.it
 - Built by Pratik Rana in Bengaluru, India (operating as Molar Labs).
 
-Generated from rendered, indexable canonical HTML. 88 pages are included.
+Generated from rendered, indexable canonical HTML. 91 pages are included.
 
 ## Molar QA: AI Agents That Test Your Web App in a Real Browser
 URL: https://molar.it/
@@ -31,7 +31,7 @@ Headings: How Molar’s agent scores on public benchmarks. · All results. · Be
 ## Molar Guides — Browser QA, Integrations & Agents
 URL: https://molar.it/blog
 Description: Practical engineering guides on browser QA, third-party integrations, release confidence, and agent workflows.
-Headings: Guides for testing real user flows. · How to test Stripe checkout before going live · What are you trying to test? · Your answer · Browser testing in Claude Code: Chrome, Playwright MCP or a verifier · Stripe test cards: success, decline and 3D Secure · End-to-end testing for an app an AI wrote: five flows to cover first · Let Claude Code, Cursor or Codex check its UI changes in a browser · Monitor your sign-up and checkout in production · From a plain-English test to a Playwright spec you own · Playwright codegen vs AI test agents: which to use · Test Stripe checkout without calling Stripe · Why AI-generated end-to-end tests fail on replay, and how to fix them · Test an invoice download beyond the button click · Payment succeeded. Why is the account still locked? · AI Playwright test generation: from a task to a reviewed test · Flaky tests: causes and fixes · Review automated test repairs without weakening assertions · End-to-end testing: practical habits for reliable checks · Run Playwright tests in GitHub Actions · GitHub required status checks: setup and flaky checks · Check that important tasks still work in production · Test SMS verification with captured messages · Test email verification, invitations, and notifications · API mocking vs stateful service clones · Choose which regression tests to run before release · Test the third-party services behind your app · Continuous testing in your CI/CD pipeline · Make test environments easier to trust · AI agents and the future of software testing · How to test Stripe checkout before going live · Plan tests before a change is ready to ship · Playwright vs Cypress: choosing for your app · Startup QA without a dedicated QA team · Manage test data across local runs and CI · Review visual changes without losing functional checks · No guides found · Try a check on a public page.
+Headings: Guides for testing real user flows. · How to test Stripe checkout before going live · What are you trying to test? · Your answer · What to check after every deploy: a four-test smoke check · Test a booking flow: double bookings and time zones · Test a password reset flow: expired and reused links · Browser testing in Claude Code: Chrome, Playwright MCP or a verifier · Stripe test cards: success, decline and 3D Secure · End-to-end testing for an app an AI wrote: five flows to cover first · Let Claude Code, Cursor or Codex check its UI changes in a browser · Monitor your sign-up and checkout in production · From a plain-English test to a Playwright spec you own · Playwright codegen vs AI test agents: which to use · Test Stripe checkout without calling Stripe · Why AI-generated end-to-end tests fail on replay, and how to fix them · Test an invoice download beyond the button click · Payment succeeded. Why is the account still locked? · AI Playwright test generation: from a task to a reviewed test · Flaky tests: causes and fixes · Review automated test repairs without weakening assertions · End-to-end testing: practical habits for reliable checks · Run Playwright tests in GitHub Actions · GitHub required status checks: setup and flaky checks · Check that important tasks still work in production · Test SMS verification with captured messages · Test email verification, invitations, and notifications · API mocking vs stateful service clones · Choose which regression tests to run before release · Test the third-party services behind your app · Continuous testing in your CI/CD pipeline · Make test environments easier to trust · AI agents and the future of software testing · How to test Stripe checkout before going live · Plan tests before a change is ready to ship · Playwright vs Cypress: choosing for your app · Startup QA without a dedicated QA team · Manage test data across local runs and CI · Review visual changes without losing functional checks · No guides found · Try a check on a public page.
 
 ## AI agents and the future of software testing | Molar
 URL: https://molar.it/blog/ai-agents-future-software-testing
@@ -123,6 +123,12 @@ Description: Evaluate browser navigation, CI execution, failure inspection, and 
 - Published: 2026-06-22
 Headings: Playwright vs Cypress: choosing for your app · Compare the test your team has to maintain. · Model tabs and origin changes deliberately. · Compare network control with a real assertion. · Measure CI with isolated data. · Break one assertion and inspect the report. · Keep the framework that solves your concrete constraint. · Make the CI choice from the failure you need to explain. · Inspect a failed checkout · Ask about your test. · Your answer · Keep reading.
 
+## Post-Deploy Smoke Test: Four Checks to Run | Molar
+URL: https://molar.it/blog/post-deploy-smoke-test-four-checks
+Description: Four Playwright checks to run after each deploy: the page loads, navigation works, the health endpoint answers, and no file fails to load. With a real run.
+- Published: 2026-12-24
+Headings: What to check after every deploy: a four-test smoke check · Why four checks and not forty · The four checks · What a bad release looks like · A run against a real site · Where to run it · The demo code · Inspect a failed checkout · Ask about your test. · Your answer · Keep reading.
+
 ## Choose which regression tests to run before release | Molar
 URL: https://molar.it/blog/regression-testing-strategies
 Description: Map changes to affected tasks, keep essential checks, and learn from regressions your tests missed.
@@ -171,11 +177,23 @@ Description: Choose browser checks, test accounts, schedules, and alerts for the
 - Published: 2026-07-25
 Headings: Check that important tasks still work in production · Pings measure liveness, not correctness · What a good synthetic check looks like · Frequency and regions: match cadence to blast radius · Marked synthetic identities, always · Group repeated failures into one actionable alert · Compare failures with recent changes · Inspect a failed checkout · Ask about your test. · Your answer · Keep reading.
 
+## Test Booking Flows: Double Bookings and Time Zones | Molar
+URL: https://molar.it/blog/test-booking-flow-double-bookings-and-time-zones
+Description: Two Playwright tests for a booking form: two visitors racing for the last slot, and a slot shown at the right local time on both sides of a clock change.
+- Published: 2026-12-24
+Headings: Test a booking flow: double bookings and time zones · The two failures to test first · What we ran · Test 1: the time stays right across a clock change · Test 2: two visitors, one slot · What this does not prove · Keep it running · The demo code · Inspect a failed checkout · Ask about your test. · Your answer · Keep reading.
+
 ## Manage test data across local runs and CI | Molar
 URL: https://molar.it/blog/test-data-management-best-practices
 Description: Use separate accounts, predictable starting data, and verified cleanup to prevent tests from interfering.
 - Published: 2026-06-18
 Headings: Manage test data across local runs and CI · Shared state is where flakiness is born · Rule 1: unique-per-run data beats cleanup · Rule 2: deterministic seeds and factories · Rule 3: synthetic identities that announce themselves · Rule 4: PII minimization and masking · Rule 5: cleanup vs snapshot/restore · The six rules, recapped · Explore the service inspector · Ask about your test. · Your answer · Keep reading.
+
+## Test Password Reset: Expired and Reused Links | Molar
+URL: https://molar.it/blog/test-password-reset-flow-expired-and-reused-links
+Description: Four Playwright tests for password reset: the emailed link works once, expires after 15 minutes, and unknown addresses get the same answer as known ones.
+- Published: 2026-12-24
+Headings: Test a password reset flow: expired and reused links · What a reset test should prove · What we ran · Read the email without a real inbox · Test 1: the link works, and the old password stops · Test 2: a link works once · Test 3: a link expires, without waiting 15 minutes · Test 4: unknown addresses learn nothing · What this does not cover · Keep it running · The demo code · Inspect a failed checkout · Ask about your test. · Your answer · Keep reading.
 
 ## Test Stripe checkout without calling Stripe | Molar
 URL: https://molar.it/blog/test-stripe-checkout-without-calling-stripe

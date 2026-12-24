@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "generatedFrom": "rendered canonical HTML",
   "site": "https://molar.it",
-  "generatedAt": "2026-12-24T11:54:38.133Z",
-  "pageCount": 88,
+  "generatedAt": "2026-12-24T12:31:05.429Z",
+  "pageCount": 91,
   "pages": [
     {
       "path": "/",
@@ -61,6 +61,9 @@
         "How to test Stripe checkout before going live",
         "What are you trying to test?",
         "Your answer",
+        "What to check after every deploy: a four-test smoke check",
+        "Test a booking flow: double bookings and time zones",
+        "Test a password reset flow: expired and reused links",
         "Browser testing in Claude Code: Chrome, Playwright MCP or a verifier",
         "Stripe test cards: success, decline and 3D Secure",
         "End-to-end testing for an app an AI wrote: five flows to cover first",
@@ -438,6 +441,29 @@
       "category": "Engineering"
     },
     {
+      "path": "/blog/post-deploy-smoke-test-four-checks",
+      "url": "https://molar.it/blog/post-deploy-smoke-test-four-checks",
+      "title": "Post-Deploy Smoke Test: Four Checks to Run | Molar",
+      "description": "Four Playwright checks to run after each deploy: the page loads, navigation works, the health endpoint answers, and no file fails to load. With a real run.",
+      "headings": [
+        "What to check after every deploy: a four-test smoke check",
+        "Why four checks and not forty",
+        "The four checks",
+        "What a bad release looks like",
+        "A run against a real site",
+        "Where to run it",
+        "The demo code",
+        "Inspect a failed checkout",
+        "Ask about your test.",
+        "Your answer",
+        "Keep reading."
+      ],
+      "type": "BlogPosting",
+      "datePublished": "2026-12-24",
+      "category": "Engineering",
+      "author": "Pratik Rana"
+    },
+    {
       "path": "/blog/regression-testing-strategies",
       "url": "https://molar.it/blog/regression-testing-strategies",
       "title": "Choose which regression tests to run before release | Molar",
@@ -617,6 +643,30 @@
       "category": "Engineering"
     },
     {
+      "path": "/blog/test-booking-flow-double-bookings-and-time-zones",
+      "url": "https://molar.it/blog/test-booking-flow-double-bookings-and-time-zones",
+      "title": "Test Booking Flows: Double Bookings and Time Zones | Molar",
+      "description": "Two Playwright tests for a booking form: two visitors racing for the last slot, and a slot shown at the right local time on both sides of a clock change.",
+      "headings": [
+        "Test a booking flow: double bookings and time zones",
+        "The two failures to test first",
+        "What we ran",
+        "Test 1: the time stays right across a clock change",
+        "Test 2: two visitors, one slot",
+        "What this does not prove",
+        "Keep it running",
+        "The demo code",
+        "Inspect a failed checkout",
+        "Ask about your test.",
+        "Your answer",
+        "Keep reading."
+      ],
+      "type": "BlogPosting",
+      "datePublished": "2026-12-24",
+      "category": "Engineering",
+      "author": "Pratik Rana"
+    },
+    {
       "path": "/blog/test-data-management-best-practices",
       "url": "https://molar.it/blog/test-data-management-best-practices",
       "title": "Manage test data across local runs and CI | Molar",
@@ -638,6 +688,33 @@
       "type": "BlogPosting",
       "datePublished": "2026-06-18",
       "category": "Integrations"
+    },
+    {
+      "path": "/blog/test-password-reset-flow-expired-and-reused-links",
+      "url": "https://molar.it/blog/test-password-reset-flow-expired-and-reused-links",
+      "title": "Test Password Reset: Expired and Reused Links | Molar",
+      "description": "Four Playwright tests for password reset: the emailed link works once, expires after 15 minutes, and unknown addresses get the same answer as known ones.",
+      "headings": [
+        "Test a password reset flow: expired and reused links",
+        "What a reset test should prove",
+        "What we ran",
+        "Read the email without a real inbox",
+        "Test 1: the link works, and the old password stops",
+        "Test 2: a link works once",
+        "Test 3: a link expires, without waiting 15 minutes",
+        "Test 4: unknown addresses learn nothing",
+        "What this does not cover",
+        "Keep it running",
+        "The demo code",
+        "Inspect a failed checkout",
+        "Ask about your test.",
+        "Your answer",
+        "Keep reading."
+      ],
+      "type": "BlogPosting",
+      "datePublished": "2026-12-24",
+      "category": "Engineering",
+      "author": "Pratik Rana"
     },
     {
       "path": "/blog/test-stripe-checkout-without-calling-stripe",
