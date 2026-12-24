@@ -59,16 +59,21 @@ molar verify "Adding two items to the cart makes the cart badge show 2" \
   --url http://localhost:3000 --json
 ```
 
-The command opens the page in a real browser, works toward the claim and judges what the page shows. For a localhost address, a hosted run opens a tunnel to that host and port only while the command runs. A failure looks like this:
+The command opens the page in a real browser, works toward the claim and judges what the page shows. For a localhost address, a hosted run opens a tunnel to that host and port only while the command runs. A failure looks like this. This is example output, shortened: the fields are the ones the CLI prints, and the values are examples.
 
 ```json
 {
   "ok": false,
+  "pass": false,
   "status": "failed",
   "rationale": "The badge shows 1 after the second item was added.",
   "checks": [{ "code": "await expect(page.getByTestId('cart-badge')).toHaveText('2')", "ok": false }],
-  "run_url": "https://app.molar.it/...",
-  "error": { "code": "assertion_failed", "hint": "Fix the app or the claim, then run `molar verify` again." }
+  "run_url": "<link to the run page>",
+  "error": {
+    "code": "assertion_failed",
+    "message": "The claim was not verified.",
+    "hint": "Fix the app or the claim, then run `molar verify` again. Open run_url to see what the browser saw."
+  }
 }
 ```
 

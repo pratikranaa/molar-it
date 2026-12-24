@@ -23,6 +23,8 @@ stripe-mock's own README says it is stateless: data you POST is checked and then
 Stripe signs every webhook. Your handler must verify the `Stripe-Signature` header against the raw request body, so a test has to sign its payload the same way. The Node SDK can do that for you:
 
 ```ts
+// ./app and accessGrantsFor() are your own.
+import { test, expect } from '@playwright/test';
 import Stripe from 'stripe';
 import request from 'supertest';
 import { app } from './app';

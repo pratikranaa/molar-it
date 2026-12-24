@@ -4,6 +4,10 @@
 // order they appear in the guide. Each guide listed in scripts/guide-code-checks.json is then run once per entry: "pass" needs exit
 // code 0, "fail" needs exactly "failed" failing tests. The check installs @playwright/test into a temporary folder and uses the
 // browsers Playwright already has. Run it for any new guide that has runnable code, and add the guide to the JSON file.
+// Every other guide, including those written in marketing/editorial.mjs, gets a type check of each whole test (a block that
+// contains test('...')). Names the reader supplies must be declared in a first comment line such as
+//   // signup() and verifyEmail() are your own helpers, and clone is your email clone client.
+// Names written as name() or as "name is your" in that comment are treated as defined; any other missing name fails the check.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -61,6 +65,52 @@ for (const slug of slugs) {
     const ok = entry.expect === 'pass' ? result.status === 0 && stats.expected > 0 : failed === entry.failed;
     console.log(`${ok ? 'ok  ' : 'FAIL'}  ${label}: expected ${entry.expect === 'pass' ? 'all pass' : `${entry.failed} failing`}, got ${stats.expected} passed, ${failed} failed`);
     if (!ok) bad++;
+  }
+}
+
+// Type check of whole tests in the guides that are not run above.
+if (!only.length) {
+  const { published } = await import('../content/published.mjs');
+  const { articles } = await import('../marketing/editorial.mjs');
+  const decode = t => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  const dir = join(work, 'typecheck');
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+  const tsc = join(work, 'node_modules/.bin/tsc');
+  if (!existsSync(tsc)) {
+    const more = run('npm', ['install', '--no-audit', '--no-fund', 'typescript', '@types/node', 'stripe', 'supertest', '@types/supertest'], { cwd: work });
+    if (more.status !== 0) { console.error(more.stderr); process.exit(2); }
+  }
+  writeFileSync(join(work, 'tsconfig.typecheck.json'), JSON.stringify({ compilerOptions: { target: 'es2022', module: 'esnext', moduleResolution: 'bundler', strict: true, noImplicitAny: false, skipLibCheck: true, noEmit: true, types: ['node'], lib: ['es2022', 'dom'] }, include: ['typecheck/*.ts'] }));
+  const blocks = [];
+  for (const article of [...published, ...articles]) {
+    const slug = article.path.replace('/blog/', '');
+    if (listed.has(slug)) continue;
+    [...String(article.body).matchAll(/<pre><code>([\s\S]*?)<\/code><\/pre>/g)].forEach((m, n) => {
+      const code = decode(m[1]);
+      if (!/\btest\(\s*['"`]/.test(code)) return;
+      const names = new Set();
+      const first = code.split('\n').find(l => l.trim()) ?? '';
+      if (/^\/\/.*\b(is|are) your\b/.test(first)) {
+        for (const x of first.matchAll(/\b([A-Za-z_]\w*)\(\)/g)) names.add(x[1]);
+        for (const x of first.matchAll(/\b([A-Za-z_]\w*) (?:is|are) your\b/g)) names.add(x[1]);
+      }
+      const head = /@playwright\/test/.test(code) ? '' : "import { test, expect } from '@playwright/test';\n";
+      const file = `${slug}__${n + 1}.ts`;
+      writeFileSync(join(dir, file), head + code + '\n' + [...names].map(x => `declare const ${x}: any;`).join('\n') + '\n');
+      blocks.push({ file, slug, offset: head.split('\n').length - 1 });
+    });
+  }
+  const result = run(tsc, ['-p', join(work, 'tsconfig.typecheck.json')], { cwd: work, maxBuffer: 1 << 26 });
+  const errors = new Map();
+  for (const line of result.stdout.split('\n')) {
+    const m = line.match(/^typecheck\/(.+?)\((\d+),\d+\): error (TS\d+): (.*)$/);
+    if (m && !(m[3] === 'TS2307' && /'\.\.?\//.test(m[4]))) errors.set(m[1], [...(errors.get(m[1]) ?? []), `line ${m[2]} ${m[3]} ${m[4]}`]);
+  }
+  for (const b of blocks) {
+    const e = errors.get(b.file) ?? [];
+    console.log(`${e.length ? 'FAIL' : 'ok  '}  type check ${b.file}${e.length ? `\n        ${e.slice(0, 4).join('\n        ')}\n        Declare reader-supplied helpers in a first comment line, or fix the code.` : ''}`);
+    if (e.length) bad++;
   }
 }
 process.exit(bad ? 1 : 0);
