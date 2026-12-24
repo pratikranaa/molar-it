@@ -10,7 +10,7 @@
       <title>Browser testing in Claude Code: Chrome, Playwright MCP or a verifier</title>
       <link>https://molar.it/blog/claude-code-browser-testing</link>
       <guid isPermaLink="true">https://molar.it/blog/claude-code-browser-testing</guid>
-      <description>Four ways to let Claude Code open your app in a browser, what each one needs, and which to use for looking at a page, writing Playwright tests or checking a change.</description>
+      <description>Four ways to let Claude Code open your app in a browser, what each needs, and which to use for viewing a page, writing Playwright tests or verifying a change.</description>
       <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
       <category>Agents</category>
       <dc:creator>Pratik Rana</dc:creator>
@@ -21,7 +21,7 @@
       <title>End-to-end testing for an app an AI wrote: five flows to cover first</title>
       <link>https://molar.it/blog/end-to-end-testing-for-an-app-an-ai-wrote</link>
       <guid isPermaLink="true">https://molar.it/blog/end-to-end-testing-for-an-app-an-ai-wrote</guid>
-      <description>Which five browser checks to write first for an app built with Claude Code, Cursor or Lovable, each as one sentence plus runnable code, including a two-account data isolation test.</description>
+      <description>Which five flows to test first in an app built with Claude Code, Cursor or Lovable, each as one sentence plus code, including a two-account isolation test.</description>
       <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
       <category>Agents</category>
       <dc:creator>Pratik Rana</dc:creator>
@@ -61,7 +61,7 @@ test(&#39;a second user cannot open the first user\&#39;s project&#39;, async ({
       <title>Let Claude Code, Cursor or Codex check its UI changes in a browser</title>
       <link>https://molar.it/blog/let-your-coding-agent-verify-its-own-ui-changes</link>
       <guid isPermaLink="true">https://molar.it/blog/let-your-coding-agent-verify-its-own-ui-changes</guid>
-      <description>Give Claude Code, Cursor or Codex one command or MCP server that opens your running app in a browser and returns pass or fail, so it checks a change before it says it is done.</description>
+      <description>Give Claude Code or Cursor one command or MCP server that opens your running app and returns pass or fail, so it verifies a change before saying it is done.</description>
       <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
       <category>Agents</category>
       <dc:creator>Pratik Rana</dc:creator>
@@ -88,7 +88,7 @@ codex mcp add molar --url &#39;https://api.molar.it/mcp&#39;</code></pre><p clas
       <title>Monitor your sign-up and checkout in production</title>
       <link>https://molar.it/blog/monitor-signup-and-checkout-in-production</link>
       <guid isPermaLink="true">https://molar.it/blog/monitor-signup-and-checkout-in-production</guid>
-      <description>Run a browser test against your live site on a schedule, without creating junk data or charging a card. A GitHub Actions version, a Molar Guard version, and the alert rule that avoids false alarms.</description>
+      <description>Run a browser test against your live site on a schedule, without junk data or card charges. Covers a GitHub Actions version, a Molar version and an alert rule.</description>
       <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
       <category>Engineering</category>
       <dc:creator>Pratik Rana</dc:creator>
@@ -127,7 +127,7 @@ molar guard promote &lt;run-id&gt; --target-url https://app.example.com --cron &
       <title>From a plain-English test to a Playwright spec you own</title>
       <link>https://molar.it/blog/plain-english-test-to-playwright-spec</link>
       <guid isPermaLink="true">https://molar.it/blog/plain-english-test-to-playwright-spec</guid>
-      <description>Describe a flow in one sentence, let a browser agent run it, export the Playwright spec, and review it like any other test in your repo. Runnable steps and a review checklist.</description>
+      <description>Describe a flow in one sentence, let a browser agent run it, export the Playwright spec and review it like any test in your repo, with a review checklist.</description>
       <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
       <category>Engineering</category>
       <dc:creator>Pratik Rana</dc:creator>
@@ -142,7 +142,7 @@ BASE_URL=https://staging.example.com npx playwright test</code></pre><p class="c
       <title>Playwright codegen vs AI test agents: which to use</title>
       <link>https://molar.it/blog/playwright-codegen-vs-ai-test-agents</link>
       <guid isPermaLink="true">https://molar.it/blog/playwright-codegen-vs-ai-test-agents</guid>
-      <description>How Playwright codegen, Playwright&apos;s planner, generator and healer agents, and a hosted browser agent such as Molar differ in who explores the app, where tests run and who maintains them.</description>
+      <description>How Playwright codegen, Playwright&apos;s planner, generator and healer agents, and a hosted browser agent differ in who explores and who maintains the tests.</description>
       <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
       <category>Engineering</category>
       <dc:creator>Pratik Rana</dc:creator>
@@ -178,7 +178,7 @@ try {
       <title>Test Stripe checkout without calling Stripe</title>
       <link>https://molar.it/blog/test-stripe-checkout-without-calling-stripe</link>
       <guid isPermaLink="true">https://molar.it/blog/test-stripe-checkout-without-calling-stripe</guid>
-      <description>Four ways to test Stripe code without a live charge, what each one proves, and runnable tests for signed webhooks, duplicate events and a payment that confirms late.</description>
+      <description>Four ways to test Stripe code without a live charge, what each proves, and runnable tests for signed webhooks, duplicate events and a late-confirming payment.</description>
       <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
       <category>Integrations</category>
       <dc:creator>Pratik Rana</dc:creator>
@@ -220,7 +220,7 @@ stripe trigger payment_intent.succeeded</code></pre><p class="copy-status sr-onl
       <title>Why AI-generated end-to-end tests fail on replay, and how to fix them</title>
       <link>https://molar.it/blog/why-ai-generated-e2e-tests-fail-on-replay</link>
       <guid isPermaLink="true">https://molar.it/blog/why-ai-generated-e2e-tests-fail-on-replay</guid>
-      <description>A browser agent passes a flow while it watches the page, then the exported test fails. The causes we found in exported Playwright tests, with the waits and checks that fix each one.</description>
+      <description>A browser agent passes a flow, then the exported test fails. The causes we found in exported Playwright tests, with the waits and assertions that fix each.</description>
       <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
       <category>Engineering</category>
       <dc:creator>Pratik Rana</dc:creator>

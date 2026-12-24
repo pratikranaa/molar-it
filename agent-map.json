@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "generatedFrom": "rendered canonical HTML",
   "site": "https://molar.it",
-  "generatedAt": "2026-12-23T15:50:42.295Z",
+  "generatedAt": "2026-12-24T11:54:38.133Z",
   "pageCount": 88,
   "pages": [
     {
       "path": "/",
       "url": "https://molar.it/",
       "title": "Molar QA: AI Agents That Test Your Web App in a Real Browser",
-      "description": "AI agents that test your web app like a customer. Verify signup, payments, email and the services behind every click with Molar.",
+      "description": "Describe a flow in plain English and Molar tests it in a real browser, with screenshots and a recording. Keep it as a Playwright test. Free during the beta.",
       "headings": [
         "Your users shouldn’t be your QA team.",
         "Test what happens when the card is declined.",
@@ -122,7 +122,7 @@
     {
       "path": "/blog/ai-playwright-test-generation",
       "url": "https://molar.it/blog/ai-playwright-test-generation",
-      "title": "AI Playwright test generation: from a task to a reviewed test | Molar",
+      "title": "AI Playwright Test Generation: Task to Reviewed Test | Molar",
       "description": "How to review generated browser tests: locators, assertions, clean starting state, and repeatability in CI.",
       "headings": [
         "AI Playwright test generation: from a task to a reviewed test",
@@ -167,8 +167,8 @@
     {
       "path": "/blog/claude-code-browser-testing",
       "url": "https://molar.it/blog/claude-code-browser-testing",
-      "title": "Browser testing in Claude Code: Chrome, Playwright MCP or a verifier | Molar",
-      "description": "Four ways to let Claude Code open your app in a browser, what each one needs, and which to use for looking at a page, writing Playwright tests or checking a change.",
+      "title": "Claude Code Browser Testing: Four Ways Compared | Molar",
+      "description": "Four ways to let Claude Code open your app in a browser, what each needs, and which to use for viewing a page, writing Playwright tests or verifying a change.",
       "headings": [
         "Browser testing in Claude Code: Chrome, Playwright MCP or a verifier",
         "Which browser option should you use?",
@@ -214,7 +214,7 @@
     {
       "path": "/blog/e2e-testing-best-practices",
       "url": "https://molar.it/blog/e2e-testing-best-practices",
-      "title": "End-to-end testing: practical habits for reliable checks | Molar",
+      "title": "End-to-End Testing Habits for Reliable Tests | Molar",
       "description": "Choose important app tasks, stable locators, isolated test data, and useful failure recordings.",
       "headings": [
         "End-to-end testing: practical habits for reliable checks",
@@ -236,7 +236,7 @@
     {
       "path": "/blog/email-workflow-testing-otp",
       "url": "https://molar.it/blog/email-workflow-testing-otp",
-      "title": "Test email verification, invitations, and notifications | Molar",
+      "title": "Test Email Verification, Invitations & Notifications | Molar",
       "description": "Check captured messages, recipients, links, codes, and expiry using a configured test inbox.",
       "headings": [
         "Test email verification, invitations, and notifications",
@@ -257,8 +257,8 @@
     {
       "path": "/blog/end-to-end-testing-for-an-app-an-ai-wrote",
       "url": "https://molar.it/blog/end-to-end-testing-for-an-app-an-ai-wrote",
-      "title": "End-to-end testing for an app an AI wrote: five flows to cover first | Molar",
-      "description": "Which five browser checks to write first for an app built with Claude Code, Cursor or Lovable, each as one sentence plus runnable code, including a two-account data isolation test.",
+      "title": "Test an AI-Written App: Five Flows to Cover First | Molar",
+      "description": "Which five flows to test first in an app built with Claude Code, Cursor or Lovable, each as one sentence plus code, including a two-account isolation test.",
       "headings": [
         "End-to-end testing for an app an AI wrote: five flows to cover first",
         "Why generated apps need this first",
@@ -324,8 +324,8 @@
     {
       "path": "/blog/let-your-coding-agent-verify-its-own-ui-changes",
       "url": "https://molar.it/blog/let-your-coding-agent-verify-its-own-ui-changes",
-      "title": "Let Claude Code, Cursor or Codex check its UI changes in a browser | Molar",
-      "description": "Give Claude Code, Cursor or Codex one command or MCP server that opens your running app in a browser and returns pass or fail, so it checks a change before it says it is done.",
+      "title": "Let Claude Code or Cursor Check Its Own UI Changes | Molar",
+      "description": "Give Claude Code or Cursor one command or MCP server that opens your running app and returns pass or fail, so it verifies a change before saying it is done.",
       "headings": [
         "Let Claude Code, Cursor or Codex check its UI changes in a browser",
         "Why the diff is not evidence",
@@ -350,7 +350,7 @@
       "path": "/blog/monitor-signup-and-checkout-in-production",
       "url": "https://molar.it/blog/monitor-signup-and-checkout-in-production",
       "title": "Monitor your sign-up and checkout in production | Molar",
-      "description": "Run a browser test against your live site on a schedule, without creating junk data or charging a card. A GitHub Actions version, a Molar Guard version, and the alert rule that avoids false alarms.",
+      "description": "Run a browser test against your live site on a schedule, without junk data or card charges. Covers a GitHub Actions version, a Molar version and an alert rule.",
       "headings": [
         "Monitor your sign-up and checkout in production",
         "Decide what to monitor",
@@ -372,8 +372,8 @@
     {
       "path": "/blog/plain-english-test-to-playwright-spec",
       "url": "https://molar.it/blog/plain-english-test-to-playwright-spec",
-      "title": "From a plain-English test to a Playwright spec you own | Molar",
-      "description": "Describe a flow in one sentence, let a browser agent run it, export the Playwright spec, and review it like any other test in your repo. Runnable steps and a review checklist.",
+      "title": "Plain-English Test to Playwright Spec You Own | Molar",
+      "description": "Describe a flow in one sentence, let a browser agent run it, export the Playwright spec and review it like any test in your repo, with a review checklist.",
       "headings": [
         "From a plain-English test to a Playwright spec you own",
         "Step 1: write the instruction",
@@ -396,7 +396,7 @@
       "path": "/blog/playwright-codegen-vs-ai-test-agents",
       "url": "https://molar.it/blog/playwright-codegen-vs-ai-test-agents",
       "title": "Playwright codegen vs AI test agents: which to use | Molar",
-      "description": "How Playwright codegen, Playwright's planner, generator and healer agents, and a hosted browser agent such as Molar differ in who explores the app, where tests run and who maintains them.",
+      "description": "How Playwright codegen, Playwright's planner, generator and healer agents, and a hosted browser agent differ in who explores and who maintains the tests.",
       "headings": [
         "Playwright codegen vs AI test agents: which to use",
         "The three approaches",
@@ -462,7 +462,7 @@
     {
       "path": "/blog/required-status-checks-merge-gate",
       "url": "https://molar.it/blog/required-status-checks-merge-gate",
-      "title": "GitHub required status checks: setup and flaky checks | Molar",
+      "title": "GitHub Required Status Checks: Setup and Flakiness | Molar",
       "description": "Choose the GitHub checks that must pass, configure the requirement, and define how to handle an unreliable check.",
       "headings": [
         "GitHub required status checks: setup and flaky checks",
@@ -485,7 +485,7 @@
     {
       "path": "/blog/self-healing-test-automation",
       "url": "https://molar.it/blog/self-healing-test-automation",
-      "title": "Review automated test repairs without weakening assertions | Molar",
+      "title": "Review Self-Healing Test Repairs Safely | Molar",
       "description": "How to evaluate a proposed locator change, preserve the intended behavior, and rerun the original assertion.",
       "headings": [
         "Review automated test repairs without weakening assertions",
@@ -643,7 +643,7 @@
       "path": "/blog/test-stripe-checkout-without-calling-stripe",
       "url": "https://molar.it/blog/test-stripe-checkout-without-calling-stripe",
       "title": "Test Stripe checkout without calling Stripe | Molar",
-      "description": "Four ways to test Stripe code without a live charge, what each one proves, and runnable tests for signed webhooks, duplicate events and a payment that confirms late.",
+      "description": "Four ways to test Stripe code without a live charge, what each proves, and runnable tests for signed webhooks, duplicate events and a late-confirming payment.",
       "headings": [
         "Test Stripe checkout without calling Stripe",
         "What each option proves",
@@ -778,7 +778,7 @@
     {
       "path": "/blog/visual-regression-testing-guide",
       "url": "https://molar.it/blog/visual-regression-testing-guide",
-      "title": "Review visual changes without losing functional checks | Molar",
+      "title": "Visual Regression Testing: Review Changes Safely | Molar",
       "description": "Set useful screenshot scopes and baselines, control rendering variation, and review the behavior behind the page.",
       "headings": [
         "Review visual changes without losing functional checks",
@@ -800,8 +800,8 @@
     {
       "path": "/blog/why-ai-generated-e2e-tests-fail-on-replay",
       "url": "https://molar.it/blog/why-ai-generated-e2e-tests-fail-on-replay",
-      "title": "Why AI-generated end-to-end tests fail on replay, and how to fix them | Molar",
-      "description": "A browser agent passes a flow while it watches the page, then the exported test fails. The causes we found in exported Playwright tests, with the waits and checks that fix each one.",
+      "title": "Why AI E2E Tests Fail on Replay, and How to Fix Them | Molar",
+      "description": "A browser agent passes a flow, then the exported test fails. The causes we found in exported Playwright tests, with the waits and assertions that fix each.",
       "headings": [
         "Why AI-generated end-to-end tests fail on replay, and how to fix them",
         "The agent sees; the script does not",
@@ -937,7 +937,7 @@
       "path": "/examples/agent-checkout-run",
       "url": "https://molar.it/examples/agent-checkout-run",
       "title": "An agent run: signing up and paying on a demo store | Molar",
-      "description": "A real run of Molar’s browser agent: sign up with an emailed code, build a cart, apply a discount, pay in test mode and confirm the order, with every step’s screenshot.",
+      "description": "A real run of Molar’s browser agent: sign up with an emailed code, fill a cart, apply a discount and pay in test mode, with a screenshot of each step.",
       "headings": [
         "An agent signs up, shops and pays on a demo store.",
         "How the replay was made",
@@ -1233,7 +1233,7 @@
       "path": "/products/trace",
       "url": "https://molar.it/products/trace",
       "title": "Trace: Debug Failed Browser Tests Step by Step | Molar",
-      "description": "Molar Trace puts the browser action, page, request and service details of one run in sequence, so you can find the last good step and the cause of a failed test.",
+      "description": "Molar Trace shows the browser action, page, request and service details of one run in order, so you can find the last good step and the cause of a failed test.",
       "headings": [
         "Find the step where your app stopped working.",
         "The payment worked. Why is the account still locked?",
@@ -1352,8 +1352,8 @@
     {
       "path": "/solutions/coding-agents",
       "url": "https://molar.it/solutions/coding-agents",
-      "title": "Browser Checks for Claude Code, Codex and Cursor | Molar",
-      "description": "Your coding agent changes the app, Molar uses it in a real browser and returns pass or fail with the answer, the checks, a recording and a Playwright test.",
+      "title": "Let Claude Code, Codex and Cursor Test Their Changes | Molar",
+      "description": "Your coding agent changes the app. Molar opens it in a real browser and returns pass or fail with a recording, so the agent can fix it and check again.",
       "headings": [
         "Your agent writes the change. Molar checks it in a browser.",
         "What you get back from every run.",
@@ -1361,6 +1361,7 @@
         "Reviewers see the result in the pull request.",
         "Connect your coding agent.",
         "Use test accounts.",
+        "Guides",
         "Frequently asked questions",
         "Let your agent test its changes."
       ]
@@ -1401,8 +1402,8 @@
     {
       "path": "/solutions/scheduled-checks",
       "url": "https://molar.it/solutions/scheduled-checks",
-      "title": "Synthetic Monitoring with Your End-to-End Tests | Molar",
-      "description": "Run a saved test against your live site every 15 minutes, 30 minutes or hour, and get the failed run when something breaks.",
+      "title": "Real-Browser Website Monitoring: Signup & Checkout | Molar",
+      "description": "Run a saved test against your live site on a schedule. When it fails you get the run with each step, its screenshot and the network requests behind it.",
       "headings": [
         "Know when the live site breaks.",
         "On a schedule",
@@ -1410,6 +1411,7 @@
         "A fix when it breaks",
         "Pick a test and a cadence",
         "When it fails",
+        "Guides",
         "Frequently asked questions",
         "Schedule your first check."
       ]
@@ -1451,7 +1453,7 @@
       "path": "/solutions/web-app-testing",
       "url": "https://molar.it/solutions/web-app-testing",
       "title": "AI Web App Testing in a Real Browser | Molar",
-      "description": "Give Molar an expected result for your web app. Its browser agent follows the steps in a real browser and checks the callback, redirect, code or receipt behind it.",
+      "description": "Give Molar the result you expect. Its browser agent follows the steps in a real browser and checks the callback, redirect, code or receipt behind it.",
       "headings": [
         "Test the path your users actually take.",
         "Start with a URL and result",
@@ -1484,7 +1486,7 @@
       "path": "/solutions/workflow-automation",
       "url": "https://molar.it/solutions/workflow-automation",
       "title": "Browser Workflow Automation for Forms & Downloads | Molar",
-      "description": "Describe a repeat browser task such as finding an invoice, downloading a report or filling an approved form, and use the returned file or fields in your next tool.",
+      "description": "Describe a repeat browser task, such as downloading a report or filling an approved form, and use the returned file or fields in your next tool.",
       "headings": [
         "Automate the browser work you repeat.",
         "Describe the job",
@@ -1548,13 +1550,10 @@
     {
       "path": "/verify",
       "url": "https://molar.it/verify",
-      "title": "Try a Public Browser Check | Molar",
-      "description": "Give Molar a public URL and describe what should appear. See the check result and captured screenshot without an account.",
+      "title": "Check a Public Page in a Real Browser, No Account | Molar",
+      "description": "Give Molar a public URL and describe what should appear. It opens the page in a real browser and returns the result and a screenshot. No account needed.",
       "headings": [
-        "Platform",
-        "Products",
-        "Solutions",
-        "Resources"
+        "See Molar check a public page."
       ]
     },
     {
@@ -1592,7 +1591,7 @@
     {
       "path": "/vs/cypress",
       "url": "https://molar.it/vs/cypress",
-      "title": "Cypress Alternative: AI Browser Checks vs Cypress Tests | Molar",
+      "title": "Cypress Alternative: AI Browser Tests vs Cypress | Molar",
       "description": "Compare Molar browser tasks and service clones with the Cypress testing workflow, without replacing tests your team already relies on.",
       "headings": [
         "Molar vs Cypress",
@@ -1607,7 +1606,7 @@
     {
       "path": "/vs/mabl",
       "url": "https://molar.it/vs/mabl",
-      "title": "mabl Alternative: AI Tests You Keep as Playwright Code | Molar",
+      "title": "mabl Alternative: AI Tests Kept as Playwright Code | Molar",
       "description": "Compare mabl’s AI test automation platform with Molar’s plain-Playwright browser checks, Guard release checks and stateful Clones.",
       "headings": [
         "Molar vs mabl",
@@ -1621,8 +1620,8 @@
     {
       "path": "/vs/playwright",
       "url": "https://molar.it/vs/playwright",
-      "title": "Molar vs Playwright: AI Agent Alongside Playwright Tests | Molar",
-      "description": "How Molar browser agents fit alongside Playwright tests, and what to check before adding generated tests to your release process.",
+      "title": "Playwright Alternative? Keep It and Add an AI Agent | Molar",
+      "description": "Keep your Playwright tests and add an AI agent that runs plain-English tests in a real browser. What each does well, and when to use which.",
       "headings": [
         "Molar vs Playwright",
         "Keep explicit tests. Add agents where they help.",
@@ -1679,7 +1678,7 @@
     {
       "path": "/vs/wiremock",
       "url": "https://molar.it/vs/wiremock",
-      "title": "Molar Clones vs WireMock: Stateful Clones vs API Mocks | Molar",
+      "title": "Molar Clones vs WireMock: Stateful Clones vs Mocks | Molar",
       "description": "Compare configurable API mocks with Molar’s supported service clones: setup, state, failure cases, and the limits to check before choosing.",
       "headings": [
         "Molar Clones vs WireMock",
