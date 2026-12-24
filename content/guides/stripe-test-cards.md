@@ -85,7 +85,7 @@ try {
   await stripe.paymentIntents.create({
     amount: 2000,
     currency: 'usd',
-    payment_method_types: ['card'],
+    allowed_payment_method_types: ['card'],
     payment_method: 'pm_card_visa_chargeDeclinedInsufficientFunds',
     confirm: true,
   });
