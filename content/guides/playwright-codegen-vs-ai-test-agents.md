@@ -1,7 +1,7 @@
 ---
 title: Playwright codegen vs AI test agents: which to use
 slug: playwright-codegen-vs-ai-test-agents
-description: How Playwright codegen, Playwright's planner, generator and healer agents, and a hosted browser agent such as Molar differ in who explores the app, where tests run and who maintains them.
+description: How Playwright codegen, Playwright's planner, generator and healer agents, and a hosted browser agent differ in who explores and who maintains the tests.
 date: 2026-12-11
 category: Engineering
 answer: Playwright codegen records the clicks you make into a script. Playwright's Test Agents (planner, generator, healer) use a model in your editor to draft and repair tests, and a hosted browser agent such as Molar runs the flow itself and exports a spec after replaying it. All three end in a Playwright file; they differ in who explores the app, where the test runs and who maintains it.

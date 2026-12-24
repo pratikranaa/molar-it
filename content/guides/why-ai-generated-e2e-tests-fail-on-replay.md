@@ -1,7 +1,7 @@
 ---
 title: Why AI-generated end-to-end tests fail on replay, and how to fix them
 slug: why-ai-generated-e2e-tests-fail-on-replay
-description: A browser agent passes a flow while it watches the page, then the exported test fails. The causes we found in exported Playwright tests, with the waits and checks that fix each one.
+description: A browser agent passes a flow, then the exported test fails. The causes we found in exported Playwright tests, with the waits and assertions that fix each.
 date: 2026-12-11
 category: Engineering
 answer: An AI agent passes a flow because it looks at the page after every step, while an exported test acts on a timer of its own. Replays fail where the agent waited for something the script does not, such as a page that renders after the URL changes or a save that finishes after the next click, and the fix is to wait for the signal that proves the new state.

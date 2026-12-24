@@ -1,7 +1,7 @@
 ---
 title: Browser testing in Claude Code: Chrome, Playwright MCP or a verifier
 slug: claude-code-browser-testing
-description: Four ways to let Claude Code open your app in a browser, what each one needs, and which to use for looking at a page, writing Playwright tests or checking a change.
+description: Four ways to let Claude Code open your app in a browser, what each needs, and which to use for viewing a page, writing Playwright tests or verifying a change.
 date: 2026-12-14
 category: Agents
 cta_title: Let Claude Code check its own changes.

@@ -1,7 +1,7 @@
 ---
 title: Let Claude Code, Cursor or Codex check its UI changes in a browser
 slug: let-your-coding-agent-verify-its-own-ui-changes
-description: Give Claude Code, Cursor or Codex one command or MCP server that opens your running app in a browser and returns pass or fail, so it checks a change before it says it is done.
+description: Give Claude Code or Cursor one command or MCP server that opens your running app and returns pass or fail, so it verifies a change before saying it is done.
 date: 2026-12-11
 category: Agents
 cta_title: Give your coding agent a browser.

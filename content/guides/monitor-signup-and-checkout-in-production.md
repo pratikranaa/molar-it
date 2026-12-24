@@ -1,7 +1,7 @@
 ---
 title: Monitor your sign-up and checkout in production
 slug: monitor-signup-and-checkout-in-production
-description: Run a browser test against your live site on a schedule, without creating junk data or charging a card. A GitHub Actions version, a Molar Guard version, and the alert rule that avoids false alarms.
+description: Run a browser test against your live site on a schedule, without junk data or card charges. Covers a GitHub Actions version, a Molar version and an alert rule.
 date: 2026-12-11
 category: Engineering
 answer: Run the same browser test against production on a schedule, with a dedicated test account, and alert after two failures in a row. Walk the real path up to the payment step in production, and prove payment and webhooks separately in test mode, so a monitor never charges a card.

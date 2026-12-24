@@ -1,7 +1,7 @@
 ---
 title: From a plain-English test to a Playwright spec you own
 slug: plain-english-test-to-playwright-spec
-description: Describe a flow in one sentence, let a browser agent run it, export the Playwright spec, and review it like any other test in your repo. Runnable steps and a review checklist.
+description: Describe a flow in one sentence, let a browser agent run it, export the Playwright spec and review it like any test in your repo, with a review checklist.
 date: 2026-12-11
 category: Engineering
 answer: Write the flow as one plain-English sentence, let a browser agent run it, and keep the Playwright spec it exports. The spec is an ordinary `.spec.ts` file that runs in your own CI without Molar, and Molar replays it in a clean browser before you get it.

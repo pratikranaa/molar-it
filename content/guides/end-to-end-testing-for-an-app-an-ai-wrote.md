@@ -1,7 +1,7 @@
 ---
 title: End-to-end testing for an app an AI wrote: five flows to cover first
 slug: end-to-end-testing-for-an-app-an-ai-wrote
-description: Which five browser checks to write first for an app built with Claude Code, Cursor or Lovable, each as one sentence plus runnable code, including a two-account data isolation test.
+description: Which five flows to test first in an app built with Claude Code, Cursor or Lovable, each as one sentence plus code, including a two-account isolation test.
 date: 2026-12-11
 category: Agents
 answer: Start with five browser checks: sign-up, log-in, the one action your app exists for, payment, and a second account that must not see the first account's data. Write each as one sentence a browser can verify, run them against a deployed build after every meaningful change, and assert the record behind the screen as well as the page.

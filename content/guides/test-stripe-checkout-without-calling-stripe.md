@@ -1,7 +1,7 @@
 ---
 title: Test Stripe checkout without calling Stripe
 slug: test-stripe-checkout-without-calling-stripe
-description: Four ways to test Stripe code without a live charge, what each one proves, and runnable tests for signed webhooks, duplicate events and a payment that confirms late.
+description: Four ways to test Stripe code without a live charge, what each proves, and runnable tests for signed webhooks, duplicate events and a late-confirming payment.
 date: 2026-12-11
 category: Integrations
 answer: You can test Stripe code four ways without a live charge: signed payloads you generate yourself, Stripe CLI triggers, the stateless stripe-mock server, and a stateful clone that remembers what was created and sends webhooks. Pick by what you need to prove; handler logic needs signed payloads, and a full browser checkout needs state.
