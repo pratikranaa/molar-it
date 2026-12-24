@@ -30,7 +30,8 @@
           <code>getByRole('button', { name: 'Pay now' })</code> survives redesigns, refactors, and CSS
           rewrites; <code>#checkout-form > div:nth-child(3) > button</code> survives nothing.
         </p>
-        <p>Example to adapt: helper functions, accounts, and endpoints depend on your test project. Adapt this example to your project.</p><div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>test('signed-in customer can complete checkout', async ({ page }) => {
+        <p>Example to adapt: helper functions, accounts, and endpoints depend on your test project. Adapt this example to your project.</p><div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>// makeUser() and login() are your own helpers.
+test('signed-in customer can complete checkout', async ({ page }) => {
   const user = await makeUser();            // factory: unique, disposable
   await login(page, user);
   await page.getByRole('link', { name: 'Cart' }).click();

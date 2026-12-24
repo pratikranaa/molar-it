@@ -40,17 +40,23 @@
         <h2 id="anti-flaking-fonts-animations-viewport-locks">Anti-flaking: fonts, animations, viewport locks</h2>
         <p>Control common sources of visual variation: late-loading fonts, animations, blinking carets, clocks, and changing remote images. Set a consistent viewport for each comparison. Choose additional viewports based on the layouts your customers use, rather than treating one desktop size as complete coverage.</p>
         <div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>// playwright.config.ts
-use: { viewport: { width: 1440, height: 900 } };
+import { defineConfig } from '@playwright/test';
+export default defineConfig({ use: { viewport: { width: 1440, height: 900 } } });
 
 // dashboard.spec.ts
-await page.evaluate(() => document.fonts.ready);
-await page.clock.install({ time: new Date('2026-06-16T10:00:00Z') }); // freeze time
+import { test, expect } from '@playwright/test';
 
-await expect(page).toHaveScreenshot('dashboard.png', {
-  animations: 'disabled',
-  caret: 'hide',
-  mask: [page.getByTestId('live-ticker')], // dynamic regions opt out
-  maxDiffPixelRatio: 0.01,
+test('dashboard looks the same', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-06-16T10:00:00Z') }); // freeze time
+  await page.goto('/dashboard');
+  await page.evaluate(() => document.fonts.ready);
+
+  await expect(page).toHaveScreenshot('dashboard.png', {
+    animations: 'disabled',
+    caret: 'hide',
+    mask: [page.getByTestId('live-ticker')], // dynamic regions opt out
+    maxDiffPixelRatio: 0.01,
+  });
 });</code></pre><p class="copy-status sr-only" role="status"></p></div>
         <p>
           Stub the network for anything non-deterministic rather than masking blindly — a masked region is a

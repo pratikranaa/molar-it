@@ -38,6 +38,7 @@ test(&#39;a second user cannot open the first user\&#39;s project&#39;, async ({
   await page.goto(&#39;/projects/new&#39;);
   await page.getByLabel(&#39;Name&#39;).fill(&#39;Alice private project&#39;);
   await page.getByRole(&#39;button&#39;, { name: &#39;Create&#39; }).click();
+  await expect(page).toHaveURL(/\/projects\/\d+$/);   // wait for the new project&#39;s page before reading the URL
   const url = page.url();                       // e.g. /projects/123
   const id = url.split(&#39;/&#39;).pop();
 
@@ -47,7 +48,77 @@ test(&#39;a second user cannot open the first user\&#39;s project&#39;, async ({
   const bobPage = await bob.newPage();
   await bobPage.goto(url);
   await expect(bobPage.getByText(&#39;Alice private project&#39;)).toHaveCount(0);
-});</code></pre><p class="copy-status sr-only" role="status"></p></div><p>Create the two auth files once with a setup script that logs each user in and calls <code>context.storageState({ path })</code>. Use test accounts only.</p></section><section><h2 id="assert-the-record-not-just-the-page">Assert the record, not just the page</h2><p>Some failures leave the page looking right. A form shows &quot;Saved&quot; while the request failed, and a sign-up screen welcomes a user who was never written to the database. For each of the first four checks, add one assertion about the state behind the screen. In Playwright, the <code>request</code> fixture calls your API with the same session:</p><div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>test(&#39;the saved task is really saved&#39;, async ({ page, request }) =&gt; {
+});</code></pre><p class="copy-status sr-only" role="status"></p></div><p>Create the two auth files once with a setup script that logs each user in and calls <code>context.storageState({ path })</code>. Use test accounts only.</p><h3>Run it against a demo app</h3><p>The setup script, the config and a small projects app to run the test above against. Save the test above as <code>isolation.spec.ts</code> next to these three files, install <code>@playwright/test</code>, and run <code>MODE=fixed npx playwright test</code>. With <code>MODE=buggy</code> the app lets any signed-in user read any project, and the test fails. We ran it with Playwright 1.60 and Node 26.</p><div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>import { test as setup, expect } from &#39;@playwright/test&#39;;
+
+const users = [
+  { name: &#39;alice&#39;, password: &#39;alice-pass&#39; },
+  { name: &#39;bob&#39;, password: &#39;bob-pass&#39; },
+];
+
+for (const user of users) {
+  setup(`sign in as ${user.name}`, async ({ page }) =&gt; {
+    await page.goto(&#39;/login&#39;);
+    await page.getByLabel(&#39;Username&#39;).fill(user.name);
+    await page.getByLabel(&#39;Password&#39;).fill(user.password);
+    await page.getByRole(&#39;button&#39;, { name: &#39;Sign in&#39; }).click();
+    await expect(page).toHaveURL(/\/projects\/new$/);
+    await page.context().storageState({ path: `auth/${user.name}.json` }); // cookies for this user
+  });
+}</code></pre><p class="copy-status sr-only" role="status"></p></div><div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>import { defineConfig } from &#39;@playwright/test&#39;;
+export default defineConfig({
+  testDir: &#39;.&#39;,
+  workers: 1,
+  reporter: &#39;list&#39;,
+  use: { baseURL: &#39;http://localhost:4304&#39; },
+  webServer: { command: &#39;node app.mjs&#39;, url: &#39;http://localhost:4304/login&#39;, reuseExistingServer: false, env: { MODE: process.env.MODE || &#39;fixed&#39;, PORT: &#39;4304&#39; } },
+  projects: [
+    { name: &#39;setup&#39;, testMatch: /auth\.setup\.ts/ },
+    { name: &#39;app&#39;, testMatch: /isolation\.spec\.ts/, dependencies: [&#39;setup&#39;] },
+  ],
+});</code></pre><p class="copy-status sr-only" role="status"></p></div><div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>// Small projects app used to show the tests. MODE=buggy lets any signed-in user read any project by its id.
+import http from &#39;node:http&#39;;
+import { randomBytes } from &#39;node:crypto&#39;;
+const MODE = process.env.MODE || &#39;fixed&#39;;
+const PORT = Number(process.env.PORT || 4304);
+const passwords = { alice: &#39;alice-pass&#39;, bob: &#39;bob-pass&#39; };
+const sessions = new Map();
+const projects = [];
+const send = (res, code, body, type = &#39;application/json&#39;, headers = {}) =&gt; { res.writeHead(code, { &#39;content-type&#39;: type, ...headers }); res.end(typeof body === &#39;string&#39; ? body : JSON.stringify(body)); };
+const readJson = async req =&gt; { let raw = &#39;&#39;; for await (const c of req) raw += c; return raw ? JSON.parse(raw) : {}; };
+const userOf = req =&gt; sessions.get(/sid=(\w+)/.exec(req.headers.cookie || &#39;&#39;)?.[1]);
+const shell = body =&gt; `&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Projects&lt;/title&gt;&lt;/head&gt;&lt;body&gt;${body}&lt;/body&gt;&lt;/html&gt;`;
+
+const loginPage = shell(`&lt;h1&gt;Sign in&lt;/h1&gt;&lt;label&gt;Username &lt;input id=&quot;u&quot;&gt;&lt;/label&gt;&lt;label&gt;Password &lt;input id=&quot;p&quot; type=&quot;password&quot;&gt;&lt;/label&gt;&lt;button id=&quot;go&quot;&gt;Sign in&lt;/button&gt;&lt;p id=&quot;msg&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;script&gt;go.onclick=async()=&gt;{const r=await fetch(&#39;/api/login&#39;,{method:&#39;POST&#39;,headers:{&#39;content-type&#39;:&#39;application/json&#39;},body:JSON.stringify({user:u.value,password:p.value})});if(r.ok)location=&#39;/projects/new&#39;;else document.getElementById(&#39;msg&#39;).textContent=&#39;Wrong username or password&#39;}&lt;/script&gt;`);
+const newPage = shell(`&lt;h1&gt;New project&lt;/h1&gt;&lt;label&gt;Name &lt;input id=&quot;n&quot;&gt;&lt;/label&gt;&lt;button id=&quot;go&quot;&gt;Create&lt;/button&gt;
+&lt;script&gt;go.onclick=async()=&gt;{const r=await fetch(&#39;/api/projects&#39;,{method:&#39;POST&#39;,headers:{&#39;content-type&#39;:&#39;application/json&#39;},body:JSON.stringify({name:n.value})});if(r.status===401)location=&#39;/login&#39;;else location=&#39;/projects/&#39;+(await r.json()).id}&lt;/script&gt;`);
+const showPage = shell(`&lt;h1 id=&quot;title&quot;&gt;Loading&lt;/h1&gt;
+&lt;script&gt;fetch(&#39;/api/projects/&#39;+location.pathname.split(&#39;/&#39;).pop()).then(async r=&gt;{document.getElementById(&#39;title&#39;).textContent=r.ok?(await r.json()).name:&#39;Project not found&#39;})&lt;/script&gt;`);
+
+http.createServer(async (req, res) =&gt; {
+  const url = new URL(req.url, &#39;http://x&#39;);
+  if (url.pathname === &#39;/login&#39;) return send(res, 200, loginPage, &#39;text/html&#39;);
+  if (url.pathname === &#39;/projects/new&#39;) return send(res, 200, newPage, &#39;text/html&#39;);
+  if (url.pathname.startsWith(&#39;/projects/&#39;)) return send(res, 200, showPage, &#39;text/html&#39;);
+  if (url.pathname === &#39;/api/login&#39;) {
+    const { user, password } = await readJson(req);
+    if (passwords[user] !== password) return send(res, 401, { error: &#39;wrong&#39; });
+    const sid = randomBytes(8).toString(&#39;hex&#39;); sessions.set(sid, user);
+    return send(res, 200, { ok: true }, &#39;application/json&#39;, { &#39;set-cookie&#39;: `sid=${sid}; Path=/; HttpOnly` });
+  }
+  if (url.pathname === &#39;/api/projects&#39; &amp;&amp; req.method === &#39;POST&#39;) {
+    const user = userOf(req); if (!user) return send(res, 401, { error: &#39;sign in&#39; });
+    const { name } = await readJson(req); const project = { id: String(projects.length + 1), name, owner: user }; projects.push(project);
+    return send(res, 201, project);
+  }
+  if (url.pathname.startsWith(&#39;/api/projects/&#39;)) {
+    const user = userOf(req); if (!user) return send(res, 401, { error: &#39;sign in&#39; });
+    const project = projects.find(p =&gt; p.id === url.pathname.split(&#39;/&#39;).pop());
+    if (!project || (MODE !== &#39;buggy&#39; &amp;&amp; project.owner !== user)) return send(res, 404, { error: &#39;not found&#39; });
+    return send(res, 200, project);
+  }
+  send(res, 404, &#39;not found&#39;, &#39;text/plain&#39;);
+}).listen(PORT);</code></pre><p class="copy-status sr-only" role="status"></p></div></section><section><h2 id="assert-the-record-not-just-the-page">Assert the record, not just the page</h2><p>Some failures leave the page looking right. A form shows &quot;Saved&quot; while the request failed, and a sign-up screen welcomes a user who was never written to the database. For each of the first four checks, add one assertion about the state behind the screen. In Playwright, the <code>request</code> fixture calls your API with the same session:</p><div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>test(&#39;the saved task is really saved&#39;, async ({ page, request }) =&gt; {
   await page.goto(&#39;/tasks&#39;);
   await page.getByLabel(&#39;New task&#39;).fill(&#39;Buy milk&#39;);
   await page.getByRole(&#39;button&#39;, { name: &#39;Add&#39; }).click();
@@ -71,13 +142,18 @@ molar doctor --json            # confirms the login and that the API is reachabl
 /plugin install molar@molar</code></pre><p class="copy-status sr-only" role="status"></p></div><p>Codex has an equivalent marketplace (<code>codex plugin marketplace add pratikranaa/molar-cli</code>, then <code>codex plugin add molar@molar</code>). The plugin does not install the CLI, so run the <code>npm install</code> step above as well.</p><p>Then add one rule to your <code>CLAUDE.md</code> or <code>AGENTS.md</code>. Plain wording works best:</p><div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>After you change anything a user can see, start the dev server and run
 `molar verify &quot;&lt;one sentence about what the user should see&gt;&quot; --url http://localhost:3000 --json`.
 Fix the app until it returns `&quot;ok&quot;: true`. Do not change the sentence to make it pass.</code></pre><p class="copy-status sr-only" role="status"></p></div></section><section><h2 id="step-3-run-a-check">Step 3: run a check</h2><div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>molar verify &quot;Adding two items to the cart makes the cart badge show 2&quot; \
-  --url http://localhost:3000 --json</code></pre><p class="copy-status sr-only" role="status"></p></div><p>The command opens the page in a real browser, works toward the claim and judges what the page shows. For a localhost address, a hosted run opens a tunnel to that host and port only while the command runs. A failure looks like this:</p><div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>{
+  --url http://localhost:3000 --json</code></pre><p class="copy-status sr-only" role="status"></p></div><p>The command opens the page in a real browser, works toward the claim and judges what the page shows. For a localhost address, a hosted run opens a tunnel to that host and port only while the command runs. A failure looks like this. This is example output, shortened: the fields are the ones the CLI prints, and the values are examples.</p><div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>{
   &quot;ok&quot;: false,
+  &quot;pass&quot;: false,
   &quot;status&quot;: &quot;failed&quot;,
   &quot;rationale&quot;: &quot;The badge shows 1 after the second item was added.&quot;,
   &quot;checks&quot;: [{ &quot;code&quot;: &quot;await expect(page.getByTestId(&#39;cart-badge&#39;)).toHaveText(&#39;2&#39;)&quot;, &quot;ok&quot;: false }],
-  &quot;run_url&quot;: &quot;https://app.molar.it/...&quot;,
-  &quot;error&quot;: { &quot;code&quot;: &quot;assertion_failed&quot;, &quot;hint&quot;: &quot;Fix the app or the claim, then run `molar verify` again.&quot; }
+  &quot;run_url&quot;: &quot;&lt;link to the run page&gt;&quot;,
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;assertion_failed&quot;,
+    &quot;message&quot;: &quot;The claim was not verified.&quot;,
+    &quot;hint&quot;: &quot;Fix the app or the claim, then run `molar verify` again. Open run_url to see what the browser saw.&quot;
+  }
 }</code></pre><p class="copy-status sr-only" role="status"></p></div><p>The agent reads <code>ok</code>, then <code>rationale</code>, then the failing <code>checks</code>. The exit code says the same thing without parsing: <code>0</code> verified, <code>1</code> not verified, <code>3</code> the run learned nothing about your app (the site was down, or a limit stopped it), and <code>20</code> no credentials. Treat <code>3</code> as no verdict, never as a pass.</p></section><section><h2 id="option-connect-over-mcp-instead">Option: connect over MCP instead</h2><p>If your agent works through tools rather than a shell, add the hosted MCP server. Each client authenticates with OAuth the first time it connects.</p><div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code># Claude Code
 claude mcp add --transport http molar https://api.molar.it/mcp
 
@@ -490,7 +566,9 @@ export default defineConfig({
       <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
       <category>Integrations</category>
       <dc:creator>Pratik Rana</dc:creator>
-      <content:encoded><![CDATA[<section class="article-answer"><p>You can test Stripe code four ways without a live charge: signed payloads you generate yourself, Stripe CLI triggers, the stateless stripe-mock server, and a stateful clone that remembers what was created and sends webhooks. Pick by what you need to prove; handler logic needs signed payloads, and a full browser checkout needs state.</p></section><figure class="article-graphic article-graphic--payment" data-article-graphic data-article-family="payment" aria-label="A payment callback changes access"><div class="article-graphic__canvas is-payment"><div class="article-graphic__nodes"><div class="article-graphic__card "><div class="article-graphic__eyebrow">SIGNED PAYLOAD</div><h3>Your handler gets a signed event</h3><p>Build the Stripe-Signature header yourself and post the exact body you signed.</p><span class="article-graphic__state"><span class="article-graphic__tag is-quiet">handler logic</span></span></div><div class="article-graphic__card is-event"><div class="article-graphic__eyebrow">DUPLICATE · LATE</div><h3>The awkward deliveries</h3><p>The same event twice, events out of order, or a payment that confirms after the redirect.</p><span class="article-graphic__state"><span class="article-graphic__tag is-coral">test each one</span></span></div><div class="article-graphic__card is-state"><div class="article-graphic__eyebrow">STATEFUL CLONE</div><h3>The browser checkout end to end</h3><p>A service that remembers the payment and sends the webhook lets the whole flow run.</p><span class="article-graphic__state"><span class="article-graphic__tag is-green">no live charge</span></span></div></div></div><figcaption><strong>A payment callback changes access</strong><span>The browser can show success before the application has processed the provider callback.</span></figcaption></figure><section><h2 id="what-each-option-proves">What each option proves</h2><div class="table-scroll"><table><thead><tr><th>Option</th><th>Runs where</th><th>Remembers what you created</th><th>Best for</th></tr></thead><tbody><tr><td>Signed payloads you build</td><td>Your test process</td><td>n/a</td><td>Webhook handler logic: signatures, duplicates, ordering</td></tr><tr><td>[<code>stripe listen</code> and <code>stripe trigger</code>](https://docs.stripe.com/webhooks)</td><td>Stripe test account, forwarded to localhost</td><td>Yes, in your Stripe test data</td><td>Seeing a real event reach your local endpoint</td></tr><tr><td><a href="https://github.com/stripe/stripe-mock" rel="noopener">stripe-mock</a></td><td>Local process</td><td>No. It validates requests, then discards them</td><td>SDK calls and request shapes</td></tr><tr><td>A stateful clone</td><td>Local or hosted</td><td>Yes, and it sends webhooks</td><td>A browser checkout that must create, confirm and fulfil an order</td></tr></tbody></table></div><p>stripe-mock&#39;s own README says it is stateless: data you POST is checked and then discarded, so later reads never show it. It supports only the latest API version and cannot return specific errors. That makes it useful for checking you call the SDK correctly, and the wrong tool for a flow where step two depends on step one.</p></section><section><h2 id="step-1-test-your-webhook-handler-with-signed-payloads">Step 1: test your webhook handler with signed payloads</h2><p>Stripe signs every webhook. Your handler must verify the <code>Stripe-Signature</code> header against the raw request body, so a test has to sign its payload the same way. The Node SDK can do that for you:</p><div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>import Stripe from &#39;stripe&#39;;
+      <content:encoded><![CDATA[<section class="article-answer"><p>You can test Stripe code four ways without a live charge: signed payloads you generate yourself, Stripe CLI triggers, the stateless stripe-mock server, and a stateful clone that remembers what was created and sends webhooks. Pick by what you need to prove; handler logic needs signed payloads, and a full browser checkout needs state.</p></section><figure class="article-graphic article-graphic--payment" data-article-graphic data-article-family="payment" aria-label="A payment callback changes access"><div class="article-graphic__canvas is-payment"><div class="article-graphic__nodes"><div class="article-graphic__card "><div class="article-graphic__eyebrow">SIGNED PAYLOAD</div><h3>Your handler gets a signed event</h3><p>Build the Stripe-Signature header yourself and post the exact body you signed.</p><span class="article-graphic__state"><span class="article-graphic__tag is-quiet">handler logic</span></span></div><div class="article-graphic__card is-event"><div class="article-graphic__eyebrow">DUPLICATE · LATE</div><h3>The awkward deliveries</h3><p>The same event twice, events out of order, or a payment that confirms after the redirect.</p><span class="article-graphic__state"><span class="article-graphic__tag is-coral">test each one</span></span></div><div class="article-graphic__card is-state"><div class="article-graphic__eyebrow">STATEFUL CLONE</div><h3>The browser checkout end to end</h3><p>A service that remembers the payment and sends the webhook lets the whole flow run.</p><span class="article-graphic__state"><span class="article-graphic__tag is-green">no live charge</span></span></div></div></div><figcaption><strong>A payment callback changes access</strong><span>The browser can show success before the application has processed the provider callback.</span></figcaption></figure><section><h2 id="what-each-option-proves">What each option proves</h2><div class="table-scroll"><table><thead><tr><th>Option</th><th>Runs where</th><th>Remembers what you created</th><th>Best for</th></tr></thead><tbody><tr><td>Signed payloads you build</td><td>Your test process</td><td>n/a</td><td>Webhook handler logic: signatures, duplicates, ordering</td></tr><tr><td>[<code>stripe listen</code> and <code>stripe trigger</code>](https://docs.stripe.com/webhooks)</td><td>Stripe test account, forwarded to localhost</td><td>Yes, in your Stripe test data</td><td>Seeing a real event reach your local endpoint</td></tr><tr><td><a href="https://github.com/stripe/stripe-mock" rel="noopener">stripe-mock</a></td><td>Local process</td><td>No. It validates requests, then discards them</td><td>SDK calls and request shapes</td></tr><tr><td>A stateful clone</td><td>Local or hosted</td><td>Yes, and it sends webhooks</td><td>A browser checkout that must create, confirm and fulfil an order</td></tr></tbody></table></div><p>stripe-mock&#39;s own README says it is stateless: data you POST is checked and then discarded, so later reads never show it. It supports only the latest API version and cannot return specific errors. That makes it useful for checking you call the SDK correctly, and the wrong tool for a flow where step two depends on step one.</p></section><section><h2 id="step-1-test-your-webhook-handler-with-signed-payloads">Step 1: test your webhook handler with signed payloads</h2><p>Stripe signs every webhook. Your handler must verify the <code>Stripe-Signature</code> header against the raw request body, so a test has to sign its payload the same way. The Node SDK can do that for you:</p><div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>// ./app and accessGrantsFor() are your own.
+import { test, expect } from &#39;@playwright/test&#39;;
+import Stripe from &#39;stripe&#39;;
 import request from &#39;supertest&#39;;
 import { app } from &#39;./app&#39;;
 
@@ -901,7 +979,8 @@ jobs:
           <code>getByRole('button', { name: 'Pay now' })</code> survives redesigns, refactors, and CSS
           rewrites; <code>#checkout-form > div:nth-child(3) > button</code> survives nothing.
         </p>
-        <p>Example to adapt: helper functions, accounts, and endpoints depend on your test project. Adapt this example to your project.</p><div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>test('signed-in customer can complete checkout', async ({ page }) => {
+        <p>Example to adapt: helper functions, accounts, and endpoints depend on your test project. Adapt this example to your project.</p><div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>// makeUser() and login() are your own helpers.
+test('signed-in customer can complete checkout', async ({ page }) => {
   const user = await makeUser();            // factory: unique, disposable
   await login(page, user);
   await page.getByRole('link', { name: 'Cart' }).click();
@@ -1029,7 +1108,8 @@ jobs:
           <li><strong>Links.</strong> Every actionable URL resolves: extract it from the message, request or navigate it, assert the destination state (“reset confirmed”, not a 404). This catches token-expiry misconfigurations and base-URL drift between environments.</li>
           <li><strong>Codes.</strong> For OTP flows, extract the code and drive the UI with it — proving the full loop works, not just that something was rendered.</li>
         </ul>
-        <p>Example to adapt: helper functions, accounts, and endpoints depend on your test project. Adapt this example to your project.</p><div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>test('password reset completes via emailed link', async ({ page }) => {
+        <p>Example to adapt: helper functions, accounts, and endpoints depend on your test project. Adapt this example to your project.</p><div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>// requestReset() is your own helper, and clone is your email clone client.
+test('password reset completes via emailed link', async ({ page }) => {
   await requestReset(page, 'ci-run-a7f3+user@mail.clone');
   const mail = await clone.waitForMessage({
     to: 'ci-run-a7f3+user@mail.clone',
@@ -2126,7 +2206,8 @@ S3_ENDPOINT=http://s3-clone.internal:9000            # real API, throwaway bucke
       <pubDate>Sat, 20 Jun 2026 00:00:00 GMT</pubDate>
       <category>Engineering</category>
       <content:encoded><![CDATA[<section><h2 id="start-with-the-checks-people-repeat-before-release">Start with the checks people repeat before release.</h2><p>A small team does not need a hundred end-to-end tests to get useful protection. Write down the actions someone performs before shipping: create an account, verify email, complete the main task, pay, invite a teammate, or change a plan. Mark which tasks affect revenue, trust, or access, and which ones change often. That list is your first test map.</p><p>Measure the current manual cost and the usual failure point. If checkout takes ten minutes to verify and a missing callback can leave a paid account locked out, it deserves an automated check before a low-risk settings page. The goal is a short list that catches consequential regressions while the author still remembers the change.</p></section><figure class="article-graphic article-graphic--decision" data-article-graphic data-article-family="decision" aria-label="Compare setup against one browser task"><div class="article-graphic__canvas is-decision"><div class="article-graphic__nodes"><div class="article-graphic__card "><div class="article-graphic__eyebrow">TASK</div><h3>Protect the flow that pays</h3><p>Use the same account, input, and success condition for each option.</p><span class="article-graphic__state"><span class="article-graphic__tag is-quiet">shared test question</span></span></div><div class="article-graphic__card is-event"><div class="article-graphic__eyebrow">SETUP</div><h3>Compare the boundary</h3><p>Look at authoring, service state, environments, and maintenance—not just the first green run.</p><span class="article-graphic__state"><span class="article-graphic__tag is-coral">tradeoffs visible</span></span></div><div class="article-graphic__card is-state"><div class="article-graphic__eyebrow">DECISION</div><h3>Keep the result you can repeat</h3><p>Choose the tool that leaves your team with a result it can inspect and run again.</p><span class="article-graphic__state"><span class="article-graphic__tag is-green">review with context</span></span></div></div></div><figcaption><strong>Compare setup against one browser task</strong><span>Comparison guides become useful when one test task exposes setup, maintenance, and review tradeoffs.</span></figcaption></figure>
-<section><h2 id="write-an-outcome-another-person-can-verify">Write an outcome another person can verify.</h2><p>“Checkout works” is too vague to review. “A new account pays for Pro, sees the order number, and can open the Pro workspace exactly once” gives the test a subject, action, and result. Include the downstream state when the customer task crosses a service boundary.</p><div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>test('paid account can open Pro workspace', async ({ page }) =&gt; {
+<section><h2 id="write-an-outcome-another-person-can-verify">Write an outcome another person can verify.</h2><p>“Checkout works” is too vague to review. “A new account pays for Pro, sees the order number, and can open the Pro workspace exactly once” gives the test a subject, action, and result. Include the downstream state when the customer task crosses a service boundary.</p><div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>// signup(), verifyEmail() and completeTestPayment() are your own helpers, and testUser is your own test account.
+test('paid account can open Pro workspace', async ({ page }) =&gt; {
   await signup(page, testUser);
   await verifyEmail(page, testUser);
   await page.getByRole('link', { name: 'Plans' }).click();
@@ -2498,7 +2579,8 @@ curl "$CLONE/2010-04-01/Accounts/ACxxx/Messages.json?To=%2B15550100042"
           expiry logic ships untested until it breaks. A clone with a virtual clock solves this cleanly: advance
           simulated time, then act.
         </p>
-        <div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>// Advance the clone's clock past expiry, then try the stale code
+        <div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>// page, clock, clone and codeFromClone come from your own test.
+// Advance the clone's clock past expiry, then try the stale code
 await clock.advance({ seconds: 301 });
 await page.fill('#otp-input', codeFromClone);   // issued at t=0
 await page.click('text=Verify');
@@ -2546,7 +2628,8 @@ await expect.poll(() => clone.suppressionList())
           In practice the pattern is small: point your app’s provider credentials at the clone before boot, run
           your flows, pull codes out of the clone when the UI asks for them.
         </p>
-        <div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>// Playwright fixture
+        <div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>// signup() is your own helper, and clone is your SMS clone client.
+// Playwright fixture
 export async function otpFor(phone) {
   const msg = await clone.latestMessageTo(phone);
   return msg.body.match(/\b(\d{6})\b/)[1];
@@ -2626,17 +2709,23 @@ cy.contains('Order confirmed').should('be.visible');</code></pre><p class="copy-
         <h2 id="anti-flaking-fonts-animations-viewport-locks">Anti-flaking: fonts, animations, viewport locks</h2>
         <p>Control common sources of visual variation: late-loading fonts, animations, blinking carets, clocks, and changing remote images. Set a consistent viewport for each comparison. Choose additional viewports based on the layouts your customers use, rather than treating one desktop size as complete coverage.</p>
         <div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy</span></button></div><pre><code>// playwright.config.ts
-use: { viewport: { width: 1440, height: 900 } };
+import { defineConfig } from '@playwright/test';
+export default defineConfig({ use: { viewport: { width: 1440, height: 900 } } });
 
 // dashboard.spec.ts
-await page.evaluate(() => document.fonts.ready);
-await page.clock.install({ time: new Date('2026-06-16T10:00:00Z') }); // freeze time
+import { test, expect } from '@playwright/test';
 
-await expect(page).toHaveScreenshot('dashboard.png', {
-  animations: 'disabled',
-  caret: 'hide',
-  mask: [page.getByTestId('live-ticker')], // dynamic regions opt out
-  maxDiffPixelRatio: 0.01,
+test('dashboard looks the same', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-06-16T10:00:00Z') }); // freeze time
+  await page.goto('/dashboard');
+  await page.evaluate(() => document.fonts.ready);
+
+  await expect(page).toHaveScreenshot('dashboard.png', {
+    animations: 'disabled',
+    caret: 'hide',
+    mask: [page.getByTestId('live-ticker')], // dynamic regions opt out
+    maxDiffPixelRatio: 0.01,
+  });
 });</code></pre><p class="copy-status sr-only" role="status"></p></div>
         <p>
           Stub the network for anything non-deterministic rather than masking blindly — a masked region is a
