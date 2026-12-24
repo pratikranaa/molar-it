@@ -1,0 +1,608 @@
+{
+ "agent init": [
+  "api-url",
+  "cartographer-api-url",
+  "cloud-access",
+  "connectivity",
+  "json",
+  "login",
+  "mcp",
+  "mcp-mode",
+  "path",
+  "project",
+  "skills"
+ ],
+ "agent signup": [
+  "api-url",
+  "harness",
+  "human-email",
+  "json",
+  "name",
+  "note-to-human"
+ ],
+ "agent signup status": [
+  "api-url",
+  "json"
+ ],
+ "agent signup verify": [
+  "api-url",
+  "code",
+  "json"
+ ],
+ "assert-target": [
+  "api-url",
+  "json",
+  "token"
+ ],
+ "branches": [
+  "api-url",
+  "base-branch",
+  "build-url",
+  "cursor",
+  "head-sha",
+  "json",
+  "kind",
+  "limit",
+  "repository-id",
+  "state",
+  "test-branch",
+  "token"
+ ],
+ "browser": [
+  "all",
+  "cdp-url",
+  "direction",
+  "json",
+  "limit",
+  "pixels",
+  "revision",
+  "session",
+  "stdin",
+  "tab",
+  "timeout"
+ ],
+ "browser launch": [
+  "api-url",
+  "json",
+  "list",
+  "profile",
+  "record",
+  "stop",
+  "timeout",
+  "token",
+  "url",
+  "viewport"
+ ],
+ "clipboard": [
+  "api-url",
+  "approval-id",
+  "json",
+  "timeout",
+  "token",
+  "url"
+ ],
+ "clone": [
+  "api-url",
+  "approval-id",
+  "json",
+  "run",
+  "seed",
+  "start",
+  "stop",
+  "token"
+ ],
+ "clones env": [
+  "api-url",
+  "dir",
+  "file",
+  "json",
+  "kinds",
+  "label",
+  "token",
+  "write"
+ ],
+ "clones stop": [
+  "api-url",
+  "json",
+  "token"
+ ],
+ "completion": [
+  "json"
+ ],
+ "config": [
+  "json",
+  "profile"
+ ],
+ "deploy": [
+  "api-url",
+  "dry-run",
+  "json",
+  "token"
+ ],
+ "docs": [
+  "json"
+ ],
+ "doctor": [
+  "api-url",
+  "json",
+  "offline",
+  "token"
+ ],
+ "download": [
+  "api-url",
+  "approval-id",
+  "json",
+  "name",
+  "out",
+  "selector",
+  "task-id",
+  "timeout",
+  "token",
+  "url"
+ ],
+ "explain": [
+  "api-url",
+  "json",
+  "token"
+ ],
+ "explore": [
+  "agent",
+  "api-url",
+  "diff-base",
+  "enroll-pr",
+  "from-diff",
+  "intent",
+  "json",
+  "max-budget",
+  "max-scenarios",
+  "max-steps",
+  "out-dir",
+  "profile",
+  "save-tests",
+  "timeout",
+  "token",
+  "traffic-map"
+ ],
+ "export": [
+  "api-url",
+  "export-id",
+  "json",
+  "out-dir",
+  "publish",
+  "repository",
+  "saved-test",
+  "token"
+ ],
+ "extract": [
+  "api-url",
+  "full",
+  "json",
+  "schema",
+  "strict",
+  "timeout",
+  "token",
+  "url"
+ ],
+ "guard alerts add": [
+  "api-url",
+  "json",
+  "name",
+  "token"
+ ],
+ "guard alerts list": [
+  "api-url",
+  "json",
+  "token"
+ ],
+ "guard failures": [
+  "api-url",
+  "cursor",
+  "full",
+  "json",
+  "limit",
+  "pattern",
+  "since",
+  "token"
+ ],
+ "guard pause": [
+  "api-url",
+  "approval-id",
+  "hours",
+  "json",
+  "reason",
+  "token"
+ ],
+ "guard preflight": [
+  "api-url",
+  "json",
+  "provider",
+  "target-url",
+  "token"
+ ],
+ "guard promote": [
+  "alert-route",
+  "api-url",
+  "cron",
+  "env",
+  "json",
+  "mender-mode",
+  "no-run",
+  "provider",
+  "region",
+  "shadow-prod",
+  "target-url",
+  "timeout",
+  "token"
+ ],
+ "guard resume": [
+  "api-url",
+  "json",
+  "token"
+ ],
+ "guard run": [
+  "api-url",
+  "batch-id",
+  "env",
+  "environment",
+  "json",
+  "repository-id",
+  "scenario-id",
+  "timeout",
+  "token",
+  "wait"
+ ],
+ "guard status": [
+  "api-url",
+  "cursor",
+  "json",
+  "limit",
+  "pattern",
+  "token"
+ ],
+ "guide": [
+  "json"
+ ],
+ "init": [
+  "api-url",
+  "cartographer-api-url",
+  "cloud-access",
+  "connectivity",
+  "json",
+  "login",
+  "mcp",
+  "mcp-mode",
+  "path",
+  "project",
+  "skills"
+ ],
+ "login": [
+  "api-url",
+  "browser",
+  "json",
+  "no-browser",
+  "token"
+ ],
+ "logout": [
+  "json",
+  "profile"
+ ],
+ "mcp serve": [
+  "cloud-access",
+  "json",
+  "port",
+  "surfaces",
+  "tools",
+  "transport"
+ ],
+ "mender approve": [
+  "api-url",
+  "approval-id",
+  "idempotency-key",
+  "json",
+  "reason",
+  "token"
+ ],
+ "mender reject": [
+  "api-url",
+  "idempotency-key",
+  "json",
+  "reason",
+  "token"
+ ],
+ "mender review": [
+  "api-url",
+  "json",
+  "token"
+ ],
+ "mender status": [
+  "api-url",
+  "json",
+  "run",
+  "token"
+ ],
+ "migrate": [
+  "api-url",
+  "archive-url",
+  "dry-run",
+  "focus-paths",
+  "format",
+  "from",
+  "json",
+  "keep-specs",
+  "local",
+  "out",
+  "repo-url",
+  "server",
+  "token"
+ ],
+ "plan": [
+  "agent",
+  "api-url",
+  "diff-base",
+  "export",
+  "from-diff",
+  "goal",
+  "json",
+  "max-budget",
+  "max-scenarios",
+  "max-steps",
+  "profile",
+  "run",
+  "timeout",
+  "token",
+  "ui-diff-context",
+  "url",
+  "yes"
+ ],
+ "plugins": [
+  "json"
+ ],
+ "plugins install": [
+  "json"
+ ],
+ "plugins list": [
+  "json"
+ ],
+ "plugins uninstall": [
+  "json"
+ ],
+ "profiles": [
+  "api-url",
+  "from-task",
+  "json",
+  "token",
+  "url",
+  "yes"
+ ],
+ "requests": [
+  "api-url",
+  "cursor",
+  "idempotency-key",
+  "interval",
+  "json",
+  "limit",
+  "status",
+  "timeout",
+  "title",
+  "token",
+  "url"
+ ],
+ "run": [
+  "against",
+  "agent",
+  "allow-api-writes",
+  "api-url",
+  "approval-id",
+  "authenticate",
+  "block-ads",
+  "cache",
+  "ci",
+  "clone",
+  "clone-snapshot-dir",
+  "detach",
+  "execution",
+  "export",
+  "full",
+  "headed",
+  "json",
+  "max-steps",
+  "no-cache",
+  "profile",
+  "publish",
+  "publish-approval-id",
+  "repository",
+  "result-schema",
+  "save",
+  "saved-test",
+  "session",
+  "slug",
+  "timeout",
+  "token",
+  "tunnel",
+  "url",
+  "wait",
+  "watch",
+  "web-search"
+ ],
+ "scenarios add": [
+  "dir",
+  "force",
+  "json"
+ ],
+ "scenarios compile": [
+  "force",
+  "json",
+  "out-dir"
+ ],
+ "scenarios list": [
+  "api-url",
+  "json",
+  "token"
+ ],
+ "scenarios publish": [
+  "api-url",
+  "approval-id",
+  "json",
+  "repository",
+  "token"
+ ],
+ "scenarios run": [
+  "against",
+  "ci",
+  "clone-snapshot-dir",
+  "json",
+  "watch"
+ ],
+ "scenarios validate": [
+  "json"
+ ],
+ "security report": [
+  "json"
+ ],
+ "swarm run": [
+  "api-url",
+  "json",
+  "max-cost",
+  "max-duration",
+  "max-parallel",
+  "max-states",
+  "persona",
+  "project",
+  "token",
+  "url"
+ ],
+ "swarm status": [
+  "api-url",
+  "json",
+  "project",
+  "timeout",
+  "token",
+  "wait"
+ ],
+ "task cancel": [
+  "api-url",
+  "full",
+  "json",
+  "token"
+ ],
+ "task get": [
+  "api-url",
+  "full",
+  "json",
+  "token",
+  "wait"
+ ],
+ "task resume": [
+  "api-url",
+  "full",
+  "input",
+  "input-stdin",
+  "json",
+  "token",
+  "wait"
+ ],
+ "test": [
+  "agent",
+  "api-url",
+  "approval-id",
+  "authenticate",
+  "cache",
+  "clone",
+  "detach",
+  "diff-base",
+  "execution",
+  "export",
+  "from-diff",
+  "full",
+  "headed",
+  "json",
+  "max-steps",
+  "no-cache",
+  "profile",
+  "timeout",
+  "token",
+  "tunnel",
+  "ui-diff-context",
+  "url",
+  "wait",
+  "web-search"
+ ],
+ "tests save": [
+  "api-url",
+  "json",
+  "slug",
+  "token"
+ ],
+ "trace diff": [
+  "api-url",
+  "json",
+  "max-events",
+  "token"
+ ],
+ "trace export": [
+  "api-url",
+  "force",
+  "format",
+  "json",
+  "output",
+  "token"
+ ],
+ "trace open": [
+  "json",
+  "local"
+ ],
+ "tunnel start": [
+  "api-url",
+  "json",
+  "token"
+ ],
+ "upgrade": [
+  "check",
+  "force",
+  "json"
+ ],
+ "verify": [
+  "agent",
+  "api-url",
+  "authenticate",
+  "cache",
+  "clone",
+  "detach",
+  "diff-base",
+  "execution",
+  "export",
+  "from-diff",
+  "headed",
+  "json",
+  "max-steps",
+  "no-cache",
+  "profile",
+  "task-id",
+  "timeout",
+  "token",
+  "tunnel",
+  "ui-diff-context",
+  "url",
+  "wait",
+  "web-search"
+ ],
+ "version": [
+  "api-url",
+  "json",
+  "no-remote",
+  "remote",
+  "token"
+ ],
+ "webhook": [
+  "api-url",
+  "event",
+  "json",
+  "tag",
+  "token"
+ ],
+ "whoami": [
+  "api-url",
+  "json",
+  "token"
+ ]
+}

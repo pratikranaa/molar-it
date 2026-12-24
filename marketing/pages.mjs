@@ -438,7 +438,7 @@ export const pages = [
       { title: "Backups and retention", body: "We take a weekly encrypted snapshot of our database disk. Deleted data can remain in a snapshot until that snapshot is removed. Run artifacts (screenshots, videos, HAR files and Playwright traces) are set to be deleted after 5 days, and run records (goal, status and step summary) after 90 days. Automatic deletion is still rolling out during the beta, so they can be kept longer; email pratik@molar.it to delete them sooner. Exported Playwright tests stay in your account. Product data is stored in India." },
       { title: "Product analytics", body: "We record how the dashboard is used, including session recordings of layout, clicks and navigation. Recordings mask all text and every input value and block images and video, so run goals, step descriptions and run media are never recorded. Our servers send analytics the hostname of the site each run tested, never page content, screenshots, credentials or test inputs. The subprocessors page lists every provider that processes personal data.", link: { href: "/subprocessors", label: "See our subprocessors" } },
       { title: "What we have not done yet", body: "Molar has no SOC 2, ISO 27001 or other third-party certification. An independent penetration test is planned and has not been done. SSO and organization-wide multi-factor enforcement aren’t available yet. We will update this page when any of these change." },
-      { title: "Report a vulnerability", body: "Email security@molar.it with the steps to reproduce and the impact you saw. We acknowledge reports within one business day. For abuse reports, email abuse@molar.it. If a confirmed breach affects your data, we tell you within 72 hours. Please give us time to fix the issue before you disclose it, and do not access other customers’ data or disrupt the service while testing. Our `/.well-known/security.txt` lists the same contact.", link: { href: "mailto:security@molar.it", label: "Report a vulnerability" } },
+      { title: "Report a vulnerability", body: "Email pratik@molar.it with the subject Security, the steps to reproduce and the impact you saw. We acknowledge reports within one business day. For abuse reports, email the same address with the subject Abuse. If a confirmed breach affects your data, we tell you within 72 hours. Please give us time to fix the issue before you disclose it, and do not access other customers’ data or disrupt the service while testing. Our `/.well-known/security.txt` lists the same contact.", link: { href: "mailto:pratik@molar.it?subject=Security", label: "Report a vulnerability" } },
     ],
     faqs: [
       { q: "Do you have SOC 2 or ISO 27001?", a: "No. Molar is a beta and holds no third-party certification yet. We can answer security questionnaires on request." },
@@ -448,8 +448,8 @@ export const pages = [
       { q: "How long do you keep screenshots and recordings?", a: "Run artifacts may remain longer than 5 days during the beta. Run records may remain longer than 90 days during the beta; contact pratik@molar.it to request deletion. Exported Playwright tests stay in your account." },
     ],
     cta: "Ask a security question",
-    ctaDescription: "Email security@molar.it for security questions or pratik@molar.it for other help. We respond within one business day.",
-    startHref: "mailto:security@molar.it"
+    ctaDescription: "Email pratik@molar.it for security questions or other help, and put Security in the subject of a security question. We respond within one business day.",
+    startHref: "mailto:pratik@molar.it?subject=Security"
   }),
   page({
     path: "/company",
@@ -577,7 +577,7 @@ const extraPages = [
     "sections": [
       {
         "title": "Start with a URL and test settings",
-        "body": "Open Test as different users, pick a seed URL, and choose the factors. From the CLI, run molar swarm plan to preview the combinations and molar swarm run to start the exploration.",
+        "body": "Open Test as different users, pick a seed URL, and choose the factors. From the CLI, run molar swarm run with one --persona for each user type to start the exploration.",
         "link": {
           "href": "https://docs.molar.it/docs/platform/swarm/",
           "label": "Read the multi-user guide"

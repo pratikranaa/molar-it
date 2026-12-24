@@ -46,3 +46,6 @@ for(const dir of ['assets/agent-checkout','assets/run-video','assets/run-video/s
 // Wrangler compiles ./functions from the project root separately; never publish its source as static assets.
 writeFileSync(join(root,'marketing/build-manifest.json'),JSON.stringify({html:htmlFiles.sort(),routes:[...canonicals].sort(),stage:relative(root,stage)},null,2)+'\n');
 console.log(`Staged ${htmlFiles.length} HTML files and ${canonicals.size} canonical routes in .site-dist.`);
+
+// Commands shown on pages must exist in the published CLI.
+await import('./check-cli-commands.mjs');
