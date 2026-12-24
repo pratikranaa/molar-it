@@ -59,16 +59,25 @@ molar verify "Adding two items to the cart makes the cart badge show 2" \
   --url http://localhost:3000 --json
 ```
 
-The command opens the page in a real browser, works toward the claim and judges what the page shows. For a localhost address, a hosted run opens a tunnel to that host and port only while the command runs. A failure looks like this. This is example output, shortened: the fields are the ones the CLI prints, and the values are examples.
+The command opens the page in a real browser, works toward the claim and judges what the page shows. For a localhost address, a hosted run opens a tunnel to that host and port only while the command runs. A failure looks like this. This is real output, shortened, from `molar verify "The page shows a Checkout button" --url https://demo.playwright.dev/todomvc/ --json`, a public practice page with no checkout. Ids are replaced with `<id>`, and the `answer`, `artifacts` and a few other fields are left out.
 
 ```json
 {
   "ok": false,
   "pass": false,
+  "rationale": "The evidence shows “Checkout” as a TodoMVC item, not as a button; the agent also reports that no Checkout button is present.",
+  "failure_taxonomy": "assertion_failed",
   "status": "failed",
-  "rationale": "The badge shows 1 after the second item was added.",
-  "checks": [{ "code": "await expect(page.getByTestId('cart-badge')).toHaveText('2')", "ok": false }],
-  "run_url": "<link to the run page>",
+  "checks": [{ "code": "", "ok": false }],
+  "final_url": "https://demo.playwright.dev/todomvc/#/",
+  "steps": 12,
+  "outcome": {
+    "label": "failed",
+    "reason": "Not found on this site: Checkout button is shown. …",
+    "headline": "The site didn't do this",
+    "next": "Open the failed step, fix the app or edit the task, then run it again."
+  },
+  "run_url": "https://app.molar.it/runs/<id>",
   "error": {
     "code": "assertion_failed",
     "message": "The claim was not verified.",
