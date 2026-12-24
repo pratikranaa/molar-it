@@ -98,7 +98,7 @@ function live() {
 function dataflow() {
   const rows = [
     ['Screenshots and video', 'May remain over 5 days', 'Also HAR files and Playwright traces'],
-    ['Run records', 'May remain over 90 days', 'Contact support@molar.it to request deletion'],
+    ['Run records', 'May remain over 90 days', 'Contact pratik@molar.it to request deletion'],
     ['Saved logins', 'Encrypted at rest', 'Typed only on your project’s hosts; the API never returns them'],
     ['Backups', 'Weekly snapshot', 'Encrypted copy of our database disk'],
     ['Exported tests', 'Stay in your account', 'Plain Playwright you can run without Molar']
