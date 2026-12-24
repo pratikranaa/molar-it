@@ -25,7 +25,7 @@ molar login                    # stores a personal access token from Settings, A
 molar doctor --json            # confirms the login and that the API is reachable
 ```
 
-An agent with no human at the keyboard can register itself with `molar agent:signup`. A person then confirms with a six-digit email code. See [agent self-serve signup](https://docs.molar.it/docs/getting-started/agent-signup).
+An agent with no human at the keyboard can register itself with `molar agent signup`. A person then confirms with a six-digit email code. See [agent self-serve signup](https://docs.molar.it/docs/getting-started/agent-signup).
 
 ## Step 2: give the agent its instructions
 
@@ -106,7 +106,7 @@ For Cursor, save this as `.cursor/mcp.json`:
 { "mcpServers": { "molar": { "url": "https://api.molar.it/mcp" } } }
 ```
 
-The server lists five tools by default: `molar_verify`, `molar_run_task`, `molar_get_task`, `molar_tools` and `molar_call`. The hosted endpoint cannot reach your laptop. To check a localhost app over MCP, run the local server instead with `molar mcp:serve --cloud-access`, which opens the tunnel for you. The [MCP setup page](https://docs.molar.it/docs/platform/mcp) lists 25 clients.
+The server lists five tools by default: `molar_verify`, `molar_run_task`, `molar_get_task`, `molar_tools` and `molar_call`. The hosted endpoint cannot reach your laptop. To check a localhost app over MCP, run the local server instead with `molar mcp serve --cloud-access`, which opens the tunnel for you. The [MCP setup page](https://docs.molar.it/docs/platform/mcp) lists 25 clients.
 
 ## Write claims an agent can check
 
@@ -127,7 +127,7 @@ A browser MCP server such as [Playwright MCP](https://github.com/microsoft/playw
 
 ### Can the agent check an app running on localhost?
 
-Yes. Run `molar verify --url http://localhost:3000`. A hosted run opens a tunnel to that port while the command runs and closes it afterwards. Over MCP, use `molar mcp:serve --cloud-access` so the tunnel can be opened from your machine.
+Yes. Run `molar verify --url http://localhost:3000`. A hosted run opens a tunnel to that port while the command runs and closes it afterwards. Over MCP, use `molar mcp serve --cloud-access` so the tunnel can be opened from your machine.
 
 ### Does this work with Cursor and Codex as well as Claude Code?
 
