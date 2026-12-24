@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generatedFrom": "rendered canonical HTML",
   "site": "https://molar.it",
-  "generatedAt": "2026-12-24T18:05:47.418Z",
+  "generatedAt": "2026-12-24T21:23:17.208Z",
   "pageCount": 91,
   "pages": [
     {
@@ -467,9 +467,10 @@
       "path": "/blog/regression-testing-strategies",
       "url": "https://molar.it/blog/regression-testing-strategies",
       "title": "Choose which regression tests to run before release | Molar",
-      "description": "Map changes to affected tasks, keep essential checks, and learn from regressions your tests missed.",
+      "description": "How to plan regression testing before a release: map changes to customer tasks, keep essential checks, and learn from what your tests missed.",
       "headings": [
         "Choose which regression tests to run before release",
+        "How do you plan regression testing before a release?",
         "Why full-suite gating stops scaling",
         "Risk-based selection starts from the diff",
         "Map code changes to the tasks they can affect",
@@ -748,9 +749,11 @@
       "headings": [
         "How to test Stripe checkout before going live",
         "How do you test Stripe before going live?",
+        "Steps to set up Stripe test mode",
         "Should you use Stripe test mode or a clone?",
         "How do you run one checkout from payment to access?",
         "Which payment failures should you test?",
+        "How do you test a declined card in Stripe Checkout?",
         "What should a failed test run keep?",
         "Explore the service inspector",
         "Ask about your test.",

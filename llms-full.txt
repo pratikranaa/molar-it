@@ -131,9 +131,9 @@ Headings: What to check after every deploy: a four-test smoke check · Why four 
 
 ## Choose which regression tests to run before release | Molar
 URL: https://molar.it/blog/regression-testing-strategies
-Description: Map changes to affected tasks, keep essential checks, and learn from regressions your tests missed.
+Description: How to plan regression testing before a release: map changes to customer tasks, keep essential checks, and learn from what your tests missed.
 - Published: 2026-07-12
-Headings: Choose which regression tests to run before release · Why full-suite gating stops scaling · Risk-based selection starts from the diff · Map code changes to the tasks they can affect · The nightly full suite is insurance, not gating · Quarantine flaky checks with an owner · Review regressions your tests missed · Explore a release check · Ask about your test. · Your answer · Keep reading.
+Headings: Choose which regression tests to run before release · How do you plan regression testing before a release? · Why full-suite gating stops scaling · Risk-based selection starts from the diff · Map code changes to the tasks they can affect · The nightly full suite is insurance, not gating · Quarantine flaky checks with an owner · Review regressions your tests missed · Explore a release check · Ask about your test. · Your answer · Keep reading.
 
 ## GitHub Required Status Checks: Setup and Flakiness | Molar
 URL: https://molar.it/blog/required-status-checks-merge-gate
@@ -205,7 +205,7 @@ Headings: Test Stripe checkout without calling Stripe · What each option proves
 URL: https://molar.it/blog/test-stripe-without-real-cards
 Description: Test Stripe checkout end to end in test mode: the payment, the webhook and whether the customer gets access. Includes code and the failures to try.
 - Published: 2026-06-27
-Headings: How to test Stripe checkout before going live · How do you test Stripe before going live? · Should you use Stripe test mode or a clone? · How do you run one checkout from payment to access? · Which payment failures should you test? · What should a failed test run keep? · Explore the service inspector · Ask about your test. · Your answer · Keep reading.
+Headings: How to test Stripe checkout before going live · How do you test Stripe before going live? · Steps to set up Stripe test mode · Should you use Stripe test mode or a clone? · How do you run one checkout from payment to access? · Which payment failures should you test? · How do you test a declined card in Stripe Checkout? · What should a failed test run keep? · Explore the service inspector · Ask about your test. · Your answer · Keep reading.
 
 ## Test SMS verification with captured messages | Molar
 URL: https://molar.it/blog/test-twilio-sms-otp-flows
