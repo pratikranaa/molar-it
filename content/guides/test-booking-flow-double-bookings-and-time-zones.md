@@ -4,6 +4,7 @@ slug: test-booking-flow-double-bookings-and-time-zones
 description: Two Playwright tests for a booking form: two visitors racing for the last slot, and a slot shown at the right local time on both sides of a clock change.
 date: 2026-12-24
 category: Engineering
+graphic: none
 answer: Test two things that pass in a demo and fail in production. First, have two visitors book the last slot at the same moment, and check that exactly one booking is saved. Second, check the slot's local time for visitors in different time zones on both sides of a daylight saving change. Playwright covers both with separate browser contexts and the timezoneId option.
 ---
 
@@ -28,11 +29,23 @@ We wrote a small booking page with two slots a day (9:00 AM and 10:00 AM, New Yo
 
 These numbers describe our demo, not any real product. They show that the tests can tell the two versions apart, which is what you need from a test before you rely on it.
 
+## Set up the test file
+
+Every test below goes in one file, `booking.spec.ts`, in the order shown. It starts with the imports, a reset before each test, and a helper that opens a browser context with a chosen time zone.
+
+```ts file=booking.spec.ts
+import { test, expect, type Browser } from '@playwright/test';
+
+test.beforeEach(async ({ request }) => { await request.get('/__reset'); });
+
+const visitor = (browser: Browser, timezoneId: string) => browser.newContext({ timezoneId, locale: 'en-US', baseURL: 'http://localhost:4301' });
+```
+
 ## Test 1: the time stays right across a clock change
 
 In 2026 the United States changed its clocks on 8 March. A 9:00 AM New York slot is 14:00 UTC on 7 March and 13:00 UTC on 8 March. A visitor in India should see 7:30 PM, then 6:30 PM.
 
-```ts
+```ts file=booking.spec.ts
 test('a New York visitor sees 9:00 AM before and after the clocks change', async ({ browser }) => {
   const context = await visitor(browser, 'America/New_York');
   const page = await context.newPage();
@@ -62,7 +75,7 @@ Pick dates on both sides of a change, and a visitor whose time zone does not cha
 
 Open two separate browser contexts, so the visitors share no cookies or session. Fill both forms, then click both buttons in the same `Promise.all`.
 
-```ts
+```ts file=booking.spec.ts
 test('two visitors race for the last slot and only one gets it', async ({ browser, request }) => {
   const [a, b] = await Promise.all([visitor(browser, 'America/New_York'), visitor(browser, 'Europe/London')]);
   const [pa, pb] = await Promise.all([a.newPage(), b.newPage()]);
@@ -99,13 +112,13 @@ A browser race is a signal, not a proof. Two clicks in the same instant do not a
 
 Run these tests on every pull request. For a live booking page, run the booking path with a test business or a test calendar, and stop before any real appointment is created. A deployed app can break time handling without a code change, for example after a library or server time zone update, so a scheduled run catches what a pull request check cannot.
 
-You can also describe this flow in plain English and have [Molar run it in a real browser](/verify), then keep it as a Playwright test. A saved test can [run on a schedule you choose](/solutions/scheduled-checks), such as every hour.
+You can also describe this flow in plain English and have [Molar run it in a real browser](/verify), then keep it as a Playwright test. A test saved in Molar can [run on a schedule you choose](/solutions/scheduled-checks), such as every hour. The code in this guide is not imported into Molar.
 
 ## The demo code
 
-Save these as `app.mjs`, `playwright.config.ts` and `booking.spec.ts`, install `@playwright/test`, and run `MODE=fixed npx playwright test` or `MODE=buggy npx playwright test`. We ran it with Playwright 1.60 and Node 26.
+Save the code blocks marked `booking.spec.ts` above, in order, as one file. Save the two blocks below as `app.mjs` and `playwright.config.ts`. Install `@playwright/test`, and run `MODE=fixed npx playwright test` or `MODE=buggy npx playwright test`. We ran it with Playwright 1.60 and Node 26.
 
-```js
+```js file=app.mjs
 // Small booking app used to show the tests. MODE=buggy has two bugs: a fixed UTC offset and a check-then-write race.
 import http from 'node:http';
 const MODE = process.env.MODE || 'fixed';
@@ -171,7 +184,7 @@ http.createServer(async (req, res) => {
 }).listen(PORT);
 ```
 
-```ts
+```ts file=playwright.config.ts
 import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: '.',

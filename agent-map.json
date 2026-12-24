@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generatedFrom": "rendered canonical HTML",
   "site": "https://molar.it",
-  "generatedAt": "2026-12-24T12:31:05.429Z",
+  "generatedAt": "2026-12-24T12:57:55.953Z",
   "pageCount": 91,
   "pages": [
     {
@@ -651,6 +651,7 @@
         "Test a booking flow: double bookings and time zones",
         "The two failures to test first",
         "What we ran",
+        "Set up the test file",
         "Test 1: the time stays right across a clock change",
         "Test 2: two visitors, one slot",
         "What this does not prove",

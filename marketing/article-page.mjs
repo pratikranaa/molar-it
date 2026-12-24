@@ -18,7 +18,7 @@ export function articleDocument(article,articles=[],{draft=false}={}){
   const text=title.replace(/<[^>]*>/g,''),base=text.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'section',n=(used.get(base)||0)+1;used.set(base,n);const id=base+(n>1?'-'+n:'');headings.push({id,text});return `<h2 id="${id}">${title}</h2>`;
  }).replace(/<table[^>]*>[\s\S]*?<\/table>/gi,table=>`<div class="table-scroll">${table}</div>`)
  .replace(/<pre[^>]*>[\s\S]*?<\/pre>/gi,pre=>`<div class="code-window article-code"><div class="article-code-bar"><span>Code example</span><button type="button" class="copy-button" data-copy>${icon('copy')}<span>Copy</span></button></div>${pre}<p class="copy-status sr-only" role="status"></p></div>`);
- const figure=articleGraphic(article);
+ const figure=article.graphic==='none'?'':articleGraphic(article);
  body=body.includes('</section>')?body.replace('</section>','</section>'+figure):figure+body;
  const links=headings.map(h=>`<a href="#${h.id}">${esc(h.text)}</a>`).join('');
  const related=articles.filter(a=>a.path!==article.path).sort((a,b)=>Number(b.category===article.category)-Number(a.category===article.category)||b.date.localeCompare(a.date)).slice(0,3);

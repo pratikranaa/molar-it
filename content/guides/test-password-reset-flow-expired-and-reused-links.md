@@ -4,6 +4,7 @@ slug: test-password-reset-flow-expired-and-reused-links
 description: Four Playwright tests for password reset: the emailed link works once, expires after 15 minutes, and unknown addresses get the same answer as known ones.
 date: 2026-12-24
 category: Engineering
+graphic: none
 answer: A password reset test needs four checks beyond the happy path. The emailed link sets a new password and the old password stops working. The same link fails when used a second time. The link fails after its lifetime, which you can test by moving the app's clock instead of waiting. An unknown address gets the same answer as a known one.
 ---
 
@@ -28,9 +29,17 @@ Each bug was caught by one test and missed by the happy-path test. The demo is o
 
 ## Read the email without a real inbox
 
-The test needs the link from the email. In a test environment, have your app write outgoing mail to a place the test can read: a local mail catcher such as Mailpit, a test inbox service, or, as in our demo, an endpoint that lists sent messages. The helper requests a link and pulls it out of the message:
+Every test goes in one file, `reset.spec.ts`, in the order shown. It starts with the imports and a reset before each test:
 
-```ts
+```ts file=reset.spec.ts
+import { test, expect, type Page, type APIRequestContext } from '@playwright/test';
+
+test.beforeEach(async ({ request }) => { await request.get('/__reset'); });
+```
+
+The test needs the link from the email. In a test environment, have your app write outgoing mail to a place the test can read: a local mail catcher such as Mailpit, a test inbox service, or, as in our demo, an endpoint that lists sent messages. This helper requests a link and pulls it out of the message:
+
+```ts file=reset.spec.ts
 async function requestLink(page: Page, request: APIRequestContext, email: string) {
   await page.goto('/forgot');
   await page.getByLabel('Email').fill(email);
@@ -42,11 +51,28 @@ async function requestLink(page: Page, request: APIRequestContext, email: string
 }
 ```
 
+Two more helpers set the new password and sign in:
+
+```ts file=reset.spec.ts
+async function chooseNewPassword(page: Page, link: string, password: string) {
+  await page.goto(link);
+  await page.getByLabel('New password').fill(password);
+  await page.getByRole('button', { name: 'Save password' }).click();
+}
+
+async function signIn(page: Page, email: string, password: string) {
+  await page.goto('/login');
+  await page.getByLabel('Email').fill(email);
+  await page.getByLabel('Password').fill(password);
+  await page.getByRole('button', { name: 'Sign in' }).click();
+}
+```
+
 For an app that sends real email, see [how to test email verification, invitations and notifications](/blog/email-workflow-testing-otp).
 
 ## Test 1: the link works, and the old password stops
 
-```ts
+```ts file=reset.spec.ts
 test('the emailed link sets a new password, and the old one stops working', async ({ page, request }) => {
   const link = await requestLink(page, request, 'ada@example.com');
   expect(link, 'a reset link in the email').toBeTruthy();
@@ -63,7 +89,7 @@ The last two lines matter. A reset that sets the new password but leaves the old
 
 ## Test 2: a link works once
 
-```ts
+```ts file=reset.spec.ts
 test('a link works once', async ({ page, request }) => {
   const link = (await requestLink(page, request, 'ada@example.com'))!;
   await chooseNewPassword(page, link, 'new-pass-2');
@@ -81,7 +107,7 @@ The second attempt uses a different password so the test can also check that the
 
 Do not sleep for 15 minutes. Give the app a way to move its clock in test environments. In our demo it is an endpoint that adds minutes to the app's own time. A real app might read time from one function you can replace in tests, or you can run the whole stack against a fake clock.
 
-```ts
+```ts file=reset.spec.ts
 test('a link stops working after 15 minutes', async ({ page, request }) => {
   const link = (await requestLink(page, request, 'ada@example.com'))!;
   await request.get('/__advance?minutes=16'); // move the app's clock, no waiting
@@ -94,7 +120,7 @@ Playwright's own [clock API](https://playwright.dev/docs/clock) controls time in
 
 ## Test 4: unknown addresses learn nothing
 
-```ts
+```ts file=reset.spec.ts
 test('an address with no account gets the same answer and no email', async ({ page, request }) => {
   await page.goto('/forgot');
   await page.getByLabel('Email').fill('nobody@example.com');
@@ -116,9 +142,9 @@ Run these on every pull request. Reset breaks after changes to sessions, mail se
 
 ## The demo code
 
-Save these as `app.mjs`, `playwright.config.ts` and `reset.spec.ts`, install `@playwright/test`, and run `MODE=fixed npx playwright test`. Use `MODE=reuse` or `MODE=noexpiry` to see the two bugs. We ran it with Playwright 1.60 and Node 26.
+Save the code blocks marked `reset.spec.ts` above, in order, as one file. Save the two blocks below as `app.mjs` and `playwright.config.ts`. Install `@playwright/test` and run `MODE=fixed npx playwright test`. Use `MODE=reuse` or `MODE=noexpiry` to see the two bugs. We ran it with Playwright 1.60 and Node 26.
 
-```js
+```js file=app.mjs
 // Small password-reset app used to show the tests. MODE=reuse keeps links valid after use; MODE=noexpiry never expires them.
 import http from 'node:http';
 import { randomBytes } from 'node:crypto';
@@ -174,7 +200,7 @@ http.createServer(async (req, res) => {
 }).listen(PORT);
 ```
 
-```ts
+```ts file=playwright.config.ts
 import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: '.',
@@ -183,29 +209,4 @@ export default defineConfig({
   use: { baseURL: 'http://localhost:4302' },
   webServer: { command: 'node app.mjs', url: 'http://localhost:4302/login', reuseExistingServer: false, env: { MODE: process.env.MODE || 'fixed', PORT: '4302' } },
 });
-```
-
-The first lines of `reset.spec.ts` are the imports and a `beforeEach` that calls `/__reset`:
-
-```ts
-import { test, expect, type Page, type APIRequestContext } from '@playwright/test';
-
-test.beforeEach(async ({ request }) => { await request.get('/__reset'); });
-```
-
-The `signIn` and `chooseNewPassword` helpers are:
-
-```ts
-async function chooseNewPassword(page: Page, link: string, password: string) {
-  await page.goto(link);
-  await page.getByLabel('New password').fill(password);
-  await page.getByRole('button', { name: 'Save password' }).click();
-}
-
-async function signIn(page: Page, email: string, password: string) {
-  await page.goto('/login');
-  await page.getByLabel('Email').fill(email);
-  await page.getByLabel('Password').fill(password);
-  await page.getByRole('button', { name: 'Sign in' }).click();
-}
 ```

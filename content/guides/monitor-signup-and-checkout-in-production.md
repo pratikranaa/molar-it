@@ -17,6 +17,8 @@ Monitor the paths where a silent failure costs you customers. For most products 
 
 Stop before the payment is submitted. Stripe's [testing documentation](https://docs.stripe.com/testing) says test cards do not work in live mode, and testing live mode with real card details is not allowed. So a production monitor cannot complete a payment safely. It can prove the customer reaches a working checkout page, which catches a failed session creation, a bad redirect, a blocked payment script and a missing form. The payment itself and the webhook that follows are proved in test mode, in the checks you run on every pull request. The related guide [Test Stripe checkout without calling Stripe](/blog/test-stripe-checkout-without-calling-stripe) covers that half.
 
+For a short check right after each deploy, instead of a schedule, see [What to check after every deploy](/blog/post-deploy-smoke-test-four-checks).
+
 ## Make your own traffic recognisable
 
 A monitor creates real rows in your production database. Before you schedule anything:

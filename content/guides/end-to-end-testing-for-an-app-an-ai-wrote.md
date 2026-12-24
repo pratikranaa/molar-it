@@ -86,6 +86,9 @@ test('the saved task is really saved', async ({ page, request }) => {
 - **After every meaningful change**, locally, against the dev server.
 - **On every pull request**, against the preview deployment. [Run Playwright tests in GitHub Actions](/blog/github-actions-playwright-ci) has a working workflow.
 - **Hourly against production**, read-only. [Monitor your sign-up and checkout in production](/blog/monitor-signup-and-checkout-in-production) explains how to do that without creating junk data.
+- **Right after each deploy**, a short smoke check. [What to check after every deploy](/blog/post-deploy-smoke-test-four-checks) gives four checks to copy.
+
+Two flows these five checks do not cover have their own guides: [booking, with double bookings and time zones](/blog/test-booking-flow-double-bookings-and-time-zones), and [password reset, with expired and reused links](/blog/test-password-reset-flow-expired-and-reused-links).
 
 When a check fails, change the app or admit the claim was wrong. Do not loosen the claim until the run is green.
 

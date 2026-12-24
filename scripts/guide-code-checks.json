@@ -1,0 +1,18 @@
+{
+  "playwright": "1.60.0",
+  "guides": {
+    "test-booking-flow-double-bookings-and-time-zones": [
+      { "env": { "MODE": "fixed" }, "expect": "pass" },
+      { "env": { "MODE": "buggy" }, "expect": "fail", "failed": 3 }
+    ],
+    "test-password-reset-flow-expired-and-reused-links": [
+      { "env": { "MODE": "fixed" }, "expect": "pass" },
+      { "env": { "MODE": "reuse" }, "expect": "fail", "failed": 1 },
+      { "env": { "MODE": "noexpiry" }, "expect": "fail", "failed": 1 }
+    ],
+    "post-deploy-smoke-test-four-checks": [
+      { "env": { "MODE": "good" }, "expect": "pass" },
+      { "env": { "MODE": "bad" }, "expect": "fail", "failed": 2 }
+    ]
+  }
+}

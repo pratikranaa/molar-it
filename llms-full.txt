@@ -181,7 +181,7 @@ Headings: Check that important tasks still work in production · Pings measure l
 URL: https://molar.it/blog/test-booking-flow-double-bookings-and-time-zones
 Description: Two Playwright tests for a booking form: two visitors racing for the last slot, and a slot shown at the right local time on both sides of a clock change.
 - Published: 2026-12-24
-Headings: Test a booking flow: double bookings and time zones · The two failures to test first · What we ran · Test 1: the time stays right across a clock change · Test 2: two visitors, one slot · What this does not prove · Keep it running · The demo code · Inspect a failed checkout · Ask about your test. · Your answer · Keep reading.
+Headings: Test a booking flow: double bookings and time zones · The two failures to test first · What we ran · Set up the test file · Test 1: the time stays right across a clock change · Test 2: two visitors, one slot · What this does not prove · Keep it running · The demo code · Inspect a failed checkout · Ask about your test. · Your answer · Keep reading.
 
 ## Manage test data across local runs and CI | Molar
 URL: https://molar.it/blog/test-data-management-best-practices
