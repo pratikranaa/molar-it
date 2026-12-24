@@ -558,13 +558,15 @@
       const sharedVerdict =
         sharedState === "loading"
           ? "Loading shared result"
-          : sharedProof?.result?.pass === true
-            ? "Verified"
-            : sharedProof?.result?.pass === false
-              ? "Not verified"
-              : sharedProof?.status === "completed"
-                ? "Incomplete"
-                : "No result";
+          : typeof sharedProof?.result?.ending_headline === "string" && sharedProof.result.ending_headline
+            ? sharedProof.result.ending_headline
+            : sharedProof?.result?.pass === true
+              ? "Found"
+              : sharedProof?.result?.pass === false
+                ? "Not found"
+                : sharedProof?.status === "completed" || sharedProof?.status === "failed"
+                  ? "Couldn't check"
+                  : "No result";
       return React.createElement(
         "section",
         { className: "instrument shared-proof", id: "instant-proof", "data-state": sharedState, "aria-labelledby": "instant-proof-title" },
@@ -642,12 +644,16 @@
     const remaining = Math.max(0, Math.ceil((retryAt - now) / 1000));
     const countdown = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
     const activePhase = state === "idle" ? 0 : state === "starting" ? 1 : state === "running" ? 2 : 3;
+    // One ending, one label: the headline the service sends with the result (Found, Not found, Couldn't check).
+    // The header chip, the result and the screenshot panel all read it, never the run's status.
     const verdict =
-      terminal && result?.result?.pass === true
-        ? "Verified"
-        : terminal && result?.result?.pass === false
-          ? "Not verified"
-          : "Incomplete";
+      terminal && typeof result?.result?.ending_headline === "string" && result.result.ending_headline
+        ? result.result.ending_headline
+        : terminal && result?.result?.pass === true
+          ? "Found"
+          : terminal && result?.result?.pass === false
+            ? "Not found"
+            : "Couldn't check";
     const explanation = typeof result?.result?.rationale === "string" && result.result.rationale.trim()
       ? result.result.rationale
       : result?.result?.pass === true
@@ -662,7 +668,7 @@
       React.createElement(
         "div",
         { className: "instrument-head" },
-        React.createElement("div", null, "Browser check · ", React.createElement("b", null, state === "idle" ? "Ready" : limited ? "Check limit reached" : state)),
+        React.createElement("div", null, "Browser check · ", React.createElement("b", null, state === "idle" ? "Ready" : limited ? "Check limit reached" : terminal && (state === "completed" || state === "failed") ? verdict : state)),
         React.createElement("code", null, limited ? "PUBLIC PAGES" : "PUBLIC PAGES · UP TO 4 MIN"),
       ),
       React.createElement(
@@ -679,6 +685,8 @@
             value: url,
             onChange: (e) => {
               setUrl(e.target.value);
+              // Kept in this tab only, so "Get started" can carry the address to the first screen (marketing/site.js).
+              try { const site = window.molarCarriedSite && window.molarCarriedSite(e.target.value); if (site) sessionStorage.setItem("molar-site", site); else sessionStorage.removeItem("molar-site"); } catch { /* storage blocked: nothing carried */ }
               if (!claimEdited) setClaim(defaultClaimFor(e.target.value));
             },
           }),
@@ -746,7 +754,7 @@
             "div",
             { className: "browser-bar" },
             React.createElement("code", null, state === "idle" ? "Add a public URL" : url),
-            React.createElement("b", null, state === "running" ? "LIVE" : state.toUpperCase()),
+            React.createElement("b", null, state === "running" ? "LIVE" : terminal && (state === "completed" || state === "failed") ? verdict.toUpperCase() : state.toUpperCase()),
           ),
           React.createElement(
             "div",

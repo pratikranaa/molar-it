@@ -204,3 +204,36 @@
   addEventListener('resize',()=>blocks.forEach(mark));
   if('ResizeObserver' in window)blocks.forEach(pre=>new ResizeObserver(()=>mark(pre)).observe(pre));
 })();
+
+// The site address a visitor typed in the check box goes with them to sign-up and fills the first screen there.
+// verify.js stores it (this tab only, never sent anywhere by itself); the dashboard re-checks it and only fills a box.
+// SITE-CARRY-BEGIN
+// Only scheme, host, port and path are ever carried: a pasted link can hold a token (query, fragment) or user:password@.
+const carriedSite=stored=>{
+  try{
+    if(typeof stored!=='string'||!stored||stored.length>300||/\s/.test(stored))return null;
+    const site=new URL(/^https?:\/\//i.test(stored)?stored:`https://${stored}`);
+    if(!/^https?:$/.test(site.protocol)||!site.hostname.includes('.'))return null;
+    return site.origin+(site.pathname==='/'?'':site.pathname);
+  }catch{return null}
+};
+window.molarCarriedSite=carriedSite;
+const signupHrefWithSite=(href,stored)=>{
+  try{
+    const link=new URL(href,location.href);
+    if(link.origin!=='https://app.molar.it'||link.pathname!=='/signup'||link.searchParams.has('next'))return href;
+    const site=carriedSite(stored);
+    if(!site)return href;
+    link.searchParams.set('next',`/onboarding?site=${encodeURIComponent(site)}`);
+    return link.toString();
+  }catch{return href}
+};
+// SITE-CARRY-END
+document.addEventListener('click',event=>{
+  const link=event.target instanceof Element?event.target.closest('a[href]'):null;
+  if(!link)return;
+  let stored=null;
+  try{stored=sessionStorage.getItem('molar-site')}catch{}
+  const next=signupHrefWithSite(link.getAttribute('href'),stored);
+  if(next!==link.getAttribute('href'))link.setAttribute('href',next);
+},true);
